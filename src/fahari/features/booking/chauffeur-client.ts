@@ -1,4 +1,5 @@
 import { titleCase } from "@common/utils/sentence-case.ts"
+import { lagosCalendarDay } from "@fahari/features/booking/format.ts"
 import { addDays, format, startOfDay } from "date-fns"
 
 export const GOING_PICKUP_TIME = "15:00"
@@ -59,7 +60,7 @@ export function rideIntro(client: ChauffeurClient) {
 
 export function tripWindow(
 	policy: ChauffeurBookingPolicy,
-	today = startOfDay(new Date()),
+	today = lagosCalendarDay(),
 ) {
 	return {
 		earliest: addDays(today, policy.minDaysBeforeTrip),
@@ -86,7 +87,7 @@ export function shiftDateTime(date: Date, time: string, hours: number) {
 
 export function initialBookingSchedule(
 	client: ChauffeurClient,
-	today = startOfDay(new Date()),
+	today = lagosCalendarDay(),
 ) {
 	const tripDate = addDays(today, client.bookingPolicy.minDaysBeforeTrip)
 	switch (client.tripType.code) {

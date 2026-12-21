@@ -134,6 +134,7 @@ describe("Fahari booking", () => {
 		expect(screen.getByText("Pickup: Ara Iye Reception")).toBeInTheDocument()
 		expect(screen.getByLabelText("Pickup time")).toHaveValue("15:00")
 		expect(screen.getByLabelText("Departure time")).toHaveValue("18:00")
+		expect(screen.getAllByText("WAT")).toHaveLength(2)
 		expect(
 			screen.getByText(
 				"Your car includes pickup to the resort and the return ride. The total covers both journeys",
@@ -233,6 +234,9 @@ describe("Fahari booking", () => {
 		expect(screen.getByText("Going")).toBeInTheDocument()
 		expect(screen.queryByText("Leaving")).not.toBeInTheDocument()
 		expect(screen.getByText("Destination: Seme Border")).toBeInTheDocument()
+		expect(screen.getByLabelText("Pickup time")).toHaveValue("15:00")
+		expect(screen.getByText("WAT")).toBeInTheDocument()
+		expect(screen.queryByLabelText("Departure time")).not.toBeInTheDocument()
 		expect(
 			screen.queryByText(/Your car includes pickup/),
 		).not.toBeInTheDocument()
