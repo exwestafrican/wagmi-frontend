@@ -209,7 +209,7 @@ export function RideBookingCard({
 									Pickup time
 								</FormLabel>
 								<InputGroup
-									className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
+									className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] transition-colors hover:bg-accent hover:text-accent-foreground has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
 									onClick={(event) => {
 										event.currentTarget.querySelector("input")?.showPicker()
 									}}
@@ -273,7 +273,7 @@ export function RideBookingCard({
 											Departure time
 										</FormLabel>
 										<InputGroup
-											className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
+											className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] transition-colors hover:bg-accent hover:text-accent-foreground has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
 											onClick={(event) => {
 												event.currentTarget.querySelector("input")?.showPicker()
 											}}
