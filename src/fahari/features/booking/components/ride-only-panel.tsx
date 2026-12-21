@@ -64,13 +64,22 @@ export function RideOnlyPanel({ client }: { client: ChauffeurClient }) {
 	} = useCreateRideRequest()
 	const values = form.watch()
 	const leaving = showsLeaving(client)
+	const pickupDateTime = values.pickupTime
+		? formatRideDateTime(values.pickupDate, values.pickupTime)
+		: ""
+	const returnDateTime =
+		leaving && values.departureTime
+			? formatRideDateTime(values.departureDate, values.departureTime)
+			: undefined
+	// A round-trip lookup waits for both pickup and return times. A one-way lookup waits for pickup only.
+	const canLookupFare = leaving
+		? Boolean(pickupDateTime && returnDateTime)
+		: Boolean(pickupDateTime)
 	const ride = useBilling(
 		client.code,
-		formatRideDateTime(values.pickupDate, values.pickupTime),
-		leaving
-			? formatRideDateTime(values.departureDate, values.departureTime)
-			: undefined,
-		true,
+		pickupDateTime,
+		returnDateTime,
+		canLookupFare,
 	)
 	const price =
 		ride.data === undefined

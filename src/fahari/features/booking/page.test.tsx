@@ -8,7 +8,7 @@ import {
 	formatRideDateTime,
 } from "@fahari/features/booking/format.ts"
 import { chauffeurClientFactory } from "@fahari/test/factory/chauffeur-client.ts"
-import { act, screen, waitFor } from "@testing-library/react"
+import { act, fireEvent, screen, waitFor } from "@testing-library/react"
 import userEvent, { type UserEvent } from "@testing-library/user-event"
 import { HttpStatusCode } from "axios"
 import type { ReactNode } from "react"
@@ -134,6 +134,7 @@ describe("Fahari booking", () => {
 		expect(screen.getByText("Pickup: Ara Iye Reception")).toBeInTheDocument()
 		expect(screen.getByLabelText("Pickup time")).toHaveValue("15:00")
 		expect(screen.getByLabelText("Departure time")).toHaveValue("18:00")
+		expect(screen.getAllByText("WAT")).toHaveLength(2)
 		expect(
 			screen.getByText(
 				"Your car includes pickup to the resort and the return ride. The total covers both journeys",
@@ -160,6 +161,43 @@ describe("Fahari booking", () => {
 		expect(
 			screen.queryByText("Departure must be after pickup."),
 		).not.toBeInTheDocument()
+	})
+
+	test("pickup and departure times can be changed", async () => {
+		await openBooking()
+
+		const pickupTime = screen.getByLabelText("Pickup time")
+		const departureTime = screen.getByLabelText("Departure time")
+		expect(pickupTime).toBeEnabled()
+		expect(departureTime).toBeEnabled()
+
+		await act(async () => {
+			fireEvent.change(pickupTime, { target: { value: "16:30" } })
+			fireEvent.change(departureTime, { target: { value: "12:15" } })
+		})
+
+		expect(pickupTime).toHaveValue("16:30")
+		expect(departureTime).toHaveValue("12:15")
+		expect(screen.getAllByText("WAT")).toHaveLength(2)
+	})
+
+	test("clicking a time field opens the time picker", async () => {
+		await openBooking()
+
+		const pickupTime = screen.getByLabelText("Pickup time") as HTMLInputElement
+		const departureTime = screen.getByLabelText(
+			"Departure time",
+		) as HTMLInputElement
+		const pickupPicker = vi.fn()
+		const departurePicker = vi.fn()
+		pickupTime.showPicker = pickupPicker
+		departureTime.showPicker = departurePicker
+
+		await user.click(screen.getAllByText("WAT")[0])
+		await user.click(departureTime)
+
+		expect(pickupPicker).toHaveBeenCalled()
+		expect(departurePicker).toHaveBeenCalled()
 	})
 
 	test("a return on a later day uses the multi-day price", async () => {
@@ -233,6 +271,9 @@ describe("Fahari booking", () => {
 		expect(screen.getByText("Going")).toBeInTheDocument()
 		expect(screen.queryByText("Leaving")).not.toBeInTheDocument()
 		expect(screen.getByText("Destination: Seme Border")).toBeInTheDocument()
+		expect(screen.getByLabelText("Pickup time")).toHaveValue("15:00")
+		expect(screen.getByText("WAT")).toBeInTheDocument()
+		expect(screen.queryByLabelText("Departure time")).not.toBeInTheDocument()
 		expect(
 			screen.queryByText(/Your car includes pickup/),
 		).not.toBeInTheDocument()
