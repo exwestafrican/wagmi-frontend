@@ -40,3 +40,8 @@ export function formatRideDateTime(date: Date, time: string) {
 		).getTime(),
 	).toISOString()
 }
+
+export function formatPickedRideDateTime(date: Date, time: string) {
+	const [hour = "00", minute = "00"] = time.split(":")
+	return `${format(date, "yyyy-MM-dd")}T${hour.padStart(2, "0")}:${minute.padStart(2, "0")}:00`
+}

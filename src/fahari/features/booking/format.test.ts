@@ -1,4 +1,5 @@
 import {
+	formatPickedRideDateTime,
 	formatRideDateTime,
 	lagosCalendarDay,
 } from "@fahari/features/booking/format.ts"
@@ -13,6 +14,20 @@ describe("ride date and time", () => {
 		)
 		expect(formatRideDateTime(pickupDay, "11:00")).toBe(
 			"2026-12-25T10:00:00.000Z",
+		)
+	})
+
+	test("a ride request keeps the pickup clock the guest picked", () => {
+		const pickupDay = new Date(2026, 11, 25)
+
+		expect(formatPickedRideDateTime(pickupDay, "15:00")).toBe(
+			"2026-12-25T15:00:00",
+		)
+		expect(formatPickedRideDateTime(pickupDay, "11:00")).toBe(
+			"2026-12-25T11:00:00",
+		)
+		expect(formatPickedRideDateTime(pickupDay, "15:00")).not.toBe(
+			formatRideDateTime(pickupDay, "15:00"),
 		)
 	})
 

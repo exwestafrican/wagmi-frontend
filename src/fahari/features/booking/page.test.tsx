@@ -4,7 +4,9 @@ import { navigateToTestPage } from "@envoye/test/helpers/navigate.tsx"
 import { FahariApiPaths } from "@fahari/constants.ts"
 import { initialBookingSchedule } from "@fahari/features/booking/chauffeur-client.ts"
 import {
+	RIDE_TIME_ZONE,
 	formatNightlyPrice,
+	formatPickedRideDateTime,
 	formatRideDateTime,
 } from "@fahari/features/booking/format.ts"
 import { chauffeurClientFactory } from "@fahari/test/factory/chauffeur-client.ts"
@@ -657,7 +659,7 @@ describe("Fahari booking", () => {
 					numberOfPassengers: 1,
 					pickupLocation: "12 Admiralty Way, Lekki",
 					nearestLandmark: "Opposite Shoprite",
-					pickupDateTime: formatRideDateTime(pickupDate, "15:00"),
+					pickupDateTime: formatPickedRideDateTime(pickupDate, "15:00"),
 					firstName: "Ada",
 					lastName: "Okafor",
 					email: "ada.okafor@gmail.com",
@@ -665,6 +667,7 @@ describe("Fahari booking", () => {
 						countryCallingCode: "+234",
 						nationalNumber: "8031234567",
 					},
+					timezone: RIDE_TIME_ZONE,
 				},
 			)
 		})
@@ -700,8 +703,11 @@ describe("Fahari booking", () => {
 					numberOfPassengers: 1,
 					pickupLocation: "12 Admiralty Way, Lekki",
 					nearestLandmark: "Opposite Shoprite",
-					pickupDateTime: formatRideDateTime(pickupDate, "15:00"),
-					departureDateTime: formatRideDateTime(departureDate, departureTime),
+					pickupDateTime: formatPickedRideDateTime(pickupDate, "15:00"),
+					departureDateTime: formatPickedRideDateTime(
+						departureDate,
+						departureTime,
+					),
 					firstName: "Ada",
 					lastName: "Okafor",
 					email: "ada.okafor@gmail.com",
@@ -709,6 +715,7 @@ describe("Fahari booking", () => {
 						countryCallingCode: "+234",
 						nationalNumber: "8031234567",
 					},
+					timezone: RIDE_TIME_ZONE,
 				},
 			)
 		})
