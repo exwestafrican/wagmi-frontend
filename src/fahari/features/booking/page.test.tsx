@@ -165,6 +165,34 @@ describe("Fahari booking", () => {
 		).not.toBeInTheDocument()
 	})
 
+	test("pickup and departure time fields say the times are in Africa/Lagos", async () => {
+		await openBooking()
+
+		const pickupTime = screen.getByLabelText("Pickup time")
+		const departureTime = screen.getByLabelText("Departure time")
+
+		await user.hover(pickupTime)
+		expect(
+			await screen.findByText("This time is in Africa/Lagos.", {
+				selector: '[data-slot="tooltip-content"]',
+			}),
+		).toBeVisible()
+		expect(pickupTime.closest('[data-slot="tooltip-trigger"]')).toHaveAttribute(
+			"data-state",
+			"delayed-open",
+		)
+
+		await user.hover(departureTime)
+		expect(
+			await screen.findByText("This time is in Africa/Lagos.", {
+				selector: '[data-slot="tooltip-content"]',
+			}),
+		).toBeVisible()
+		expect(
+			departureTime.closest('[data-slot="tooltip-trigger"]'),
+		).toHaveAttribute("data-state", "delayed-open")
+	})
+
 	test("pickup and departure times can be changed", async () => {
 		await openBooking()
 
@@ -277,6 +305,12 @@ describe("Fahari booking", () => {
 		expect(screen.getByLabelText("Pickup time")).toHaveValue("15:00")
 		expect(screen.getByText("WAT")).toBeInTheDocument()
 		expect(screen.queryByLabelText("Departure time")).not.toBeInTheDocument()
+		await user.hover(screen.getByLabelText("Pickup time"))
+		expect(
+			await screen.findByText("This time is in Africa/Lagos.", {
+				selector: '[data-slot="tooltip-content"]',
+			}),
+		).toBeVisible()
 		expect(
 			screen.queryByText(/Your car includes pickup/),
 		).not.toBeInTheDocument()
