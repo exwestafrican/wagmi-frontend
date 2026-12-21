@@ -1,18 +1,21 @@
-import type { QueryClient } from "@tanstack/react-query"
-import type { Workspace } from "@envoye/features/workspace/interface/workspace.interface.ts"
-import type { Teammate } from "@envoye/features/workspace/interface/teammate.interface.ts"
+import { useAuthStore } from "@common/stores/auth.store.ts"
+import { mockGetUrls } from "@common/test/helpers/mocks.ts"
+import { ApiPaths } from "@envoye/constants.ts"
 import {
 	type ConversationApiResponse,
 	ConversationType,
-	conversationListQueryKey,
 	TEAMMATE_CONVERSATION_LIST,
+	conversationListQueryKey,
 	toConversationSummary,
 } from "@envoye/features/conversation/api/list-conversation.ts"
+import type { Teammate } from "@envoye/features/workspace/interface/teammate.interface.ts"
+import type {
+	MyWorkspace,
+	Workspace,
+} from "@envoye/features/workspace/interface/workspace.interface.ts"
 import { teammateFactory } from "@envoye/test/factory/teammate.ts"
-import { useAuthStore } from "@common/stores/auth.store.ts"
 import { navigateToTestPage } from "@envoye/test/helpers/navigate.tsx"
-import { mockGetUrls } from "@common/test/helpers/mocks.ts"
-import { ApiPaths } from "@envoye/constants.ts"
+import type { QueryClient } from "@tanstack/react-query"
 import { act } from "@testing-library/react"
 
 export function seedConversationCache(
@@ -106,6 +109,9 @@ export function mockWorkspaceAndCurrentTeammate(
 	workspace: Workspace,
 	teammate: Teammate = teammateFactory.build(),
 	otherTeammates: Teammate[] = [],
+	myWorkspaces: MyWorkspace[] = [
+		{ ...workspace, memberCount: otherTeammates.length + 1 },
+	],
 ) {
 	const teammates = [teammate, ...otherTeammates]
 
@@ -122,5 +128,7 @@ export function mockWorkspaceAndCurrentTeammate(
 		.respond([])
 		.url(ApiPaths.CONVERSATION_CHAT_HISTORY)
 		.respond([])
+		.url(ApiPaths.MY_WORKSPACES)
+		.respond(myWorkspaces)
 		.apply()
 }

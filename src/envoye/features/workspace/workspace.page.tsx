@@ -36,6 +36,7 @@ import { useWorkspace } from "@envoye/features/workspace/api/workspace.ts"
 import type { Workspace } from "@envoye/features/workspace/interface/workspace.interface.ts"
 import { useIsMobile } from "@common/hooks/use-mobile.ts"
 import { TeammateInviteModal } from "@envoye/features/workspace/invite-teammate.tsx"
+import { SwitchWorkspaceModal } from "@envoye/features/workspace/components/switch-workspace-modal.tsx"
 import { type ReactNode, useState } from "react"
 import { modifyCasing } from "@common/utils/sentence-case.ts"
 import { Separator } from "@common/components/ui/separator"
@@ -88,12 +89,23 @@ function SideNavGroupWithTopSeparator({
 	)
 }
 
-function WorkspaceAvatar({ workspace }: { workspace: Workspace }) {
+function WorkspaceAvatar({
+	workspace,
+	onClick,
+}: {
+	workspace: Workspace
+	onClick: () => void
+}) {
 	if (workspace.name) {
 		return (
-			<div className="w-8 h-8 rounded-md flex items-center justify-center text-sm font-semibold bg-[#c15f3c] text-[#333333]">
+			<button
+				type="button"
+				aria-label="Switch workspace"
+				onClick={onClick}
+				className="w-8 h-8 shrink-0 rounded-md flex items-center justify-center text-sm font-semibold bg-[#c15f3c] text-[#333333] cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c15f3c]/50"
+			>
 				{workspace.name[0].toUpperCase()}
-			</div>
+			</button>
 		)
 	}
 	return <div className="w-8 h-8 rounded-md bg-neutral-200/70 animate-pulse" />
@@ -101,6 +113,8 @@ function WorkspaceAvatar({ workspace }: { workspace: Workspace }) {
 
 export default function WorkspacePage() {
 	const [openTeammateInviteModal, setOpenTeammateInviteModal] = useState(false)
+	const [openSwitchWorkspaceModal, setOpenSwitchWorkspaceModal] =
+		useState(false)
 
 	const { code } = useSearch({ from: "/workspace" })
 	const { data: workspaceDataResponse } = useWorkspace(code)
@@ -190,13 +204,22 @@ export default function WorkspacePage() {
 				open={openTeammateInviteModal}
 				onOpenChange={setOpenTeammateInviteModal}
 			/>
+			<SwitchWorkspaceModal
+				open={openSwitchWorkspaceModal}
+				onOpenChange={setOpenSwitchWorkspaceModal}
+				currentCode={code}
+				username={teammate?.username}
+			/>
 			<SidebarProvider>
 				<Sidebar>
 					<SidebarHeader className="p-3">
 						<div className="flex items-center justify-between gap-2 min-w-0">
 							<div className="text-gray-800 text-sm truncate min-w-0 flex-1">
 								<div className="flex items-center gap-2">
-									<WorkspaceAvatar workspace={workspace} />
+									<WorkspaceAvatar
+										workspace={workspace}
+										onClick={() => setOpenSwitchWorkspaceModal(true)}
+									/>
 									<div className="flex flex-col gap-0 flex-1">
 										<Text
 											className="text-sm font-semibold bg-#2d2c28"

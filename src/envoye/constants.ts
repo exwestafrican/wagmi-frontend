@@ -4,6 +4,7 @@ export const ApiPaths = {
 	SIGNUP_EMAIL_ONLY: "/auth/signup/email-only",
 	WORKSPACE: "/workspace",
 	WORKSPACE_SETUP: "/workspace/setup",
+	MY_WORKSPACES: "/workspace/mine",
 	FEATURE_FLAGS_ENABLED: "/feature-flags/enabled",
 	WAITLIST_JOIN: "/waitlist/join",
 	ROADMAP_VOTE: "/roadmap/vote",
