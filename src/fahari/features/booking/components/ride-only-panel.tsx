@@ -71,6 +71,7 @@ export function RideOnlyPanel({ client }: { client: ChauffeurClient }) {
 		leaving && values.departureTime
 			? formatRideDateTime(values.departureDate, values.departureTime)
 			: undefined
+	// A round-trip lookup waits for both pickup and return times. A one-way lookup waits for pickup only.
 	const canLookupFare = leaving
 		? Boolean(pickupDateTime && returnDateTime)
 		: Boolean(pickupDateTime)
