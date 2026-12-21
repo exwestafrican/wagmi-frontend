@@ -8,7 +8,7 @@ import {
 	formatRideDateTime,
 } from "@fahari/features/booking/format.ts"
 import { chauffeurClientFactory } from "@fahari/test/factory/chauffeur-client.ts"
-import { act, screen, waitFor } from "@testing-library/react"
+import { act, fireEvent, screen, waitFor } from "@testing-library/react"
 import userEvent, { type UserEvent } from "@testing-library/user-event"
 import { HttpStatusCode } from "axios"
 import type { ReactNode } from "react"
@@ -161,6 +161,24 @@ describe("Fahari booking", () => {
 		expect(
 			screen.queryByText("Departure must be after pickup."),
 		).not.toBeInTheDocument()
+	})
+
+	test("pickup and departure times can be changed", async () => {
+		await openBooking()
+
+		const pickupTime = screen.getByLabelText("Pickup time")
+		const departureTime = screen.getByLabelText("Departure time")
+		expect(pickupTime).toBeEnabled()
+		expect(departureTime).toBeEnabled()
+
+		await act(async () => {
+			fireEvent.change(pickupTime, { target: { value: "16:30" } })
+			fireEvent.change(departureTime, { target: { value: "12:15" } })
+		})
+
+		expect(pickupTime).toHaveValue("16:30")
+		expect(departureTime).toHaveValue("12:15")
+		expect(screen.getAllByText("WAT")).toHaveLength(2)
 	})
 
 	test("a return on a later day uses the multi-day price", async () => {

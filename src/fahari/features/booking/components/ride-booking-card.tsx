@@ -123,7 +123,7 @@ function RideTimeField({
 						type="time"
 						lang="en-GB"
 						placeholder="Add time"
-						className="h-9 px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-datetime-edit]:p-0"
+						className="h-9 px-0 text-sm font-normal text-[#012420] md:text-sm"
 						{...field}
 					/>
 				</FormControl>

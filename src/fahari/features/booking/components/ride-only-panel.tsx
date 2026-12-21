@@ -64,13 +64,18 @@ export function RideOnlyPanel({ client }: { client: ChauffeurClient }) {
 	} = useCreateRideRequest()
 	const values = form.watch()
 	const leaving = showsLeaving(client)
+	const pickupDateTime = values.pickupTime
+		? formatRideDateTime(values.pickupDate, values.pickupTime)
+		: ""
+	const returnDateTime =
+		leaving && values.departureTime
+			? formatRideDateTime(values.departureDate, values.departureTime)
+			: undefined
 	const ride = useBilling(
 		client.code,
-		formatRideDateTime(values.pickupDate, values.pickupTime),
-		leaving
-			? formatRideDateTime(values.departureDate, values.departureTime)
-			: undefined,
-		true,
+		pickupDateTime,
+		returnDateTime,
+		Boolean(pickupDateTime && (!leaving || returnDateTime)),
 	)
 	const price =
 		ride.data === undefined
