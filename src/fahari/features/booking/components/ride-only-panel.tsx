@@ -71,11 +71,14 @@ export function RideOnlyPanel({ client }: { client: ChauffeurClient }) {
 		leaving && values.departureTime
 			? formatRideDateTime(values.departureDate, values.departureTime)
 			: undefined
+	const canLookupFare = leaving
+		? Boolean(pickupDateTime && returnDateTime)
+		: Boolean(pickupDateTime)
 	const ride = useBilling(
 		client.code,
 		pickupDateTime,
 		returnDateTime,
-		Boolean(pickupDateTime && (!leaving || returnDateTime)),
+		canLookupFare,
 	)
 	const price =
 		ride.data === undefined
