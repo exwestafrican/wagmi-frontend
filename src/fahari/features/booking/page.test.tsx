@@ -181,6 +181,25 @@ describe("Fahari booking", () => {
 		expect(screen.getAllByText("WAT")).toHaveLength(2)
 	})
 
+	test("clicking a time field opens the time picker", async () => {
+		await openBooking()
+
+		const pickupTime = screen.getByLabelText("Pickup time") as HTMLInputElement
+		const departureTime = screen.getByLabelText(
+			"Departure time",
+		) as HTMLInputElement
+		const pickupPicker = vi.fn()
+		const departurePicker = vi.fn()
+		pickupTime.showPicker = pickupPicker
+		departureTime.showPicker = departurePicker
+
+		await user.click(screen.getAllByText("WAT")[0])
+		await user.click(departureTime)
+
+		expect(pickupPicker).toHaveBeenCalled()
+		expect(departurePicker).toHaveBeenCalled()
+	})
+
 	test("a return on a later day uses the multi-day price", async () => {
 		const araIye = chauffeurClientFactory.build({
 			bookingPolicy: {

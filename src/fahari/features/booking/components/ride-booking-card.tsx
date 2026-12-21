@@ -50,6 +50,15 @@ function clampReturn(
 	return next
 }
 
+function showTimePicker(input: HTMLInputElement | null) {
+	if (!input) return
+	try {
+		input.showPicker()
+	} catch {
+		input.focus()
+	}
+}
+
 function RideDateField({
 	label,
 	value,
@@ -208,13 +217,18 @@ export function RideBookingCard({
 								<FormLabel className="text-[11px] font-semibold text-[#012420]">
 									Pickup time
 								</FormLabel>
-								<InputGroup className="h-9 gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0">
+								<InputGroup
+									className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
+									onClick={(event) => {
+										showTimePicker(event.currentTarget.querySelector("input"))
+									}}
+								>
 									<FormControl>
 										<InputGroupInput
 											type="time"
 											lang="en-GB"
 											placeholder="Add time"
-											className="h-9 px-0 text-sm font-normal text-[#012420] md:text-sm"
+											className="h-9 w-auto min-w-0 flex-none px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden"
 											{...field}
 										/>
 									</FormControl>
@@ -264,13 +278,20 @@ export function RideBookingCard({
 										<FormLabel className="text-[11px] font-semibold text-[#012420]">
 											Departure time
 										</FormLabel>
-										<InputGroup className="h-9 gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0">
+										<InputGroup
+											className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
+											onClick={(event) => {
+												showTimePicker(
+													event.currentTarget.querySelector("input"),
+												)
+											}}
+										>
 											<FormControl>
 												<InputGroupInput
 													type="time"
 													lang="en-GB"
 													placeholder="Add time"
-													className="h-9 px-0 text-sm font-normal text-[#012420] md:text-sm"
+													className="h-9 w-auto min-w-0 flex-none px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden"
 													{...field}
 												/>
 											</FormControl>
