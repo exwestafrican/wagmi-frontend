@@ -359,7 +359,10 @@ describe("Fahari booking", () => {
 		await waitFor(() => {
 			expect(vi.mocked(apiClient.post)).toHaveBeenCalledWith(
 				FahariApiPaths.RIDE_REQUESTS,
-				expect.objectContaining({ pickupLocation }),
+				expect.objectContaining({
+					pickupLocation,
+					timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+				}),
 			)
 		})
 	}
@@ -443,6 +446,7 @@ describe("Fahari booking", () => {
 		const [, rideRequest] = vi.mocked(apiClient.post).mock.calls[0]
 		expect(rideRequest).toMatchObject({
 			pickupLocation: "Admiralty Way, Lekki, Nigeria",
+			timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 		})
 		expect(rideRequest).not.toHaveProperty("pickupPlace")
 	})
@@ -665,6 +669,7 @@ describe("Fahari booking", () => {
 						countryCallingCode: "+234",
 						nationalNumber: "8031234567",
 					},
+					timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 				},
 			)
 		})
@@ -709,6 +714,7 @@ describe("Fahari booking", () => {
 						countryCallingCode: "+234",
 						nationalNumber: "8031234567",
 					},
+					timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 				},
 			)
 		})

@@ -20,6 +20,7 @@ export type CreateRideRequest = {
 		countryCallingCode: string
 		nationalNumber: string
 	}
+	timezone: string
 }
 
 function toPhoneNumber(phone: string) {
@@ -49,6 +50,7 @@ export function toCreateRideRequest(
 		lastName: booking.lastName.trim(),
 		email: booking.email.trim(),
 		phoneNumber: toPhoneNumber(booking.phone),
+		timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 	}
 	if (nearestLandmark) request.nearestLandmark = nearestLandmark
 	if (tripType === "round_trip") {
