@@ -33,7 +33,7 @@ import type { RideFormValues } from "@fahari/features/booking/schema/trip.schema
 import { addDays, isAfter, isBefore, startOfDay } from "date-fns"
 import { ArrowDownLeft, ArrowUpRight, CalendarIcon } from "lucide-react"
 import { useState } from "react"
-import { type ControllerRenderProps, useFormContext } from "react-hook-form"
+import { useFormContext } from "react-hook-form"
 
 function clampReturn(
 	pickup: Date,
@@ -101,39 +101,6 @@ function RideDateField({
 					/>
 				</PopoverContent>
 			</Popover>
-		</FormItem>
-	)
-}
-
-function RideTimeField({
-	label,
-	field,
-}: {
-	label: string
-	field: ControllerRenderProps<RideFormValues, "pickupTime" | "departureTime">
-}) {
-	return (
-		<FormItem className="min-w-0 flex-1 gap-1.5">
-			<FormLabel className="text-[11px] font-semibold text-[#012420]">
-				{label}
-			</FormLabel>
-			<InputGroup className="h-9 gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0">
-				<FormControl>
-					<InputGroupInput
-						type="time"
-						lang="en-GB"
-						placeholder="Add time"
-						className="h-9 px-0 text-sm font-normal text-[#012420] md:text-sm"
-						{...field}
-					/>
-				</FormControl>
-				<InputGroupAddon align="inline-end" className="px-0 py-0">
-					<InputGroupText className="text-xs font-semibold text-[#62748e]">
-						WAT
-					</InputGroupText>
-				</InputGroupAddon>
-			</InputGroup>
-			<FormMessage className="text-[11px]" />
 		</FormItem>
 	)
 }
@@ -237,7 +204,28 @@ export function RideBookingCard({
 						control={form.control}
 						name="pickupTime"
 						render={({ field }) => (
-							<RideTimeField label="Pickup time" field={field} />
+							<FormItem className="min-w-0 flex-1 gap-1.5">
+								<FormLabel className="text-[11px] font-semibold text-[#012420]">
+									Pickup time
+								</FormLabel>
+								<InputGroup className="h-9 gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0">
+									<FormControl>
+										<InputGroupInput
+											type="time"
+											lang="en-GB"
+											placeholder="Add time"
+											className="h-9 px-0 text-sm font-normal text-[#012420] md:text-sm"
+											{...field}
+										/>
+									</FormControl>
+									<InputGroupAddon align="inline-end" className="px-0 py-0">
+										<InputGroupText className="text-xs font-semibold text-[#62748e]">
+											WAT
+										</InputGroupText>
+									</InputGroupAddon>
+								</InputGroup>
+								<FormMessage className="text-[11px]" />
+							</FormItem>
 						)}
 					/>
 				</div>
@@ -272,7 +260,28 @@ export function RideBookingCard({
 								control={form.control}
 								name="departureTime"
 								render={({ field }) => (
-									<RideTimeField label="Departure time" field={field} />
+									<FormItem className="min-w-0 flex-1 gap-1.5">
+										<FormLabel className="text-[11px] font-semibold text-[#012420]">
+											Departure time
+										</FormLabel>
+										<InputGroup className="h-9 gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0">
+											<FormControl>
+												<InputGroupInput
+													type="time"
+													lang="en-GB"
+													placeholder="Add time"
+													className="h-9 px-0 text-sm font-normal text-[#012420] md:text-sm"
+													{...field}
+												/>
+											</FormControl>
+											<InputGroupAddon align="inline-end" className="px-0 py-0">
+												<InputGroupText className="text-xs font-semibold text-[#62748e]">
+													WAT
+												</InputGroupText>
+											</InputGroupAddon>
+										</InputGroup>
+										<FormMessage className="text-[11px]" />
+									</FormItem>
 								)}
 							/>
 						</div>
