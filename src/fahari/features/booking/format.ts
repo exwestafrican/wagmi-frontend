@@ -1,7 +1,7 @@
+import { TZDate } from "@date-fns/tz"
 import { format } from "date-fns"
 
 export const RIDE_TIME_ZONE = "Africa/Lagos"
-const RIDE_UTC_OFFSET = "+01:00"
 
 export function formatNightlyPrice(amount: number, currency: string) {
 	return new Intl.NumberFormat("en-NG", {
@@ -29,12 +29,14 @@ export function lagosCalendarDay(now = new Date()) {
 
 export function formatRideDateTime(date: Date, time: string) {
 	const [hour, minute] = time.split(":").map(Number)
-	const year = date.getFullYear()
-	const month = String(date.getMonth() + 1).padStart(2, "0")
-	const day = String(date.getDate()).padStart(2, "0")
-	const hours = String(hour).padStart(2, "0")
-	const minutes = String(minute).padStart(2, "0")
 	return new Date(
-		`${year}-${month}-${day}T${hours}:${minutes}:00${RIDE_UTC_OFFSET}`,
+		new TZDate(
+			date.getFullYear(),
+			date.getMonth(),
+			date.getDate(),
+			hour,
+			minute,
+			RIDE_TIME_ZONE,
+		).getTime(),
 	).toISOString()
 }
