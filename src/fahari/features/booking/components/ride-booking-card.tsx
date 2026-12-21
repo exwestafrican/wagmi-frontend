@@ -50,15 +50,6 @@ function clampReturn(
 	return next
 }
 
-function showTimePicker(input: HTMLInputElement | null) {
-	if (!input) return
-	try {
-		input.showPicker()
-	} catch {
-		input.focus()
-	}
-}
-
 function RideDateField({
 	label,
 	value,
@@ -220,7 +211,7 @@ export function RideBookingCard({
 								<InputGroup
 									className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
 									onClick={(event) => {
-										showTimePicker(event.currentTarget.querySelector("input"))
+										event.currentTarget.querySelector("input")?.showPicker()
 									}}
 								>
 									<FormControl>
@@ -284,9 +275,7 @@ export function RideBookingCard({
 										<InputGroup
 											className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
 											onClick={(event) => {
-												showTimePicker(
-													event.currentTarget.querySelector("input"),
-												)
+												event.currentTarget.querySelector("input")?.showPicker()
 											}}
 										>
 											<FormControl>
