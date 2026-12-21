@@ -222,6 +222,9 @@ export function RideBookingCard({
 						)}
 					/>
 				</div>
+				<p className="text-xs text-slate-500">
+					Times are in Nigerian time (WAT).
+				</p>
 				<p className="text-xs text-slate-600">Destination: {destinationName}</p>
 				{showLeaving && <Separator />}
 				{showLeaving && (

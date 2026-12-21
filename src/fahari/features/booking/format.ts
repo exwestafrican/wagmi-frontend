@@ -1,3 +1,4 @@
+import { NIGERIA_UTC_OFFSET_HOURS } from "@fahari/features/booking/nigeria-time.ts"
 import { format } from "date-fns"
 
 export function formatNightlyPrice(amount: number, currency: string) {
@@ -20,7 +21,10 @@ export function formatDateTime(
 	hour: number,
 	minute: number,
 ) {
-	return new Date(year, month - 1, day, hour, minute).toISOString()
+	// The guest picks a time in Nigeria, whatever timezone their device is in.
+	return new Date(
+		Date.UTC(year, month - 1, day, hour - NIGERIA_UTC_OFFSET_HOURS, minute),
+	).toISOString()
 }
 
 export function formatRideDateTime(date: Date, time: string) {
