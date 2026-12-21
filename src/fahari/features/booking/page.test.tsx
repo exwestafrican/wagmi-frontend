@@ -157,6 +157,7 @@ describe("Fahari booking", () => {
 						schedule.departureDate,
 						schedule.departureTime,
 					),
+					timezone: RIDE_TIME_ZONE,
 				},
 			},
 		)
@@ -231,6 +232,7 @@ describe("Fahari booking", () => {
 						schedule.departureDate,
 						schedule.departureTime,
 					),
+					timezone: RIDE_TIME_ZONE,
 				},
 			},
 		)
@@ -292,6 +294,7 @@ describe("Fahari booking", () => {
 						schedule.pickupDate,
 						schedule.pickupTime,
 					),
+					timezone: RIDE_TIME_ZONE,
 				},
 			},
 		)

@@ -1,5 +1,6 @@
 import { apiClient } from "@common/lib/api-client.ts"
 import { FahariApiPaths } from "@fahari/constants.ts"
+import { RIDE_TIME_ZONE } from "@fahari/features/booking/format.ts"
 import { queryOptions, useQuery } from "@tanstack/react-query"
 
 export const FAHARI_BILLING = "fahari-billing"
@@ -18,6 +19,7 @@ export function billingQueryOptions(
 			FAHARI_BILLING,
 			clientCode,
 			pickupDateTime,
+			RIDE_TIME_ZONE,
 			...(returnDateTime ? [returnDateTime] : []),
 		],
 		queryFn: async () => {
@@ -26,6 +28,7 @@ export function billingQueryOptions(
 					clientCode,
 					pickupDateTime,
 					...(returnDateTime ? { returnDateTime } : {}),
+					timezone: RIDE_TIME_ZONE,
 				},
 			})
 			return res.data
