@@ -228,11 +228,14 @@ export function RideBookingCard({
 											type="time"
 											lang="en-GB"
 											placeholder="Add time"
-											className="h-9 w-auto min-w-0 flex-none px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden"
+											className="h-9 w-auto min-w-0 flex-none cursor-pointer px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden"
 											{...field}
 										/>
 									</FormControl>
-									<InputGroupAddon align="inline-end" className="px-0 py-0">
+									<InputGroupAddon
+										align="inline-end"
+										className="cursor-pointer px-0 py-0"
+									>
 										<InputGroupText className="text-xs font-semibold text-[#62748e]">
 											WAT
 										</InputGroupText>
@@ -291,11 +294,14 @@ export function RideBookingCard({
 													type="time"
 													lang="en-GB"
 													placeholder="Add time"
-													className="h-9 w-auto min-w-0 flex-none px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden"
+													className="h-9 w-auto min-w-0 flex-none cursor-pointer px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden"
 													{...field}
 												/>
 											</FormControl>
-											<InputGroupAddon align="inline-end" className="px-0 py-0">
+											<InputGroupAddon
+												align="inline-end"
+												className="cursor-pointer px-0 py-0"
+											>
 												<InputGroupText className="text-xs font-semibold text-[#62748e]">
 													WAT
 												</InputGroupText>
