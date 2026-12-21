@@ -26,7 +26,7 @@ import {
 import { RideBooking } from "@fahari/features/booking/components/ride-booking-card.tsx"
 import {
 	formatNightlyPrice,
-	formatRideDateTime,
+	formatPickedRideDateTime,
 } from "@fahari/features/booking/format.ts"
 import {
 	type Booking,
@@ -65,11 +65,11 @@ export function RideOnlyPanel({ client }: { client: ChauffeurClient }) {
 	const values = form.watch()
 	const leaving = showsLeaving(client)
 	const pickupDateTime = values.pickupTime
-		? formatRideDateTime(values.pickupDate, values.pickupTime)
+		? formatPickedRideDateTime(values.pickupDate, values.pickupTime)
 		: ""
 	const returnDateTime =
 		leaving && values.departureTime
-			? formatRideDateTime(values.departureDate, values.departureTime)
+			? formatPickedRideDateTime(values.departureDate, values.departureTime)
 			: undefined
 	// A round-trip lookup waits for both pickup and return times. A one-way lookup waits for pickup only.
 	const canLookupFare = leaving

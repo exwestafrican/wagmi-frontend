@@ -4,16 +4,17 @@ import { FahariApiPaths } from "@fahari/constants.ts"
 import { billingQueryOptions } from "@fahari/features/booking/api/calculate-billing.ts"
 import {
 	RIDE_TIME_ZONE,
-	formatRideDateTime,
+	formatPickedRideDateTime,
 } from "@fahari/features/booking/format.ts"
 import { QueryClient } from "@tanstack/react-query"
 import { describe, expect, test, vi } from "vitest"
 
 describe("ride fare lookup", () => {
-	test("a round-trip fare lookup sends the Lagos UTC times and Africa/Lagos", async () => {
-		const pickupDay = new Date(2026, 11, 25)
-		const pickupDateTime = formatRideDateTime(pickupDay, "15:00")
-		const returnDateTime = formatRideDateTime(pickupDay, "18:00")
+	test("a round-trip fare lookup sends the picked clocks and Africa/Lagos", async () => {
+		const pickupDay = new Date(2026, 11, 26)
+		const returnDay = new Date(2026, 11, 27)
+		const pickupDateTime = formatPickedRideDateTime(pickupDay, "00:00")
+		const returnDateTime = formatPickedRideDateTime(returnDay, "11:00")
 		mockGetUrls()
 			.url(FahariApiPaths.RIDE_FARE)
 			.respond({ amount: "69660.00" })
@@ -34,12 +35,17 @@ describe("ride fare lookup", () => {
 				},
 			},
 		)
-		expect(pickupDateTime).toBe("2026-12-25T14:00:00.000Z")
-		expect(returnDateTime).toBe("2026-12-25T17:00:00.000Z")
+		expect(pickupDateTime).toBe("2026-12-26T00:00:00")
+		expect(returnDateTime).toBe("2026-12-27T11:00:00")
+		expect(pickupDateTime).not.toMatch(/Z$/)
+		expect(returnDateTime).not.toMatch(/Z$/)
 	})
 
-	test("a one-way fare lookup sends the Lagos pickup time and Africa/Lagos", async () => {
-		const pickupDateTime = formatRideDateTime(new Date(2026, 11, 25), "11:00")
+	test("a one-way fare lookup sends the picked pickup clock and Africa/Lagos", async () => {
+		const pickupDateTime = formatPickedRideDateTime(
+			new Date(2026, 11, 25),
+			"11:00",
+		)
 		mockGetUrls()
 			.url(FahariApiPaths.RIDE_FARE)
 			.respond({ amount: "75000.00" })
@@ -59,6 +65,7 @@ describe("ride fare lookup", () => {
 				},
 			},
 		)
-		expect(pickupDateTime).toBe("2026-12-25T10:00:00.000Z")
+		expect(pickupDateTime).toBe("2026-12-25T11:00:00")
+		expect(pickupDateTime).not.toMatch(/Z$/)
 	})
 })

@@ -1,4 +1,3 @@
-import { TZDate } from "@date-fns/tz"
 import { format } from "date-fns"
 
 export const RIDE_TIME_ZONE = "Africa/Lagos"
@@ -25,20 +24,6 @@ export function lagosCalendarDay(now = new Date()) {
 	}).format(now)
 	const [year, month, day] = lagosDate.split("-").map(Number)
 	return new Date(year, month - 1, day)
-}
-
-export function formatRideDateTime(date: Date, time: string) {
-	const [hour, minute] = time.split(":").map(Number)
-	return new Date(
-		new TZDate(
-			date.getFullYear(),
-			date.getMonth(),
-			date.getDate(),
-			hour,
-			minute,
-			RIDE_TIME_ZONE,
-		).getTime(),
-	).toISOString()
 }
 
 export function formatPickedRideDateTime(date: Date, time: string) {

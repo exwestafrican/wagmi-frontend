@@ -7,7 +7,6 @@ import {
 	RIDE_TIME_ZONE,
 	formatNightlyPrice,
 	formatPickedRideDateTime,
-	formatRideDateTime,
 } from "@fahari/features/booking/format.ts"
 import { chauffeurClientFactory } from "@fahari/test/factory/chauffeur-client.ts"
 import { act, fireEvent, screen, waitFor } from "@testing-library/react"
@@ -149,11 +148,11 @@ describe("Fahari booking", () => {
 			{
 				params: {
 					clientCode: araIye.code,
-					pickupDateTime: formatRideDateTime(
+					pickupDateTime: formatPickedRideDateTime(
 						schedule.pickupDate,
 						schedule.pickupTime,
 					),
-					returnDateTime: formatRideDateTime(
+					returnDateTime: formatPickedRideDateTime(
 						schedule.departureDate,
 						schedule.departureTime,
 					),
@@ -224,11 +223,11 @@ describe("Fahari booking", () => {
 			{
 				params: {
 					clientCode: araIye.code,
-					pickupDateTime: formatRideDateTime(
+					pickupDateTime: formatPickedRideDateTime(
 						schedule.pickupDate,
 						schedule.pickupTime,
 					),
-					returnDateTime: formatRideDateTime(
+					returnDateTime: formatPickedRideDateTime(
 						schedule.departureDate,
 						schedule.departureTime,
 					),
@@ -290,7 +289,7 @@ describe("Fahari booking", () => {
 			{
 				params: {
 					clientCode: softDays.code,
-					pickupDateTime: formatRideDateTime(
+					pickupDateTime: formatPickedRideDateTime(
 						schedule.pickupDate,
 						schedule.pickupTime,
 					),
