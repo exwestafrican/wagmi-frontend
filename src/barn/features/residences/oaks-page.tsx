@@ -1,33 +1,10 @@
 import { oaksResidence } from "@barn/data/residence.ts"
 import { Container } from "@barn/features/residences/components/container.tsx"
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
-import { Link, useSearch } from "@tanstack/react-router"
+import { Link } from "@tanstack/react-router"
 
 // Smallest homepage destination for The Oaks until a full residence page exists.
 export function BarnOaksPage() {
-	const { code } = useSearch({ strict: false })
-	if (code !== "oaks") {
-		return (
-			<BarnTheme>
-				<div className="barn-page flex min-h-screen w-full flex-col bg-barn-bg text-barn-ink">
-					<main className="flex w-full flex-1 flex-col">
-						<Container className="flex flex-col gap-5 pt-10">
-							<h1 className="font-barn-display text-[40px] leading-none font-normal">
-								Residence not found
-							</h1>
-							<Link
-								to="/barn"
-								className="font-barn-caption text-xs font-medium tracking-[1.5px] text-barn-ink no-underline"
-							>
-								← ALL RESIDENCES
-							</Link>
-						</Container>
-					</main>
-				</div>
-			</BarnTheme>
-		)
-	}
-
 	return (
 		<BarnTheme>
 			<div className="barn-page flex min-h-screen w-full flex-col bg-barn-bg text-barn-ink">
