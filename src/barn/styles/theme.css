@@ -1,0 +1,29 @@
+/*
+ * Barn residences tokens, from the-barn.pen.
+ * Scoped to `.barn`, which <BarnTheme> puts on <html> while a Barn page is mounted.
+ */
+
+.barn {
+	--barn-bg: #f6f5f1;
+	--barn-bg-muted: #e8e6e1;
+	--barn-ink: #1c1c1c;
+	--barn-ink-soft: #6b6b6b;
+	--barn-ink-faint: #9a9a9a;
+	--barn-inverse: #ffffff;
+	--barn-dark: #222222;
+	--barn-accent: #7a2e2e;
+	--barn-border: #d4d2cc;
+	--barn-footer-blurb: #b0b0b0;
+	--barn-footer-contact: #d0d0d0;
+	--barn-footer-rule: #333333;
+	--font-barn-display: "Instrument Serif", serif;
+	--font-barn-body: "Instrument Sans", sans-serif;
+	--font-barn-caption: "DM Sans", sans-serif;
+}
+
+.barn,
+.barn body {
+	background: var(--barn-bg);
+	color: var(--barn-ink);
+	font-family: var(--font-barn-body);
+}

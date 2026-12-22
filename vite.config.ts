@@ -18,6 +18,7 @@ export default defineConfig({
       '@common': resolve(__dirname, './src/common'),
       '@envoye': resolve(__dirname, './src/envoye'),
       '@fahari': resolve(__dirname, './src/fahari'),
+      '@barn': resolve(__dirname, './src/barn'),
     },
   },
 })

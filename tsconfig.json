@@ -25,7 +25,8 @@
       "@/*": ["./src/*"],
       "@common/*": ["./src/common/*"],
       "@envoye/*": ["./src/envoye/*"],
-      "@fahari/*": ["./src/fahari/*"]
+      "@fahari/*": ["./src/fahari/*"],
+      "@barn/*": ["./src/barn/*"]
     }
   }
 }
