@@ -18,7 +18,7 @@ export function BarnResidencesPage() {
 						<div className="flex items-center gap-2.5">
 							<span
 								aria-hidden="true"
-								className="size-[18px] shrink-0 bg-barn-accent"
+								className="size-3 shrink-0 bg-barn-accent"
 							/>
 							<p className="font-barn-body text-sm font-semibold tracking-[2px]">
 								THE BARN
@@ -40,7 +40,7 @@ export function BarnResidencesPage() {
 				<main className="flex w-full flex-1 flex-col">
 					<Container
 						as="section"
-						className="flex flex-col gap-5 pt-8 pb-2 md:pt-20 md:pb-6"
+						className="flex flex-col gap-5 pt-4 pb-2 md:pt-10 md:pb-6"
 					>
 						<p className="font-barn-caption text-[11px] font-medium tracking-[2px] text-barn-ink-faint">
 							RESIDENTIAL RENTALS
@@ -49,8 +49,8 @@ export function BarnResidencesPage() {
 							Quiet living, close to everything.
 						</h1>
 						<p className="w-full font-barn-body text-base leading-[1.55] text-barn-ink-soft">
-							Thoughtfully kept apartments in designed for everyday ease,
-							natural light, and a home that feels settled from day one.
+							Thoughtfully kept apartments designed for everyday ease, natural
+							light, and a home that feels settled from day one.
 						</p>
 					</Container>
 

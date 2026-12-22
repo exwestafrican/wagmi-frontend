@@ -39,7 +39,7 @@ describe("Barn residences homepage", () => {
 		})
 
 		const heroBody = screen.getByText(
-			"Thoughtfully kept apartments in designed for everyday ease, natural light, and a home that feels settled from day one.",
+			"Thoughtfully kept apartments designed for everyday ease, natural light, and a home that feels settled from day one.",
 		)
 		expect(heroBody).toBeInTheDocument()
 		expect(heroBody).toHaveClass("w-full")

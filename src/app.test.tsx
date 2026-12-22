@@ -92,7 +92,7 @@ describe("createAppRouter", () => {
 		expect(router.state.location.pathname).toBe("/barn")
 		expect(
 			screen.getByText(
-				"Thoughtfully kept apartments in designed for everyday ease, natural light, and a home that feels settled from day one.",
+				"Thoughtfully kept apartments designed for everyday ease, natural light, and a home that feels settled from day one.",
 			),
 		).toBeInTheDocument()
 		expect(screen.getByText("somewhere on earth")).toBeInTheDocument()
