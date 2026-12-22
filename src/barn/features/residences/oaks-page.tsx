@@ -3,7 +3,7 @@ import { Container } from "@barn/features/residences/components/container.tsx"
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
 import { Link } from "@tanstack/react-router"
 
-// Smallest homepage destination for The Oaks until a full residence page exists.
+// Smallest homepage destination for Iroko until a full residence page exists.
 export function BarnOaksPage() {
 	return (
 		<BarnTheme>

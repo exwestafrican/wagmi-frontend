@@ -8,7 +8,7 @@ import { screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
-async function renderFahariPage(to: "/" | "/barn" | "/barn/oaks") {
+async function renderFahariPage(to: "/" | "/barn" | "/barn/iroko") {
 	const queryClient = createTestQueryClient()
 	const router = createAppRouter(queryClient, "fahari")
 	await router.navigate({ to })
@@ -84,7 +84,7 @@ describe("Barn residences homepage", () => {
 			screen.queryByRole("link", { name: "CONTACT" }),
 		).not.toBeInTheDocument()
 		const residenceLink = screen.getByRole("link", { name: /VIEW RESIDENCE/ })
-		expect(residenceLink).toHaveAttribute("href", "/barn/oaks")
+		expect(residenceLink).toHaveAttribute("href", "/barn/iroko")
 		expect(residenceLink).toHaveClass("cursor-pointer")
 		expect(
 			screen.getByText("VIEW RESIDENCE →").closest("[data-slot='button']"),
@@ -132,7 +132,7 @@ describe("Barn residences homepage", () => {
 		await user.click(screen.getByRole("link", { name: /VIEW RESIDENCE/ }))
 
 		await waitFor(() => {
-			expect(router.state.location.pathname).toBe("/barn/oaks")
+			expect(router.state.location.pathname).toBe("/barn/iroko")
 		})
 		expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
 		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
@@ -143,18 +143,38 @@ describe("Barn residences homepage", () => {
 		).not.toBeInTheDocument()
 	})
 
-	it("renders the Iroko page at /barn/oaks", async () => {
-		const router = await renderFahariPage("/barn/oaks")
+	it("renders the Iroko page at /barn/iroko", async () => {
+		const router = await renderFahariPage("/barn/iroko")
 
 		await waitFor(() => {
 			expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
 		})
-		expect(router.state.location.pathname).toBe("/barn/oaks")
+		expect(router.state.location.pathname).toBe("/barn/iroko")
 		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
 		expect(
 			screen.getByRole("link", { name: "← ALL RESIDENCES" }),
 		).toHaveAttribute("href", "/barn")
 		expect(document.title).toBe("Iroko")
+	})
+
+	it("does not render Iroko at /barn/oaks", async () => {
+		const queryClient = createTestQueryClient()
+		const router = createAppRouter(queryClient, "fahari")
+		router.history.push("/barn/oaks")
+
+		renderWithQueryClient(
+			<LanguageProvider>
+				<RouterProvider router={router} context={{ queryClient }} />
+			</LanguageProvider>,
+			{ queryClient },
+		)
+
+		await waitFor(() => {
+			expect(router.state.location.pathname).toBe("/barn/oaks")
+		})
+		expect(
+			screen.queryByRole("heading", { name: "iroko" }),
+		).not.toBeInTheDocument()
 	})
 
 	it("brands the tab as The Barn on /barn", async () => {

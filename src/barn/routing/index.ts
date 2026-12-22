@@ -14,15 +14,15 @@ export function createBarnRouteTree(parentRoute: AnyRoute) {
 		}),
 	})
 
-	const barnOaksRoute = createRoute({
+	const barnIrokoRoute = createRoute({
 		getParentRoute: () => parentRoute,
 		staticData: { product: "barn" },
-		path: "barn/oaks",
+		path: "barn/iroko",
 		component: BarnOaksPage,
 		head: () => ({
 			meta: [{ title: "Iroko" }],
 		}),
 	})
 
-	return [barnHomeRoute, barnOaksRoute]
+	return [barnHomeRoute, barnIrokoRoute]
 }
