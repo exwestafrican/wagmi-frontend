@@ -22,9 +22,13 @@ async function renderFahariPage(to: "/" | "/barn") {
 	return router
 }
 
+async function navigateToListingPage() {
+	return renderFahariPage("/barn")
+}
+
 describe("Barn residences homepage", () => {
 	it("renders the listings page at /barn on the Fahari host tree", async () => {
-		const router = await renderFahariPage("/barn")
+		const router = await navigateToListingPage()
 
 		await waitFor(() => {
 			expect(
@@ -92,7 +96,7 @@ describe("Barn residences homepage", () => {
 	})
 
 	it("keeps the Fahari home page on /", async () => {
-		await renderFahariPage("/")
+		const router = await renderFahariPage("/")
 
 		await waitFor(() => {
 			expect(
@@ -104,10 +108,11 @@ describe("Barn residences homepage", () => {
 				name: "Quiet living, close to everything.",
 			}),
 		).not.toBeInTheDocument()
+		expect(router.state.location.pathname).toBe("/")
 	})
 
 	it("brands the tab as The Barn on /barn", async () => {
-		await renderFahariPage("/barn")
+		await navigateToListingPage()
 
 		await waitFor(() => {
 			expect(document.title).toBe("The Barn")

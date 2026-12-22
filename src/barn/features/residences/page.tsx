@@ -1,8 +1,8 @@
-import { residences } from "@barn/data/listing.ts"
-import { BARN_CONTACT_EMAIL } from "@barn/data/residence.ts"
+import { BARN_CONTACT_EMAIL, residences } from "@barn/data/residence.ts"
 import { ComingSoonCard } from "@barn/features/residences/components/coming-soon-card.tsx"
 import { ResidenceCard } from "@barn/features/residences/components/residence-card.tsx"
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
+import { Separator } from "@common/components/ui/separator.tsx"
 
 const NAV_LABELS = ["ABOUT", "CONTACT"] as const
 const CONTENT_COLUMN = "mx-auto w-full max-w-[1200px] px-5 md:px-10"
@@ -57,8 +57,8 @@ export function BarnResidencesPage() {
 						className={`${CONTENT_COLUMN} grid grid-cols-1 gap-5 pt-6 pb-8 md:grid-cols-2 md:gap-10 md:pb-20`}
 						data-testid="barn-listings"
 					>
-						{residences.map((listing) => (
-							<ResidenceCard key={listing.name} listing={listing} />
+						{residences.map((residence) => (
+							<ResidenceCard key={residence.name} residence={residence} />
 						))}
 						<ComingSoonCard />
 					</section>
@@ -93,13 +93,16 @@ export function BarnResidencesPage() {
 								</p>
 							</div>
 						</div>
-						<div className="flex w-full flex-col gap-3 border-t border-[var(--barn-footer-rule)] pt-6 md:flex-row md:items-center md:justify-between">
-							<p className="font-[family-name:var(--font-barn-caption)] text-xs text-[var(--barn-ink-faint)]">
-								© 2026 The Barn. All rights reserved.
-							</p>
-							<p className="font-[family-name:var(--font-barn-caption)] text-xs text-[var(--barn-ink-faint)]">
-								Privacy · Terms
-							</p>
+						<div className="flex w-full flex-col gap-6">
+							<Separator className="bg-[var(--barn-footer-rule)]" />
+							<div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between">
+								<p className="font-[family-name:var(--font-barn-caption)] text-xs text-[var(--barn-ink-faint)]">
+									© 2026 The Barn. All rights reserved.
+								</p>
+								<p className="font-[family-name:var(--font-barn-caption)] text-xs text-[var(--barn-ink-faint)]">
+									Privacy · Terms
+								</p>
+							</div>
 						</div>
 					</div>
 				</footer>

@@ -165,4 +165,6 @@ export const oaksResidence: Residence = {
 	],
 }
 
+export const residences = [oaksResidence]
+
 export const BARN_CONTACT_EMAIL = "thebarnoaks@gmail.com"
