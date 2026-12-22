@@ -7,18 +7,24 @@ import { RouterProvider } from "@tanstack/react-router"
 import { screen, waitFor } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+async function renderFahariPage(to: "/" | "/barn") {
+	const queryClient = createTestQueryClient()
+	const router = createAppRouter(queryClient, "fahari")
+	await router.navigate({ to })
+
+	renderWithQueryClient(
+		<LanguageProvider>
+			<RouterProvider router={router} context={{ queryClient }} />
+		</LanguageProvider>,
+		{ queryClient },
+	)
+
+	return router
+}
+
 describe("Barn residences homepage", () => {
 	it("renders the listings page at /barn on the Fahari host tree", async () => {
-		const queryClient = createTestQueryClient()
-		const router = createAppRouter(queryClient, "fahari")
-		await router.navigate({ to: "/barn" })
-
-		renderWithQueryClient(
-			<LanguageProvider>
-				<RouterProvider router={router} context={{ queryClient }} />
-			</LanguageProvider>,
-			{ queryClient },
-		)
+		const router = await renderFahariPage("/barn")
 
 		await waitFor(() => {
 			expect(
@@ -86,16 +92,7 @@ describe("Barn residences homepage", () => {
 	})
 
 	it("keeps the Fahari home page on /", async () => {
-		const queryClient = createTestQueryClient()
-		const router = createAppRouter(queryClient, "fahari")
-		await router.navigate({ to: "/" })
-
-		renderWithQueryClient(
-			<LanguageProvider>
-				<RouterProvider router={router} context={{ queryClient }} />
-			</LanguageProvider>,
-			{ queryClient },
-		)
+		await renderFahariPage("/")
 
 		await waitFor(() => {
 			expect(
@@ -110,16 +107,7 @@ describe("Barn residences homepage", () => {
 	})
 
 	it("brands the tab as The Barn on /barn", async () => {
-		const queryClient = createTestQueryClient()
-		const router = createAppRouter(queryClient, "fahari")
-		await router.navigate({ to: "/barn" })
-
-		renderWithQueryClient(
-			<LanguageProvider>
-				<RouterProvider router={router} context={{ queryClient }} />
-			</LanguageProvider>,
-			{ queryClient },
-		)
+		await renderFahariPage("/barn")
 
 		await waitFor(() => {
 			expect(document.title).toBe("The Barn")
