@@ -12,21 +12,13 @@ export type ResidenceListing = {
 	availableLabel: string
 }
 
-function formatLocationLabel(location: string) {
-	const parts = location.trim().split(/\s+/).filter(Boolean)
-	if (parts.length === 2) {
-		return `${parts[0]}, ${parts[1]}`.toUpperCase()
-	}
-	return location.toUpperCase()
-}
-
 export function listingFromResidence(
 	residence: Residence,
 	coverImageUrl: string,
 ): ResidenceListing {
 	return {
 		name: residence.name,
-		locationLabel: formatLocationLabel(residence.location),
+		locationLabel: residence.location,
 		description: residence.description,
 		coverImageUrl,
 		availableLabel: "AVAILABLE TO RENT",

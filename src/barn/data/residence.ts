@@ -51,7 +51,7 @@ export type Residence = {
 export const oaksResidence: Residence = {
 	name: "the oaks",
 	description: "Shared apartment - 3 private rooms - ogba lagos",
-	location: "ogba lagos",
+	location: "ogba, lagos",
 	yearlyRent: 4_860_000,
 	numberOfPerson: 3,
 	recommendedIncomeLevel: 600_000,

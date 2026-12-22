@@ -9,7 +9,8 @@ describe("oaks listing", () => {
 		)
 		expect(oaksListing.name).toBe(oaksResidence.name)
 		expect(oaksListing.name).toBe("the oaks")
-		expect(oaksListing.locationLabel).toBe("OGBA, LAGOS")
+		expect(oaksListing.locationLabel).toBe(oaksResidence.location)
+		expect(oaksListing.locationLabel).toBe("ogba, lagos")
 		expect(oaksListing.description).toBe(oaksResidence.description)
 		expect(oaksListing.description).toBe(
 			"Shared apartment - 3 private rooms - ogba lagos",

@@ -56,7 +56,7 @@ export function BarnResidencesPage() {
 									{oaksListing.availableLabel}
 								</p>
 							</div>
-							<p className="font-[family-name:var(--font-barn-caption)] text-[11px] font-medium tracking-[1.8px] text-[var(--barn-ink-faint)]">
+							<p className="font-[family-name:var(--font-barn-caption)] text-[11px] font-medium tracking-[1.8px] text-[var(--barn-ink-faint)] uppercase">
 								{oaksListing.locationLabel}
 							</p>
 							<h2 className="font-[family-name:var(--font-barn-display)] text-[32px] font-normal capitalize">

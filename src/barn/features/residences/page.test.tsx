@@ -31,7 +31,7 @@ describe("Barn residences homepage", () => {
 		expect(
 			screen.getByRole("heading", { name: "the oaks" }),
 		).toBeInTheDocument()
-		expect(screen.getByText("OGBA, LAGOS")).toBeInTheDocument()
+		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
 		expect(
 			screen.getByText("Shared apartment - 3 private rooms - ogba lagos"),
 		).toBeInTheDocument()
