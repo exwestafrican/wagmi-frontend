@@ -74,11 +74,9 @@ describe("Barn residences homepage", () => {
 		expect(
 			screen.getByRole("heading", { name: "Coming Soon" }),
 		).toBeInTheDocument()
-		expect(screen.getByText("ABOUT")).toBeInTheDocument()
-		expect(screen.getAllByText("CONTACT").length).toBeGreaterThan(0)
-		expect(
-			screen.queryByRole("link", { name: "ABOUT" }),
-		).not.toBeInTheDocument()
+		expect(screen.queryByText("ABOUT")).not.toBeInTheDocument()
+		expect(screen.getAllByText("CONTACT")).toHaveLength(1)
+		expect(screen.getAllByText("THE BARN").length).toBeGreaterThan(0)
 		expect(
 			screen.queryByRole("link", { name: "CONTACT" }),
 		).not.toBeInTheDocument()

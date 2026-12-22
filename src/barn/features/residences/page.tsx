@@ -5,8 +5,6 @@ import { ResidenceCard } from "@barn/features/residences/components/residence-ca
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
 import { Separator } from "@common/components/ui/separator.tsx"
 
-const NAV_LABELS = ["ABOUT", "CONTACT"] as const
-
 export function BarnResidencesPage() {
 	const currentYear = new Date().getFullYear()
 
@@ -14,7 +12,7 @@ export function BarnResidencesPage() {
 		<BarnTheme>
 			<div className="barn-page flex min-h-screen w-full flex-col bg-barn-bg text-barn-ink">
 				<header className="w-full">
-					<Container className="flex h-[72px] items-center justify-between">
+					<Container className="flex h-[72px] items-center">
 						<div className="flex items-center gap-2.5">
 							<span
 								aria-hidden="true"
@@ -24,16 +22,6 @@ export function BarnResidencesPage() {
 								THE BARN
 							</p>
 						</div>
-						<nav aria-label="Barn" className="flex items-center gap-9">
-							{NAV_LABELS.map((label) => (
-								<span
-									key={label}
-									className="font-barn-caption text-[11px] font-medium tracking-[1.5px]"
-								>
-									{label}
-								</span>
-							))}
-						</nav>
 					</Container>
 				</header>
 
