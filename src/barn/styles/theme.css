@@ -3,6 +3,25 @@
  * Scoped to `.barn`, which <BarnTheme> puts on <html> while a Barn page is mounted.
  */
 
+@theme inline {
+	--font-barn-display: "Instrument Serif", serif;
+	--font-barn-body: "Instrument Sans", sans-serif;
+	--font-barn-caption: "DM Sans", sans-serif;
+
+	--color-barn-bg: var(--barn-bg);
+	--color-barn-bg-muted: var(--barn-bg-muted);
+	--color-barn-ink: var(--barn-ink);
+	--color-barn-ink-soft: var(--barn-ink-soft);
+	--color-barn-ink-faint: var(--barn-ink-faint);
+	--color-barn-inverse: var(--barn-inverse);
+	--color-barn-dark: var(--barn-dark);
+	--color-barn-accent: var(--barn-accent);
+	--color-barn-border: var(--barn-border);
+	--color-barn-footer-blurb: var(--barn-footer-blurb);
+	--color-barn-footer-contact: var(--barn-footer-contact);
+	--color-barn-footer-rule: var(--barn-footer-rule);
+}
+
 .barn {
 	--barn-bg: #f6f5f1;
 	--barn-bg-muted: #e8e6e1;
