@@ -29,13 +29,13 @@ describe("Barn residences homepage", () => {
 		})
 
 		expect(
-			screen.getByRole("heading", { name: "The Oaks" }),
+			screen.getByRole("heading", { name: "the oaks" }),
 		).toBeInTheDocument()
 		expect(screen.getByText("OGBA, LAGOS")).toBeInTheDocument()
 		expect(
-			screen.getByText("Shared apartment · 3 private rooms · Ogba, Lagos"),
+			screen.getByText("Shared apartment - 3 private rooms - ogba lagos"),
 		).toBeInTheDocument()
-		expect(screen.getByAltText("The Oaks common room")).toHaveAttribute(
+		expect(screen.getByAltText("the oaks common room")).toHaveAttribute(
 			"src",
 			"/barn/oaks/common_room.png",
 		)

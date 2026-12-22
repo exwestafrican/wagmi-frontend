@@ -59,11 +59,11 @@ export function BarnResidencesPage() {
 							<p className="font-[family-name:var(--font-barn-caption)] text-[11px] font-medium tracking-[1.8px] text-[var(--barn-ink-faint)]">
 								{oaksListing.locationLabel}
 							</p>
-							<h2 className="font-[family-name:var(--font-barn-display)] text-[32px] font-normal">
+							<h2 className="font-[family-name:var(--font-barn-display)] text-[32px] font-normal capitalize">
 								{oaksListing.name}
 							</h2>
 							<p className="font-[family-name:var(--font-barn-body)] text-sm text-[var(--barn-ink-soft)]">
-								{oaksListing.meta}
+								{oaksListing.description}
 							</p>
 							<p className="font-[family-name:var(--font-barn-caption)] text-xs font-medium tracking-[1.5px]">
 								VIEW RESIDENCE →

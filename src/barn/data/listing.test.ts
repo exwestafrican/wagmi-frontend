@@ -7,10 +7,12 @@ describe("oaks listing", () => {
 		expect(oaksListing).toEqual(
 			listingFromResidence(oaksResidence, OAKS_CARD_IMAGE_URL),
 		)
-		expect(oaksListing.name).toBe("The Oaks")
+		expect(oaksListing.name).toBe(oaksResidence.name)
+		expect(oaksListing.name).toBe("the oaks")
 		expect(oaksListing.locationLabel).toBe("OGBA, LAGOS")
-		expect(oaksListing.meta).toBe(
-			"Shared apartment · 3 private rooms · Ogba, Lagos",
+		expect(oaksListing.description).toBe(oaksResidence.description)
+		expect(oaksListing.description).toBe(
+			"Shared apartment - 3 private rooms - ogba lagos",
 		)
 		expect(oaksListing.coverImageUrl).toBe("/barn/oaks/common_room.png")
 		expect(oaksResidence.coverImageUrl).toBe("public/barn/oaks/foyer.png")
