@@ -1,8 +1,4 @@
-import {
-	OAKS_CARD_IMAGE_URL,
-	type Residence,
-	oaksResidence,
-} from "@barn/data/residence.ts"
+import { type Residence, oaksResidence } from "@barn/data/residence.ts"
 
 export type ResidenceListing = {
 	name: string
@@ -12,22 +8,16 @@ export type ResidenceListing = {
 	availableLabel: string
 }
 
-export function listingFromResidence(
-	residence: Residence,
-	coverImageUrl: string,
-): ResidenceListing {
+export function listingFromResidence(residence: Residence): ResidenceListing {
 	return {
 		name: residence.name,
 		locationLabel: residence.location,
 		description: residence.description,
-		coverImageUrl,
+		coverImageUrl: residence.coverImageUrl,
 		availableLabel: "AVAILABLE TO RENT",
 	}
 }
 
-export const oaksListing = listingFromResidence(
-	oaksResidence,
-	OAKS_CARD_IMAGE_URL,
-)
+export const oaksListing = listingFromResidence(oaksResidence)
 
 export const residences = [oaksListing]

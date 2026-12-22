@@ -47,7 +47,6 @@ export type Residence = {
 }
 
 // Demo residence from Tumisé. Homepage listing fields come from this object.
-// The Oaks card image is confirmed separately as common_room.png.
 export const oaksResidence: Residence = {
 	name: "the oaks",
 	description: "Shared apartment - 3 private rooms - ogba lagos",
@@ -55,7 +54,7 @@ export const oaksResidence: Residence = {
 	yearlyRent: 4_860_000,
 	numberOfPerson: 3,
 	recommendedIncomeLevel: 600_000,
-	coverImageUrl: "public/barn/oaks/foyer.png",
+	coverImageUrl: "/barn/oaks/common_room.png",
 	otherImages: [""],
 	mainSection: {
 		name: "overview",
@@ -165,7 +164,5 @@ export const oaksResidence: Residence = {
 		{ name: "ikeja city mall", duration: 20, approximate: true },
 	],
 }
-
-export const OAKS_CARD_IMAGE_URL = "/barn/oaks/common_room.png"
 
 export const BARN_CONTACT_EMAIL = "thebarnoaks@gmail.com"
