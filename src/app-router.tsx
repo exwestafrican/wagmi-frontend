@@ -1,3 +1,4 @@
+import { createBarnRouteTree } from "@barn/routing/index.ts"
 import type { Product } from "@common/hooks/use-product-branding.ts"
 import { productFromHost } from "@common/product-from-host.ts"
 import { getEnvoyeRouteChildren } from "@envoye/routes.ts"
@@ -20,6 +21,7 @@ function createRegisteredRouter(queryClient: QueryClient) {
 		routeTree: rootRoute.addChildren([
 			...getEnvoyeRouteChildren(),
 			...createFahariRouteTree(rootRoute),
+			...createBarnRouteTree(rootRoute),
 		]),
 		context: { queryClient },
 		...defaultRouterOptions,
@@ -34,7 +36,7 @@ export function createAppRouter(
 ): AppRouter {
 	const routeTree = rootRoute.addChildren(
 		product === "fahari"
-			? createFahariRouteTree(rootRoute)
+			? [...createFahariRouteTree(rootRoute), ...createBarnRouteTree(rootRoute)]
 			: getEnvoyeRouteChildren(),
 	)
 
