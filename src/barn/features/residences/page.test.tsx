@@ -89,6 +89,11 @@ describe("Barn residences homepage", () => {
 		).toHaveAttribute("href", "mailto:thebarnoaks@gmail.com")
 		expect(screen.getByText("somewhere on earth")).toBeInTheDocument()
 		expect(
+			screen.getByText(
+				`© ${new Date().getFullYear()} The Barn. All rights reserved.`,
+			),
+		).toBeInTheDocument()
+		expect(
 			screen.queryByText("Ogba, Ikeja, Lagos, Nigeria"),
 		).not.toBeInTheDocument()
 		expect(screen.queryByText("hello@thebarn.ng")).not.toBeInTheDocument()

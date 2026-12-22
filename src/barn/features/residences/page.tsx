@@ -8,6 +8,8 @@ import { Separator } from "@common/components/ui/separator.tsx"
 const NAV_LABELS = ["ABOUT", "CONTACT"] as const
 
 export function BarnResidencesPage() {
+	const currentYear = new Date().getFullYear()
+
 	return (
 		<BarnTheme>
 			<div className="barn-page flex min-h-screen w-full flex-col bg-[var(--barn-bg)] text-[var(--barn-ink)]">
@@ -95,7 +97,7 @@ export function BarnResidencesPage() {
 							<Separator className="bg-[var(--barn-footer-rule)]" />
 							<div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between">
 								<p className="font-[family-name:var(--font-barn-caption)] text-xs text-[var(--barn-ink-faint)]">
-									© 2026 The Barn. All rights reserved.
+									© {currentYear} The Barn. All rights reserved.
 								</p>
 								<p className="font-[family-name:var(--font-barn-caption)] text-xs text-[var(--barn-ink-faint)]">
 									Privacy · Terms
