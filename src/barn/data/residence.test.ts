@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 
 describe("oaks residence", () => {
 	it("stores the homepage fields and the Oaks card image", () => {
-		expect(oaksResidence.name).toBe("the oaks")
+		expect(oaksResidence.name).toBe("iroko")
 		expect(oaksResidence.location).toBe("ogba, lagos")
 		expect(oaksResidence.description).toBe(
 			"Shared apartment - 3 private rooms - ogba lagos",

@@ -20,7 +20,7 @@ export function createBarnRouteTree(parentRoute: AnyRoute) {
 		path: "barn/oaks",
 		component: BarnOaksPage,
 		head: () => ({
-			meta: [{ title: "The Oaks" }],
+			meta: [{ title: "Iroko" }],
 		}),
 	})
 

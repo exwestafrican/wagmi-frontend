@@ -50,14 +50,15 @@ describe("Barn residences homepage", () => {
 				"Thoughtfully kept apartments in Ogba — designed for everyday ease, natural light, and a home that feels settled from day one.",
 			),
 		).not.toBeInTheDocument()
+		expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
 		expect(
-			screen.getByRole("heading", { name: "the oaks" }),
-		).toBeInTheDocument()
+			screen.queryByRole("heading", { name: "the oaks" }),
+		).not.toBeInTheDocument()
 		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
 		expect(
 			screen.getByText("Shared apartment - 3 private rooms - ogba lagos"),
 		).toBeInTheDocument()
-		expect(screen.getByAltText("the oaks common room")).toHaveAttribute(
+		expect(screen.getByAltText("iroko common room")).toHaveAttribute(
 			"src",
 			"/barn/oaks/common_room.png",
 		)
@@ -120,14 +121,12 @@ describe("Barn residences homepage", () => {
 		expect(router.state.location.pathname).toBe("/")
 	})
 
-	it("opens The Oaks page from the residence card", async () => {
+	it("opens the Iroko page from the residence card", async () => {
 		const user = userEvent.setup()
 		const router = await navigateToListingPage()
 
 		await waitFor(() => {
-			expect(
-				screen.getByRole("heading", { name: "the oaks" }),
-			).toBeInTheDocument()
+			expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
 		})
 
 		await user.click(screen.getByRole("link", { name: /VIEW RESIDENCE/ }))
@@ -135,9 +134,7 @@ describe("Barn residences homepage", () => {
 		await waitFor(() => {
 			expect(router.state.location.pathname).toBe("/barn/oaks")
 		})
-		expect(
-			screen.getByRole("heading", { name: "the oaks" }),
-		).toBeInTheDocument()
+		expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
 		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
 		expect(
 			screen.queryByRole("heading", {
@@ -146,20 +143,18 @@ describe("Barn residences homepage", () => {
 		).not.toBeInTheDocument()
 	})
 
-	it("renders The Oaks page at /barn/oaks", async () => {
+	it("renders the Iroko page at /barn/oaks", async () => {
 		const router = await renderFahariPage("/barn/oaks")
 
 		await waitFor(() => {
-			expect(
-				screen.getByRole("heading", { name: "the oaks" }),
-			).toBeInTheDocument()
+			expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
 		})
 		expect(router.state.location.pathname).toBe("/barn/oaks")
 		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
 		expect(
 			screen.getByRole("link", { name: "← ALL RESIDENCES" }),
 		).toHaveAttribute("href", "/barn")
-		expect(document.title).toBe("The Oaks")
+		expect(document.title).toBe("Iroko")
 	})
 
 	it("brands the tab as The Barn on /barn", async () => {
