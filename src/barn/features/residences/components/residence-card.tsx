@@ -17,7 +17,8 @@ type ResidenceCardProps = {
 export function ResidenceCard({ residence }: ResidenceCardProps) {
 	return (
 		<Link
-			to="/barn/oaks"
+			to="/barn/view"
+			search={{ code: "oaks" }}
 			className="group block cursor-pointer text-barn-ink no-underline"
 		>
 			<Card className="gap-[18px] rounded-none border-0 bg-transparent py-0 text-barn-ink shadow-none">
