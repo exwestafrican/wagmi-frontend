@@ -64,7 +64,7 @@ export const oaksResidence: Residence = {
 				node: "h",
 				content: [
 					{
-						type: "text",
+						type: "p",
 						value: "designed to breath - and work together".split(" "),
 						bold: [],
 						underline: [],
