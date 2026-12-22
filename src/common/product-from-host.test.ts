@@ -16,13 +16,6 @@ describe("productFromHost", () => {
 		expect(productFromHost("Fahari.Localhost")).toBe("fahari")
 	})
 
-	test("treats barn hosts as Barn", () => {
-		expect(productFromHost("barn.io")).toBe("barn")
-		expect(productFromHost("www.barn.io")).toBe("barn")
-		expect(productFromHost("barn.localhost")).toBe("barn")
-		expect(productFromHost("Barn.Localhost")).toBe("barn")
-	})
-
 	test("defaults unknown hosts, including localhost, to Envoye", () => {
 		expect(productFromHost("localhost")).toBe("envoye")
 		expect(productFromHost("127.0.0.1")).toBe("envoye")

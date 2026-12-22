@@ -1,5 +1,8 @@
-import { listingFromResidence, oaksListing } from "@barn/data/listing.ts"
-import { OAKS_CARD_IMAGE_URL, oaksResidence } from "@barn/data/residence.ts"
+import { listingFromResidence, oaksListing } from "@fahari/barn/data/listing.ts"
+import {
+	OAKS_CARD_IMAGE_URL,
+	oaksResidence,
+} from "@fahari/barn/data/residence.ts"
 import { describe, expect, it } from "vitest"
 
 describe("oaks listing", () => {

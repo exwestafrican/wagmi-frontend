@@ -1,6 +1,6 @@
-import { oaksListing } from "@barn/data/listing.ts"
-import { BARN_CONTACT_EMAIL } from "@barn/data/residence.ts"
-import { BarnTheme } from "@barn/theme/barn-theme.tsx"
+import { oaksListing } from "@fahari/barn/data/listing.ts"
+import { BARN_CONTACT_EMAIL } from "@fahari/barn/data/residence.ts"
+import { BarnTheme } from "@fahari/barn/theme/barn-theme.tsx"
 
 const NAV_LABELS = ["ABOUT", "CONTACT"] as const
 

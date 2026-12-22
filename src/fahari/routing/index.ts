@@ -1,4 +1,5 @@
 import { titleCase } from "@common/utils/sentence-case.ts"
+import { createBarnRouteTree } from "@fahari/barn/routing/index.ts"
 import { FahariAdminPages, FahariPages } from "@fahari/constants.ts"
 import { AdminAccountsPage } from "@fahari/features/admin/accounts/page.tsx"
 import AdminDashboardPage from "@fahari/features/admin/admin-dashboard.page.tsx"
@@ -109,6 +110,7 @@ export function createFahariRouteTree(parentRoute: AnyRoute) {
 
 	return [
 		fahariHomeRoute,
+		...createBarnRouteTree(parentRoute),
 		...(import.meta.env.DEV ? [fahariDesignSystemRoute] : []),
 		fahariBookingSuccessRoute,
 		fahariBookingRoute,

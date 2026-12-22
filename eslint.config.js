@@ -43,31 +43,6 @@ export default tseslint.config(
 							from: "./src/fahari",
 							message: "Common cannot import from Fahari",
 						},
-						{
-							target: "./src/barn",
-							from: "./src/envoye",
-							message: "Barn cannot import from Envoye",
-						},
-						{
-							target: "./src/barn",
-							from: "./src/fahari",
-							message: "Barn cannot import from Fahari",
-						},
-						{
-							target: "./src/envoye",
-							from: "./src/barn",
-							message: "Envoye cannot import from Barn",
-						},
-						{
-							target: "./src/fahari",
-							from: "./src/barn",
-							message: "Fahari cannot import from Barn",
-						},
-						{
-							target: "./src/common",
-							from: "./src/barn",
-							message: "Common cannot import from Barn",
-						},
 					],
 				},
 			],

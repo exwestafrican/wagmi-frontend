@@ -2,7 +2,7 @@ import {
 	OAKS_CARD_IMAGE_URL,
 	type Residence,
 	oaksResidence,
-} from "@barn/data/residence.ts"
+} from "@fahari/barn/data/residence.ts"
 
 export type ResidenceListing = {
 	name: string
