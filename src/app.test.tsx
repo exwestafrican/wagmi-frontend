@@ -90,6 +90,15 @@ describe("createAppRouter", () => {
 			).toBeInTheDocument()
 		})
 		expect(router.state.location.pathname).toBe("/barn")
+		expect(
+			screen.getByText(
+				"Thoughtfully kept apartments in designed for everyday ease, natural light, and a home that feels settled from day one.",
+			),
+		).toBeInTheDocument()
+		expect(screen.getByText("somewhere on earth")).toBeInTheDocument()
+		expect(
+			screen.queryByText("Ogba, Ikeja, Lagos, Nigeria"),
+		).not.toBeInTheDocument()
 	})
 
 	it("brands the tab as Fahari on Fahari routes", async () => {

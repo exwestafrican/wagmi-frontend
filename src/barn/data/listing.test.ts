@@ -1,4 +1,8 @@
-import { listingFromResidence, oaksListing } from "@barn/data/listing.ts"
+import {
+	listingFromResidence,
+	oaksListing,
+	residences,
+} from "@barn/data/listing.ts"
 import { OAKS_CARD_IMAGE_URL, oaksResidence } from "@barn/data/residence.ts"
 import { describe, expect, it } from "vitest"
 
@@ -17,5 +21,6 @@ describe("oaks listing", () => {
 		)
 		expect(oaksListing.coverImageUrl).toBe("/barn/oaks/common_room.png")
 		expect(oaksResidence.coverImageUrl).toBe("public/barn/oaks/foyer.png")
+		expect(residences).toEqual([oaksListing])
 	})
 })

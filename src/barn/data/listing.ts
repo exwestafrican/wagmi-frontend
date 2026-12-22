@@ -29,3 +29,5 @@ export const oaksListing = listingFromResidence(
 	oaksResidence,
 	OAKS_CARD_IMAGE_URL,
 )
+
+export const residences = [oaksListing]

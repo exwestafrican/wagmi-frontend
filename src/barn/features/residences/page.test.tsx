@@ -28,6 +28,17 @@ describe("Barn residences homepage", () => {
 			).toBeInTheDocument()
 		})
 
+		const heroBody = screen.getByText(
+			"Thoughtfully kept apartments in designed for everyday ease, natural light, and a home that feels settled from day one.",
+		)
+		expect(heroBody).toBeInTheDocument()
+		expect(heroBody).toHaveClass("w-full")
+		expect(heroBody.className).not.toMatch(/max-w-/)
+		expect(
+			screen.queryByText(
+				"Thoughtfully kept apartments in Ogba — designed for everyday ease, natural light, and a home that feels settled from day one.",
+			),
+		).not.toBeInTheDocument()
 		expect(
 			screen.getByRole("heading", { name: "the oaks" }),
 		).toBeInTheDocument()
@@ -39,9 +50,18 @@ describe("Barn residences homepage", () => {
 			"src",
 			"/barn/oaks/common_room.png",
 		)
+		const listings = screen.getByTestId("barn-listings")
+		expect(listings).toHaveClass("mx-auto", "max-w-[1200px]", "px-5")
+		expect(listings.className).not.toMatch(/(?:^|\s)w-screen(?:\s|$)/)
 		expect(screen.getByText("VIEW RESIDENCE →")).toBeInTheDocument()
 		expect(
 			screen.getByRole("button", { name: "SIGN UP FOR UPDATES" }),
+		).toBeInTheDocument()
+		expect(
+			screen.getByRole("heading", { name: "More homes on the way" }),
+		).toBeInTheDocument()
+		expect(
+			screen.getByRole("heading", { name: "Coming Soon" }),
 		).toBeInTheDocument()
 		expect(screen.getByText("ABOUT")).toBeInTheDocument()
 		expect(screen.getAllByText("CONTACT").length).toBeGreaterThan(0)
@@ -57,6 +77,10 @@ describe("Barn residences homepage", () => {
 		expect(
 			screen.getByRole("link", { name: "thebarnoaks@gmail.com" }),
 		).toHaveAttribute("href", "mailto:thebarnoaks@gmail.com")
+		expect(screen.getByText("somewhere on earth")).toBeInTheDocument()
+		expect(
+			screen.queryByText("Ogba, Ikeja, Lagos, Nigeria"),
+		).not.toBeInTheDocument()
 		expect(screen.queryByText("hello@thebarn.ng")).not.toBeInTheDocument()
 		expect(router.state.location.pathname).toBe("/barn")
 	})
