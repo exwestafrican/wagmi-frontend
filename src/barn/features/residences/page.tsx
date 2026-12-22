@@ -40,7 +40,7 @@ export function BarnResidencesPage() {
 				<main className="flex w-full flex-1 flex-col">
 					<Container
 						as="section"
-						className="flex flex-col gap-5 pt-8 pb-5 md:pt-20 md:pb-16"
+						className="flex flex-col gap-5 pt-8 pb-2 md:pt-20 md:pb-6"
 					>
 						<p className="font-[family-name:var(--font-barn-caption)] text-[11px] font-medium tracking-[2px] text-[var(--barn-ink-faint)]">
 							RESIDENTIAL RENTALS
@@ -56,7 +56,7 @@ export function BarnResidencesPage() {
 
 					<Container
 						as="section"
-						className="grid grid-cols-1 gap-5 pt-6 pb-8 md:grid-cols-2 md:gap-10 md:pb-20"
+						className="grid grid-cols-1 gap-5 pt-2 pb-8 md:grid-cols-2 md:gap-10 md:pb-20"
 						data-testid="barn-listings"
 					>
 						{residences.map((residence) => (
