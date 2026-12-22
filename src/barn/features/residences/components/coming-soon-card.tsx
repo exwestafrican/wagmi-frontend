@@ -33,7 +33,7 @@ export function ComingSoonCard() {
 			</CardHeader>
 			<CardContent className="flex flex-col gap-[18px] px-0">
 				<p className="font-barn-caption text-[11px] font-medium tracking-[1.8px] text-barn-ink-faint">
-					LAGOS & BEYOND
+					LAGOS
 				</p>
 				<CardTitle className="font-barn-display text-[32px] leading-none font-normal">
 					<h2 className="font-[inherit] text-[length:inherit] font-[inherit]">
