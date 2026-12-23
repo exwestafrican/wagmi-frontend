@@ -1,4 +1,5 @@
 import { IrokoDetails } from "@barn/features/residences/details/iroko.tsx"
+import type { ComponentType } from "react"
 
 export enum ResidenceStatus {
 	AVAILABLE = "AVAILABLE",
@@ -15,7 +16,7 @@ export type Residence = {
 	recommendedIncomeLevel: number
 	coverImageUrl: string
 	otherImages: string[]
-	details: typeof IrokoDetails
+	details: ComponentType<{ residence: Residence }>
 	facilityAndAmenities: {
 		name: string
 		tooltip?: string
