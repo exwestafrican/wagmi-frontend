@@ -159,7 +159,7 @@ describe("Barn residences homepage", () => {
 			screen.getByText("costs below are shown per person"),
 		).toBeInTheDocument()
 		expect(screen.getByText("3-bedroom shared apartment")).toBeInTheDocument()
-		expect(screen.getByText("Available")).toBeInTheDocument()
+		expect(screen.getByText("AVAILABLE")).toBeInTheDocument()
 		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
 			"src",
 			"/barn/oaks/common_room.png",

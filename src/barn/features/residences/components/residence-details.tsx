@@ -1,9 +1,5 @@
-import type { Residence, ResidenceStatus } from "@barn/data/residence.ts"
+import type { Residence } from "@barn/data/residence.ts"
 import { Container } from "@barn/features/residences/components/container.tsx"
-
-function statusLabel(status: ResidenceStatus): string {
-	return status.charAt(0) + status.slice(1).toLowerCase()
-}
 
 export function ResidenceDetails({ residence }: { residence: Residence }) {
 	return (
@@ -38,8 +34,8 @@ export function ResidenceDetails({ residence }: { residence: Residence }) {
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 							Status
 						</p>
-						<p className="mt-2 font-barn-body text-base text-barn-ink">
-							{statusLabel(residence.status)}
+						<p className="mt-2 font-barn-body text-base text-barn-ink lowercase first-letter:uppercase">
+							{residence.status}
 						</p>
 					</div>
 				</Container>
