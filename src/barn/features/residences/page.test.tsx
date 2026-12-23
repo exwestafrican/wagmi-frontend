@@ -208,6 +208,39 @@ describe("Barn residences homepage", () => {
 		)
 		expect(screen.getByText("1 / 11")).toBeInTheDocument()
 
+		expect(screen.getByText("Facilities & amenities")).toBeInTheDocument()
+		expect(screen.getByText("Washing Machine")).toBeInTheDocument()
+		expect(screen.getByText("Generator")).toBeInTheDocument()
+		expect(screen.getByText("Microwave")).toBeInTheDocument()
+		expect(screen.getByText("Fitted Kitchen")).toBeInTheDocument()
+		expect(screen.getByText("Fridge")).toBeInTheDocument()
+		expect(screen.getAllByText("Included")).toHaveLength(5)
+		expect(screen.queryByText("washing machine")).not.toBeInTheDocument()
+		expect(
+			screen.getByRole("heading", { name: "Monthly utilities" }),
+		).toBeInTheDocument()
+		expect(
+			screen.getByText("Shared charges, billed per person each month."),
+		).toBeInTheDocument()
+		expect(screen.getByText("Facility Management")).toBeInTheDocument()
+		expect(screen.getByText("Utility Management")).toBeInTheDocument()
+		expect(screen.getByText("Water")).toBeInTheDocument()
+		expect(screen.getByText("Internet")).toBeInTheDocument()
+		expect(screen.getAllByText("₦25,000")).toHaveLength(2)
+		expect(screen.getByText("₦23,145")).toBeInTheDocument()
+		expect(screen.getByText("₦23,567")).toBeInTheDocument()
+		expect(screen.queryByText("utility management")).not.toBeInTheDocument()
+		await user.click(
+			screen.getByRole("button", { name: "About Utility Management" }),
+		)
+		expect(
+			(
+				await screen.findAllByText(
+					"we use this to maintain facilities provided like generator, pumping machine, fridge etc.",
+				)
+			).length,
+		).toBeGreaterThan(0)
+
 		await user.click(screen.getByRole("button", { name: "VIEW ALL 11" }))
 		expect(
 			screen.getByRole("heading", { name: "All photographs" }),
