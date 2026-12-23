@@ -70,6 +70,37 @@ describe("createAppRouter", () => {
 		).toBe("/favicon.ico")
 	})
 
+	it("renders the Barn residences homepage at /barn on the Fahari tree", async () => {
+		const queryClient = createTestQueryClient()
+		const router = createAppRouter(queryClient, "fahari")
+		await router.navigate({ to: "/barn" })
+
+		renderWithQueryClient(
+			<LanguageProvider>
+				<RouterProvider router={router} context={{ queryClient }} />
+			</LanguageProvider>,
+			{ queryClient },
+		)
+
+		await waitFor(() => {
+			expect(
+				screen.getByRole("heading", {
+					name: "Quiet living, close to everything.",
+				}),
+			).toBeInTheDocument()
+		})
+		expect(router.state.location.pathname).toBe("/barn")
+		expect(
+			screen.getByText(
+				"Thoughtfully kept apartments designed for everyday ease, natural light, and a home that feels settled from day one.",
+			),
+		).toBeInTheDocument()
+		expect(screen.getByText("somewhere on earth")).toBeInTheDocument()
+		expect(
+			screen.queryByText("Ogba, Ikeja, Lagos, Nigeria"),
+		).not.toBeInTheDocument()
+	})
+
 	it("brands the tab as Fahari on Fahari routes", async () => {
 		const queryClient = createTestQueryClient()
 		const router = createAppRouter(queryClient, "fahari")
