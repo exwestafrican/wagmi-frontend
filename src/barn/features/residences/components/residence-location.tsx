@@ -29,17 +29,11 @@ export function ResidenceLocation({ residence }: { residence: Residence }) {
 					</a>
 				</div>
 
-				<div className="grid w-full grid-cols-2 border border-barn-footer-rule md:w-[420px] md:shrink-0">
-					{locationDetails.nearbyPlaces.map((place, index) => (
+				<div className="grid w-full grid-cols-2 gap-x-8 gap-y-8 pt-2 md:w-[420px] md:shrink-0 md:pt-6">
+					{locationDetails.nearbyPlaces.map((place) => (
 						<div
 							key={place.name}
-							className={[
-								"px-5 py-6",
-								index % 2 === 0 ? "border-r border-barn-footer-rule" : "",
-								index < 2 ? "border-b border-barn-footer-rule" : "",
-							]
-								.filter(Boolean)
-								.join(" ")}
+							className="border-t border-barn-footer-rule pt-4"
 						>
 							<p className="font-barn-display text-[28px] leading-none font-normal">
 								{place.time}

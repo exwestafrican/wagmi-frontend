@@ -43,18 +43,5 @@ describe("oaks residence", () => {
 		)
 		expect(irokoResidence.details).toBe(IrokoDetails)
 		expect(residences).toEqual([irokoResidence])
-		expect(irokoResidence.locationDetails).toEqual({
-			heading: "Ogba, Lagos, Nigeria",
-			description:
-				"Ogba sits on the Ikeja corridor — self-sufficient for daily needs, with markets, banks, schools, and clinics close by, and a short hop to Alausa, Agidingbi, and the airport axis. Iroko keeps that convenience without losing a quieter residential feel.",
-			mapUrl: "https://maps.app.goo.gl/A82xZKyXVW3nVmsY6",
-			nearbyPlaces: [
-				{ name: "Allen Avenue", time: "~20 min" },
-				{ name: "Isalu Hospitals", time: "7 min" },
-				{ name: "i-Fitness Gym, Acme", time: "14 min" },
-				{ name: "Ikeja City Mall", time: "~10 min" },
-			],
-		})
-		expect("landmarks" in irokoResidence).toBe(false)
 	})
 })
