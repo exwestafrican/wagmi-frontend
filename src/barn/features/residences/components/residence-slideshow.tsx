@@ -12,42 +12,41 @@ type ResidenceSlideshowProps = {
 }
 
 export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
-	const [index, setIndex] = useState(0)
+	const [currentIndex, setCurrentIndex] = useState(0)
 	const [viewAllOpen, setViewAllOpen] = useState(false)
 	const total = images.length
-	const current = images[index] ?? images[0]
-	const atStart = index === 0
-	const atEnd = index === total - 1
+	const current = images[currentIndex]
+	const atStart = currentIndex === 0
+	const atEnd = currentIndex === total - 1
+    
+    
+    function nextIndex() {
+        return setCurrentIndex(Math.min(currentIndex + 1, total - 1));
+    }
 
-	function goTo(nextIndex: number) {
-		if (nextIndex < 0 || nextIndex >= total) {
-			return
-		}
-		setIndex(nextIndex)
-	}
+    function previousIndex() {
+        return  setCurrentIndex(Math.max(currentIndex - 1, 0));
+    }
 
-	if (!current) {
-		return null
-	}
 
 	return (
 		<div className="flex w-full flex-col gap-4">
 			<div className="relative w-full overflow-hidden bg-barn-ink">
 				<img
 					src={current}
-					alt={`${name} ${index + 1} of ${total}`}
+					alt={`${name} ${currentIndex + 1} of ${total}`}
 					className="h-[280px] w-full object-cover md:h-[480px]"
 				/>
 				<div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-barn-ink/70 px-4 py-3 text-barn-inverse">
 					<div className="flex items-center gap-3">
 						<p className="font-barn-caption text-xs font-medium tracking-[1.2px]">
-							{index + 1} / {total}
+							{currentIndex + 1} / {total}
 						</p>
 						<button
 							type="button"
 							aria-label="Previous photo"
 							disabled={atStart}
-							onClick={() => goTo(index - 1)}
+							onClick={previousIndex}
 							className="inline-flex size-9 cursor-pointer items-center justify-center text-barn-inverse disabled:cursor-default disabled:opacity-40"
 						>
 							<ChevronLeft aria-hidden="true" className="size-5" />
@@ -56,7 +55,7 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 							type="button"
 							aria-label="Next photo"
 							disabled={atEnd}
-							onClick={() => goTo(index + 1)}
+							onClick={nextIndex}
 							className="inline-flex size-9 cursor-pointer items-center justify-center text-barn-inverse disabled:cursor-default disabled:opacity-40"
 						>
 							<ChevronRight aria-hidden="true" className="size-5" />
@@ -78,10 +77,10 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 						key={src}
 						type="button"
 						aria-label={`Show photo ${dotIndex + 1}`}
-						aria-current={dotIndex === index ? "true" : undefined}
-						onClick={() => goTo(dotIndex)}
+						aria-current={dotIndex === currentIndex ? "true" : undefined}
+						onClick={() => {}}
 						className={
-							dotIndex === index
+							dotIndex === currentIndex
 								? "h-1.5 w-5 cursor-pointer bg-barn-ink"
 								: "size-1.5 cursor-pointer rounded-full bg-barn-border"
 						}
@@ -103,7 +102,7 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 								key={src}
 								type="button"
 								onClick={() => {
-									setIndex(photoIndex)
+									setCurrentIndex(photoIndex)
 									setViewAllOpen(false)
 								}}
 								className="cursor-pointer overflow-hidden"
