@@ -1,5 +1,6 @@
 import { irokoResidence, residenceImages } from "@barn/data/residence.ts"
 import { Container } from "@barn/features/residences/components/container.tsx"
+import { ResidenceDetails } from "@barn/features/residences/components/residence-details.tsx"
 import { ResidenceSlideshow } from "@barn/features/residences/components/residence-slideshow.tsx"
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
 import { Link } from "@tanstack/react-router"
@@ -26,7 +27,7 @@ export function BarnOaksPage() {
 					</Container>
 				</header>
 				<main className="flex w-full flex-1 flex-col">
-					<Container className="flex flex-col gap-5 pt-4 pb-10 md:pt-10">
+					<Container className="flex flex-col gap-5 pt-4 pb-6 md:pt-10">
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.8px] text-barn-ink-faint uppercase">
 							{irokoResidence.location}
 						</p>
@@ -40,6 +41,9 @@ export function BarnOaksPage() {
 							images={residenceImages(irokoResidence)}
 							name={irokoResidence.name}
 						/>
+					</Container>
+					<ResidenceDetails residence={irokoResidence} />
+					<Container className="pt-6 pb-10">
 						<Link
 							to="/barn"
 							className="font-barn-caption text-xs font-medium tracking-[1.5px] text-barn-ink no-underline"

@@ -8,7 +8,9 @@ import { describe, expect, it } from "vitest"
 describe("oaks residence", () => {
 	it("stores the homepage fields and the Oaks card image", () => {
 		expect(irokoResidence.name).toBe("iroko")
+		expect(irokoResidence.type).toBe("3-bedroom shared apartment")
 		expect(irokoResidence.location).toBe("ogba, lagos")
+		expect(irokoResidence.status).toBe("AVAILABLE")
 		expect(irokoResidence.description).toBe(
 			"Shared apartment - 3 private rooms - ogba lagos",
 		)

@@ -135,7 +135,7 @@ describe("Barn residences homepage", () => {
 			expect(router.state.location.pathname).toBe("/barn/iroko")
 		})
 		expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
-		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
+		expect(screen.getAllByText("ogba, lagos").length).toBeGreaterThan(0)
 		expect(
 			screen.queryByRole("heading", {
 				name: "Quiet living, close to everything.",
@@ -150,11 +150,16 @@ describe("Barn residences homepage", () => {
 			expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
 		})
 		expect(router.state.location.pathname).toBe("/barn/iroko")
-		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
+		expect(screen.getAllByText("ogba, lagos").length).toBeGreaterThan(0)
 		expect(
 			screen.getByRole("link", { name: "← ALL RESIDENCES" }),
 		).toHaveAttribute("href", "/barn")
 		expect(document.title).toBe("Iroko")
+		expect(
+			screen.getByText("costs below are shown per person"),
+		).toBeInTheDocument()
+		expect(screen.getByText("3-bedroom shared apartment")).toBeInTheDocument()
+		expect(screen.getByText("Available")).toBeInTheDocument()
 		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
 			"src",
 			"/barn/oaks/common_room.png",

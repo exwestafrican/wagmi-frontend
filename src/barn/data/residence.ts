@@ -12,10 +12,16 @@ export type ResidenceHeadingNode = {
 	content: ResidenceRichTextMark[]
 }
 
+export enum ResidenceStatus {
+	AVAILABLE = "AVAILABLE",
+}
+
 export type Residence = {
 	name: string
 	description: string
+	type: string
 	location: string
+	status: ResidenceStatus
 	yearlyRent: number
 	numberOfPerson: number
 	recommendedIncomeLevel: number
@@ -50,7 +56,9 @@ export type Residence = {
 export const irokoResidence: Residence = {
 	name: "iroko",
 	description: "Shared apartment - 3 private rooms - ogba lagos",
+	type: "3-bedroom shared apartment",
 	location: "ogba, lagos",
+	status: ResidenceStatus.AVAILABLE,
 	yearlyRent: 4_860_000,
 	numberOfPerson: 3,
 	recommendedIncomeLevel: 600_000,
