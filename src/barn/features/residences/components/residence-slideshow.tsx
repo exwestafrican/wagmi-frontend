@@ -48,7 +48,7 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 							aria-label="Previous photo"
 							disabled={atStart}
 							onClick={() => goTo(index - 1)}
-							className="inline-flex size-9 items-center justify-center text-barn-inverse disabled:opacity-40"
+							className="inline-flex size-9 cursor-pointer items-center justify-center text-barn-inverse disabled:cursor-default disabled:opacity-40"
 						>
 							<ChevronLeft aria-hidden="true" className="size-5" />
 						</button>
@@ -57,7 +57,7 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 							aria-label="Next photo"
 							disabled={atEnd}
 							onClick={() => goTo(index + 1)}
-							className="inline-flex size-9 items-center justify-center text-barn-inverse disabled:opacity-40"
+							className="inline-flex size-9 cursor-pointer items-center justify-center text-barn-inverse disabled:cursor-default disabled:opacity-40"
 						>
 							<ChevronRight aria-hidden="true" className="size-5" />
 						</button>
@@ -65,7 +65,7 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 					<button
 						type="button"
 						onClick={() => setViewAllOpen(true)}
-						className="bg-barn-inverse px-3 py-2 font-barn-caption text-[11px] font-medium tracking-[1.2px] text-barn-ink"
+						className="cursor-pointer bg-barn-inverse px-3 py-2 font-barn-caption text-[11px] font-medium tracking-[1.2px] text-barn-ink"
 					>
 						VIEW ALL {total}
 					</button>
@@ -82,8 +82,8 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 						onClick={() => goTo(dotIndex)}
 						className={
 							dotIndex === index
-								? "h-1.5 w-5 bg-barn-ink"
-								: "size-1.5 rounded-full bg-barn-border"
+								? "h-1.5 w-5 cursor-pointer bg-barn-ink"
+								: "size-1.5 cursor-pointer rounded-full bg-barn-border"
 						}
 					/>
 				))}
@@ -106,7 +106,7 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 									setIndex(photoIndex)
 									setViewAllOpen(false)
 								}}
-								className="overflow-hidden"
+								className="cursor-pointer overflow-hidden"
 							>
 								<img
 									src={src}
