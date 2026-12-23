@@ -9,7 +9,14 @@ import { useState } from "react"
 export function ResidenceSlideshow({
 	images,
 	name,
-}: { images: string[]; name: string }) {
+	location,
+	description,
+}: {
+	images: string[]
+	name: string
+	location: string
+	description: string
+}) {
 	const [currentIndex, setCurrentIndex] = useState(0)
 	const [viewAllOpen, setViewAllOpen] = useState(false)
 	const total = images.length
@@ -26,15 +33,15 @@ export function ResidenceSlideshow({
 	}
 
 	return (
-		<div className="flex w-full flex-col gap-4">
-			<div className="relative w-full overflow-hidden bg-barn-ink">
+		<div className="flex w-full flex-col">
+			<div className="relative h-[calc(100dvh-72px-5.5rem)] w-full overflow-hidden bg-barn-ink">
 				<img
 					src={current}
 					alt={`${name} ${currentIndex + 1} of ${total}`}
-					className="h-[70vh] w-full object-cover md:h-[480px]"
+					className="h-full w-full object-cover"
 				/>
-				<div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-barn-ink/70 px-4 py-3 text-barn-inverse">
-					<div className="flex items-center gap-3">
+				<div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 px-4 py-3 text-barn-inverse">
+					<div className="flex items-center gap-3 bg-barn-ink/70 px-2 py-1">
 						<p className="font-barn-caption text-xs font-medium tracking-[1.2px]">
 							{currentIndex + 1} / {total}
 						</p>
@@ -65,23 +72,33 @@ export function ResidenceSlideshow({
 						VIEW ALL {total}
 					</button>
 				</div>
-			</div>
-
-			<div className="flex items-center justify-center gap-2">
-				{images.map((src, dotIndex) => (
-					<button
-						key={src}
-						type="button"
-						aria-label={`Show photo ${dotIndex + 1}`}
-						aria-current={dotIndex === currentIndex ? "true" : undefined}
-						onClick={() => setCurrentIndex(dotIndex)}
-						className={
-							dotIndex === currentIndex
-								? "h-1.5 w-5 cursor-pointer bg-barn-ink"
-								: "size-1.5 cursor-pointer rounded-full bg-barn-border"
-						}
-					/>
-				))}
+				<div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-barn-ink from-40% via-barn-ink/75 to-transparent px-5 pt-24 pb-8 text-barn-inverse md:px-10">
+					<p className="font-barn-caption text-[11px] font-medium tracking-[1.8px] text-barn-inverse/80 uppercase">
+						{location}
+					</p>
+					<h1 className="mt-2 max-w-[16rem] font-barn-display text-[40px] leading-none font-normal capitalize md:max-w-xl md:text-[56px]">
+						{name}
+					</h1>
+					<p className="mt-3 max-w-[16rem] font-barn-body text-base leading-[1.55] text-barn-inverse/85 md:max-w-md">
+						{description}
+					</p>
+					<div className="mt-4 flex items-center gap-2">
+						{images.map((src, dotIndex) => (
+							<button
+								key={src}
+								type="button"
+								aria-label={`Show photo ${dotIndex + 1}`}
+								aria-current={dotIndex === currentIndex ? "true" : undefined}
+								onClick={() => setCurrentIndex(dotIndex)}
+								className={
+									dotIndex === currentIndex
+										? "h-1.5 w-5 cursor-pointer bg-barn-inverse"
+										: "size-1.5 cursor-pointer rounded-full bg-barn-inverse/50"
+								}
+							/>
+						))}
+					</div>
+				</div>
 			</div>
 
 			<Dialog open={viewAllOpen} onOpenChange={setViewAllOpen}>
