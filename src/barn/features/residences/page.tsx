@@ -76,9 +76,6 @@ export function BarnResidencesPage() {
 								>
 									{BARN_CONTACT_EMAIL}
 								</a>
-								<p className="font-barn-body text-sm text-barn-footer-contact">
-									somewhere on earth
-								</p>
 							</div>
 						</div>
 						<div className="flex w-full flex-col gap-6">

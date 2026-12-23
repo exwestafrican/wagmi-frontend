@@ -95,7 +95,7 @@ describe("createAppRouter", () => {
 				"Thoughtfully kept apartments designed for everyday ease, natural light, and a home that feels settled from day one.",
 			),
 		).toBeInTheDocument()
-		expect(screen.getByText("somewhere on earth")).toBeInTheDocument()
+		expect(screen.queryByText("somewhere on earth")).not.toBeInTheDocument()
 		expect(
 			screen.queryByText("Ogba, Ikeja, Lagos, Nigeria"),
 		).not.toBeInTheDocument()

@@ -92,7 +92,7 @@ describe("Barn residences homepage", () => {
 		expect(
 			screen.getByRole("link", { name: "thebarnoaks@gmail.com" }),
 		).toHaveAttribute("href", "mailto:thebarnoaks@gmail.com")
-		expect(screen.getByText("somewhere on earth")).toBeInTheDocument()
+		expect(screen.queryByText("somewhere on earth")).not.toBeInTheDocument()
 		expect(
 			screen.getByText(
 				`© ${new Date().getFullYear()} The Barn. All rights reserved.`,
