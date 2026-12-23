@@ -1,5 +1,6 @@
 import type { Residence } from "@barn/data/residence.ts"
 import { Container } from "@barn/features/residences/components/container.tsx"
+import { sum } from "@common/utils/sum.ts"
 
 function formatNaira(amount: number) {
 	return `₦${Math.round(amount).toLocaleString("en-US")}`
@@ -17,10 +18,8 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 	const yearlyRentPerPerson = residence.yearlyRent / residence.numberOfPerson
 	const monthlyRentPerPerson = yearlyRentPerPerson / 12
 	const utilitiesPerPerson =
-		residence.monthlyUtilities.reduce(
-			(sum, utility) => sum + utility.amount,
-			0,
-		) / residence.numberOfPerson
+		sum(residence.monthlyUtilities.map((utility) => utility.amount)) /
+		residence.numberOfPerson
 
 	return (
 		<section className="w-full">
