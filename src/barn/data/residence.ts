@@ -16,6 +16,7 @@ export type Residence = {
 	recommendedIncomeLevel: number
 	coverImageUrl: string
 	otherImages: string[]
+	floorPlanImageUrl: string
 	details: ComponentType<{ residence: Residence }>
 	facilityAndAmenities: {
 		name: string
@@ -57,6 +58,7 @@ export const irokoResidence: Residence = {
 		"/barn/oaks/bedroom_3.png",
 		"/barn/oaks/bathroom.png",
 	],
+	floorPlanImageUrl: "/barn/oaks/movement_path.png",
 	details: IrokoDetails,
 	facilityAndAmenities: [
 		{ name: "washing machine" },
