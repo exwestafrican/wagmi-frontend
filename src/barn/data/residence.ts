@@ -55,7 +55,18 @@ export const oaksResidence: Residence = {
 	numberOfPerson: 3,
 	recommendedIncomeLevel: 600_000,
 	coverImageUrl: "/barn/oaks/common_room.png",
-	otherImages: [""],
+	otherImages: [
+		"/barn/oaks/foyer.png",
+		"/barn/oaks/common_room_and_dinning.png",
+		"/barn/oaks/dinning.png",
+		"/barn/oaks/dinning_wide.png",
+		"/barn/oaks/kitchen_from_entrance.png",
+		"/barn/oaks/kitchen_wide.png",
+		"/barn/oaks/bedroom_1.png",
+		"/barn/oaks/bedroom_2.png",
+		"/barn/oaks/bedroom_3.png",
+		"/barn/oaks/bathroom.png",
+	],
 	mainSection: {
 		name: "overview",
 		content: [
