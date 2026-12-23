@@ -3,6 +3,7 @@ import { Container } from "@barn/features/residences/components/container.tsx"
 import { ResidenceDetails } from "@barn/features/residences/components/residence-details.tsx"
 import { ResidenceFacilities } from "@barn/features/residences/components/residence-facilities.tsx"
 import { ResidenceFloorPlan } from "@barn/features/residences/components/residence-floor-plan.tsx"
+import { ResidenceLocation } from "@barn/features/residences/components/residence-location.tsx"
 import { ResidenceSlideshow } from "@barn/features/residences/components/residence-slideshow.tsx"
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
 import { Link } from "@tanstack/react-router"
@@ -41,6 +42,7 @@ export function BarnOaksPage() {
 					<Details residence={irokoResidence} />
 					<ResidenceFloorPlan residence={irokoResidence} />
 					<ResidenceFacilities residence={irokoResidence} />
+					<ResidenceLocation residence={irokoResidence} />
 					<Container className="pt-6 pb-10 text-center md:text-left">
 						<Link
 							to="/barn"

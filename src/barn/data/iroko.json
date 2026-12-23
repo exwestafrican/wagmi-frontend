@@ -1,0 +1,71 @@
+{
+	"name": "iroko",
+	"description": "Shared apartment - 3 private rooms - ogba lagos",
+	"type": "3-bedroom shared apartment",
+	"location": "ogba, lagos",
+	"status": "AVAILABLE",
+	"yearlyRent": 4860000,
+	"numberOfPerson": 3,
+	"recommendedIncomeLevel": 600000,
+	"coverImageUrl": "/barn/oaks/common_room.png",
+	"otherImages": [
+		"/barn/oaks/foyer.png",
+		"/barn/oaks/common_room_and_dinning.png",
+		"/barn/oaks/dinning.png",
+		"/barn/oaks/dinning_wide.png",
+		"/barn/oaks/kitchen_from_entrance.png",
+		"/barn/oaks/kitchen_wide.png",
+		"/barn/oaks/bedroom_1.png",
+		"/barn/oaks/bedroom_2.png",
+		"/barn/oaks/bedroom_3.png",
+		"/barn/oaks/bathroom.png"
+	],
+	"floorPlanImageUrl": "/barn/oaks/movement_path.png",
+	"facilityAndAmenities": [
+		{ "name": "washing machine" },
+		{
+			"name": "generator",
+			"tooltip": "We provide a generator for the home, but you'd need to fuel it."
+		},
+		{ "name": "microwave" },
+		{ "name": "fitted kitchen" },
+		{
+			"name": "fridge",
+			"tooltip": "A fridge is provided for residents to share."
+		}
+	],
+	"monthlyUtilities": [
+		{
+			"name": "facility management",
+			"amount": 75000,
+			"tooltip": "Compound cleaning and bin disposal."
+		},
+		{
+			"name": "utility management",
+			"amount": 75000,
+			"tooltip": "We use this to maintain facilities provided like generator, pumping machine, fridge etc."
+		},
+		{
+			"name": "water",
+			"amount": 69434.67,
+			"description": "",
+			"tooltip": "We'll provide you 75L of fuel every quarter for you to use to fuel the generator towards pumping water."
+		},
+		{
+			"name": "internet",
+			"amount": 70701,
+			"tooltip": "100 Mbps internet provided."
+		}
+	],
+	"locationDetails": {
+		"heading": "Ogba, Lagos, Nigeria",
+		"description": "Ogba sits on the Ikeja corridor — self-sufficient for daily needs, with markets, banks, schools, and clinics close by, and a short hop to Alausa, Agidingbi, and the airport axis. Iroko keeps that convenience without losing a quieter residential feel.",
+		"mapUrl": "https://maps.app.goo.gl/A82xZKyXVW3nVmsY6",
+		"nearbyPlaces": [
+			{ "name": "Allen Avenue", "time": "~20 min" },
+			{ "name": "Isalu Hospitals", "time": "7 min" },
+			{ "name": "i-Fitness Gym, Acme", "time": "14 min" },
+			{ "name": "Ikeja City Mall", "time": "~10 min" }
+		]
+	}
+}
