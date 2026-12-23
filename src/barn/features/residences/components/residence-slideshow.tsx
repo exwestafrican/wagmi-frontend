@@ -28,7 +28,6 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
         return  setCurrentIndex(Math.max(currentIndex - 1, 0));
     }
 
-
 	return (
 		<div className="flex w-full flex-col gap-4">
 			<div className="relative w-full overflow-hidden bg-barn-ink">
@@ -78,7 +77,7 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 						type="button"
 						aria-label={`Show photo ${dotIndex + 1}`}
 						aria-current={dotIndex === currentIndex ? "true" : undefined}
-						onClick={() => {}}
+						onClick={() => setCurrentIndex(dotIndex)}
 						className={
 							dotIndex === currentIndex
 								? "h-1.5 w-5 cursor-pointer bg-barn-ink"
