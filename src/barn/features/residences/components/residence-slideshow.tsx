@@ -69,7 +69,7 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 				</div>
 			</div>
 
-			<div className="flex items-center justify-center gap-2 md:hidden">
+			<div className="flex items-center justify-center gap-2">
 				{images.map((src, dotIndex) => (
 					<button
 						key={src}
