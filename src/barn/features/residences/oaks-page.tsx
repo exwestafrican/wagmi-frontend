@@ -1,5 +1,6 @@
-import { irokoResidence } from "@barn/data/residence.ts"
+import { irokoResidence, residenceImages } from "@barn/data/residence.ts"
 import { Container } from "@barn/features/residences/components/container.tsx"
+import { ResidenceSlideshow } from "@barn/features/residences/components/residence-slideshow.tsx"
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
 import { Link } from "@tanstack/react-router"
 
@@ -35,10 +36,9 @@ export function BarnOaksPage() {
 						<p className="w-full font-barn-body text-base leading-[1.55] text-barn-ink-soft">
 							{irokoResidence.description}
 						</p>
-						<img
-							src={irokoResidence.coverImageUrl}
-							alt={`${irokoResidence.name} common room`}
-							className="h-[280px] w-full object-cover md:h-[480px]"
+						<ResidenceSlideshow
+							images={residenceImages(irokoResidence)}
+							name={irokoResidence.name}
 						/>
 						<Link
 							to="/barn"

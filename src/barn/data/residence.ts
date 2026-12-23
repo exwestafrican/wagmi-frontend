@@ -178,4 +178,11 @@ export const irokoResidence: Residence = {
 
 export const residences = [irokoResidence]
 
+// Slideshow order: cover first, then the other photographs.
+export function residenceImages(residence: Residence): string[] {
+	return [residence.coverImageUrl, ...residence.otherImages].filter(
+		(src) => src.length > 0,
+	)
+}
+
 export const BARN_CONTACT_EMAIL = "thebarnoaks@gmail.com"

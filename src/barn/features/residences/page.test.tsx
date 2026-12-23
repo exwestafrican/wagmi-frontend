@@ -155,6 +155,31 @@ describe("Barn residences homepage", () => {
 			screen.getByRole("link", { name: "← ALL RESIDENCES" }),
 		).toHaveAttribute("href", "/barn")
 		expect(document.title).toBe("Iroko")
+		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
+			"src",
+			"/barn/oaks/common_room.png",
+		)
+		expect(screen.getByText("1 / 11")).toBeInTheDocument()
+		expect(
+			screen.getByRole("button", { name: "Previous photo" }),
+		).toBeDisabled()
+
+		const user = userEvent.setup()
+		await user.click(screen.getByRole("button", { name: "Next photo" }))
+		expect(screen.getByAltText("iroko 2 of 11")).toHaveAttribute(
+			"src",
+			"/barn/oaks/foyer.png",
+		)
+		expect(screen.getByText("2 / 11")).toBeInTheDocument()
+
+		await user.click(screen.getByRole("button", { name: "VIEW ALL 11" }))
+		expect(
+			screen.getByRole("heading", { name: "All photographs" }),
+		).toBeInTheDocument()
+		await user.click(screen.getByRole("button", { name: "Close" }))
+		expect(
+			screen.queryByRole("heading", { name: "All photographs" }),
+		).not.toBeInTheDocument()
 	})
 
 	it("does not render Iroko at /barn/oaks", async () => {

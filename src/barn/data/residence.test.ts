@@ -1,4 +1,8 @@
-import { irokoResidence, residences } from "@barn/data/residence.ts"
+import {
+	irokoResidence,
+	residenceImages,
+	residences,
+} from "@barn/data/residence.ts"
 import { describe, expect, it } from "vitest"
 
 describe("oaks residence", () => {
@@ -24,6 +28,10 @@ describe("oaks residence", () => {
 		expect(irokoResidence.otherImages).not.toContain(
 			irokoResidence.coverImageUrl,
 		)
+		expect(residenceImages(irokoResidence)).toEqual([
+			irokoResidence.coverImageUrl,
+			...irokoResidence.otherImages,
+		])
 		expect(residences).toEqual([irokoResidence])
 	})
 })
