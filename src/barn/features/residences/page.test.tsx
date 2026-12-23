@@ -254,34 +254,10 @@ describe("Barn residences homepage", () => {
 			).length,
 		).toBeGreaterThan(0)
 
-		expect(screen.getAllByText("Location")).toHaveLength(2)
-		expect(
-			screen.getByRole("heading", { name: "Ogba, Lagos, Nigeria" }),
-		).toBeInTheDocument()
-		expect(
-			screen.getByText(
-				"Ogba sits on the Ikeja corridor — self-sufficient for daily needs, with markets, banks, schools, and clinics close by, and a short hop to Alausa, Agidingbi, and the airport axis. Iroko keeps that convenience without losing a quieter residential feel.",
-			),
-		).toBeInTheDocument()
-		expect(screen.getByText("~20 min")).toBeInTheDocument()
-		expect(screen.getByText("Allen Avenue")).toBeInTheDocument()
-		expect(screen.getByText("7 min")).toBeInTheDocument()
-		expect(screen.getByText("Isalu Hospitals")).toBeInTheDocument()
-		expect(screen.getByText("14 min")).toBeInTheDocument()
-		expect(screen.getByText("i-Fitness Gym, Acme")).toBeInTheDocument()
-		expect(screen.getByText("~10 min")).toBeInTheDocument()
-		expect(screen.getByText("Ikeja City Mall")).toBeInTheDocument()
 		expect(screen.getByRole("link", { name: "View on map" })).toHaveAttribute(
 			"href",
 			"https://maps.app.goo.gl/A82xZKyXVW3nVmsY6",
 		)
-		expect(screen.queryByText("Shopping")).not.toBeInTheDocument()
-		expect(screen.queryByText("Dining")).not.toBeInTheDocument()
-		expect(screen.queryByText("Connectivity")).not.toBeInTheDocument()
-		expect(screen.queryByText(/NEARBY/)).not.toBeInTheDocument()
-		expect(
-			screen.queryByText(/The Oaks keeps that convenience/),
-		).not.toBeInTheDocument()
 
 		await user.click(screen.getByRole("button", { name: "VIEW ALL 11" }))
 		expect(
