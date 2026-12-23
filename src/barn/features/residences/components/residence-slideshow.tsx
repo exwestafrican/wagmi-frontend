@@ -34,11 +34,11 @@ export function ResidenceSlideshow({
 
 	return (
 		<div className="flex w-full flex-col">
-			<div className="group relative h-[calc(100dvh-72px-5.5rem)] w-full overflow-hidden bg-barn-ink">
+			<div className="relative h-[calc(100dvh-72px-5.5rem)] w-full overflow-hidden bg-barn-ink">
 				<img
 					src={current}
 					alt={`${name} ${currentIndex + 1} of ${total}`}
-					className="h-full w-full object-cover transition-transform duration-700 md:group-hover:scale-[1.02]"
+					className="h-full w-full object-cover"
 				/>
 				<div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 px-4 py-3 text-barn-inverse">
 					<div className="flex items-center gap-3 bg-barn-ink/70 px-2 py-1">
