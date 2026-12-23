@@ -6,12 +6,10 @@ import {
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useState } from "react"
 
-type ResidenceSlideshowProps = {
-	images: string[]
-	name: string
-}
-
-export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
+export function ResidenceSlideshow({
+	images,
+	name,
+}: { images: string[]; name: string }) {
 	const [currentIndex, setCurrentIndex] = useState(0)
 	const [viewAllOpen, setViewAllOpen] = useState(false)
 	const total = images.length
