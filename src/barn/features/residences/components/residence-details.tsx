@@ -4,11 +4,11 @@ import { Container } from "@barn/features/residences/components/container.tsx"
 export function ResidenceDetails({ residence }: { residence: Residence }) {
 	return (
 		<section className="w-full border-y border-barn-border">
-			<Container className="flex flex-row items-baseline justify-between gap-1 py-6 md:gap-10">
-				<p className="font-barn-caption text-[7px] font-medium tracking-normal whitespace-nowrap text-barn-ink-faint uppercase md:text-[11px] md:tracking-[1.6px]">
+			<Container className="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:justify-between md:gap-10">
+				<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-accent uppercase">
 					— Shared accommodation — available to rent
 				</p>
-				<p className="shrink-0 font-barn-body text-[9px] leading-[1.5] whitespace-nowrap text-barn-ink-soft text-right md:text-sm">
+				<p className="font-barn-body text-sm leading-[1.5] text-barn-ink-soft md:text-right">
 					costs below are shown per person
 				</p>
 			</Container>
