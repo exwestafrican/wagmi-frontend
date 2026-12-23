@@ -12,10 +12,16 @@ export type ResidenceHeadingNode = {
 	content: ResidenceRichTextMark[]
 }
 
+export enum ResidenceStatus {
+	AVAILABLE = "AVAILABLE",
+}
+
 export type Residence = {
 	name: string
 	description: string
+	type: string
 	location: string
+	status: ResidenceStatus
 	yearlyRent: number
 	numberOfPerson: number
 	recommendedIncomeLevel: number
@@ -47,15 +53,28 @@ export type Residence = {
 }
 
 // Demo residence from Tumisé. Homepage listing fields come from this object.
-export const oaksResidence: Residence = {
+export const irokoResidence: Residence = {
 	name: "iroko",
 	description: "Shared apartment - 3 private rooms - ogba lagos",
+	type: "3-bedroom shared apartment",
 	location: "ogba, lagos",
+	status: ResidenceStatus.AVAILABLE,
 	yearlyRent: 4_860_000,
 	numberOfPerson: 3,
 	recommendedIncomeLevel: 600_000,
 	coverImageUrl: "/barn/oaks/common_room.png",
-	otherImages: [""],
+	otherImages: [
+		"/barn/oaks/foyer.png",
+		"/barn/oaks/common_room_and_dinning.png",
+		"/barn/oaks/dinning.png",
+		"/barn/oaks/dinning_wide.png",
+		"/barn/oaks/kitchen_from_entrance.png",
+		"/barn/oaks/kitchen_wide.png",
+		"/barn/oaks/bedroom_1.png",
+		"/barn/oaks/bedroom_2.png",
+		"/barn/oaks/bedroom_3.png",
+		"/barn/oaks/bathroom.png",
+	],
 	mainSection: {
 		name: "overview",
 		content: [
@@ -165,6 +184,13 @@ export const oaksResidence: Residence = {
 	],
 }
 
-export const residences = [oaksResidence]
+export const residences = [irokoResidence]
+
+// Slideshow order: cover first, then the other photographs.
+export function residenceImages(residence: Residence): string[] {
+	return [residence.coverImageUrl, ...residence.otherImages].filter(
+		(src) => src.length > 0,
+	)
+}
 
 export const BARN_CONTACT_EMAIL = "thebarnoaks@gmail.com"

@@ -1,5 +1,7 @@
-import { oaksResidence } from "@barn/data/residence.ts"
+import { irokoResidence, residenceImages } from "@barn/data/residence.ts"
 import { Container } from "@barn/features/residences/components/container.tsx"
+import { ResidenceDetails } from "@barn/features/residences/components/residence-details.tsx"
+import { ResidenceSlideshow } from "@barn/features/residences/components/residence-slideshow.tsx"
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
 import { Link } from "@tanstack/react-router"
 
@@ -25,21 +27,14 @@ export function BarnOaksPage() {
 					</Container>
 				</header>
 				<main className="flex w-full flex-1 flex-col">
-					<Container className="flex flex-col gap-5 pt-4 pb-10 md:pt-10">
-						<p className="font-barn-caption text-[11px] font-medium tracking-[1.8px] text-barn-ink-faint uppercase">
-							{oaksResidence.location}
-						</p>
-						<h1 className="font-barn-display text-[40px] leading-none font-normal capitalize md:text-[56px]">
-							{oaksResidence.name}
-						</h1>
-						<p className="w-full font-barn-body text-base leading-[1.55] text-barn-ink-soft">
-							{oaksResidence.description}
-						</p>
-						<img
-							src={oaksResidence.coverImageUrl}
-							alt={`${oaksResidence.name} common room`}
-							className="h-[280px] w-full object-cover md:h-[480px]"
-						/>
+					<ResidenceSlideshow
+						images={residenceImages(irokoResidence)}
+						name={irokoResidence.name}
+						location={irokoResidence.location}
+						description={irokoResidence.description}
+					/>
+					<ResidenceDetails residence={irokoResidence} />
+					<Container className="pt-6 pb-10 text-center md:text-left">
 						<Link
 							to="/barn"
 							className="font-barn-caption text-xs font-medium tracking-[1.5px] text-barn-ink no-underline"

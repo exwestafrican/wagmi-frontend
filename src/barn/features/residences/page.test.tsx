@@ -92,7 +92,7 @@ describe("Barn residences homepage", () => {
 		expect(
 			screen.getByRole("link", { name: "thebarnoaks@gmail.com" }),
 		).toHaveAttribute("href", "mailto:thebarnoaks@gmail.com")
-		expect(screen.getByText("somewhere on earth")).toBeInTheDocument()
+		expect(screen.queryByText("somewhere on earth")).not.toBeInTheDocument()
 		expect(
 			screen.getByText(
 				`© ${new Date().getFullYear()} The Barn. All rights reserved.`,
@@ -135,7 +135,7 @@ describe("Barn residences homepage", () => {
 			expect(router.state.location.pathname).toBe("/barn/iroko")
 		})
 		expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
-		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
+		expect(screen.getAllByText("ogba, lagos").length).toBeGreaterThan(0)
 		expect(
 			screen.queryByRole("heading", {
 				name: "Quiet living, close to everything.",
@@ -150,11 +150,48 @@ describe("Barn residences homepage", () => {
 			expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
 		})
 		expect(router.state.location.pathname).toBe("/barn/iroko")
-		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
+		expect(screen.getAllByText("ogba, lagos").length).toBeGreaterThan(0)
 		expect(
 			screen.getByRole("link", { name: "← ALL RESIDENCES" }),
 		).toHaveAttribute("href", "/barn")
 		expect(document.title).toBe("Iroko")
+		expect(
+			screen.getByText("costs below are shown per person"),
+		).toBeInTheDocument()
+		expect(screen.getByText("3-bedroom shared apartment")).toBeInTheDocument()
+		expect(screen.getByText("AVAILABLE")).toBeInTheDocument()
+		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
+			"src",
+			"/barn/oaks/common_room.png",
+		)
+		expect(screen.getByText("1 / 11")).toBeInTheDocument()
+		expect(
+			screen.getByRole("button", { name: "Previous photo" }),
+		).toBeDisabled()
+
+		const user = userEvent.setup()
+		await user.click(screen.getByRole("button", { name: "Next photo" }))
+		expect(screen.getByAltText("iroko 2 of 11")).toHaveAttribute(
+			"src",
+			"/barn/oaks/foyer.png",
+		)
+		expect(screen.getByText("2 / 11")).toBeInTheDocument()
+
+		await user.click(screen.getByRole("button", { name: "Previous photo" }))
+		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
+			"src",
+			"/barn/oaks/common_room.png",
+		)
+		expect(screen.getByText("1 / 11")).toBeInTheDocument()
+
+		await user.click(screen.getByRole("button", { name: "VIEW ALL 11" }))
+		expect(
+			screen.getByRole("heading", { name: "All photographs" }),
+		).toBeInTheDocument()
+		await user.click(screen.getByRole("button", { name: "Close" }))
+		expect(
+			screen.queryByRole("heading", { name: "All photographs" }),
+		).not.toBeInTheDocument()
 	})
 
 	it("does not render Iroko at /barn/oaks", async () => {
