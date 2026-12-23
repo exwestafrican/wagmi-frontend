@@ -31,7 +31,7 @@ export function ResidenceSlideshow({
 				<img
 					src={current}
 					alt={`${name} ${currentIndex + 1} of ${total}`}
-					className="h-[280px] w-full object-cover md:h-[480px]"
+					className="h-[70vh] w-full object-cover md:h-[480px]"
 				/>
 				<div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-barn-ink/70 px-4 py-3 text-barn-inverse">
 					<div className="flex items-center gap-3">

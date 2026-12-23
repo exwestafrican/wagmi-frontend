@@ -27,23 +27,23 @@ export function BarnOaksPage() {
 					</Container>
 				</header>
 				<main className="flex w-full flex-1 flex-col">
-					<Container className="flex flex-col gap-5 pt-4 pb-6 md:pt-10">
+					<Container className="flex flex-col items-center gap-5 pt-4 pb-6 text-center md:items-start md:pt-10 md:text-left">
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.8px] text-barn-ink-faint uppercase">
 							{irokoResidence.location}
 						</p>
 						<h1 className="font-barn-display text-[40px] leading-none font-normal capitalize md:text-[56px]">
 							{irokoResidence.name}
 						</h1>
-						<p className="w-full font-barn-body text-base leading-[1.55] text-barn-ink-soft">
+						<p className="max-w-[16rem] font-barn-body text-base leading-[1.55] text-barn-ink-soft md:max-w-none">
 							{irokoResidence.description}
 						</p>
-						<ResidenceSlideshow
-							images={residenceImages(irokoResidence)}
-							name={irokoResidence.name}
-						/>
 					</Container>
+					<ResidenceSlideshow
+						images={residenceImages(irokoResidence)}
+						name={irokoResidence.name}
+					/>
 					<ResidenceDetails residence={irokoResidence} />
-					<Container className="pt-6 pb-10">
+					<Container className="pt-6 pb-10 text-center md:text-left">
 						<Link
 							to="/barn"
 							className="font-barn-caption text-xs font-medium tracking-[1.5px] text-barn-ink no-underline"
