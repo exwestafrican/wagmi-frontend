@@ -1,16 +1,5 @@
-export type ResidenceRichTextMark = {
-	type: "text" | "p"
-	value: string[]
-	bold: number[]
-	underline: number[]
-	italic: number[]
-	strike: number[]
-}
-
-export type ResidenceHeadingNode = {
-	node: "h"
-	content: ResidenceRichTextMark[]
-}
+import { IrokoDetails } from "@barn/features/residences/details/iroko.tsx"
+import type { ComponentType } from "react"
 
 export enum ResidenceStatus {
 	AVAILABLE = "AVAILABLE",
@@ -27,14 +16,7 @@ export type Residence = {
 	recommendedIncomeLevel: number
 	coverImageUrl: string
 	otherImages: string[]
-	mainSection: {
-		name: string
-		content: ResidenceHeadingNode[]
-	}
-	subSections: {
-		name: string
-		content: ResidenceRichTextMark[]
-	}[]
+	details: ComponentType<{ residence: Residence }>
 	facilityAndAmenities: {
 		name: string
 		tooltip?: string
@@ -75,69 +57,7 @@ export const irokoResidence: Residence = {
 		"/barn/oaks/bedroom_3.png",
 		"/barn/oaks/bathroom.png",
 	],
-	mainSection: {
-		name: "overview",
-		content: [
-			{
-				node: "h",
-				content: [
-					{
-						type: "p",
-						value: "designed to breath - and work together".split(" "),
-						bold: [],
-						underline: [],
-						italic: [],
-						strike: [],
-					},
-					{
-						type: "p",
-						value:
-							"The Oaks is an apartment for rent from The Barn in Ogba. The plan is built around two ideas: keep the home cool with air, and keep people connected in the shared core.".split(
-								" ",
-							),
-						bold: [],
-						underline: [],
-						italic: [],
-						strike: [],
-					},
-				],
-			},
-		],
-	},
-	subSections: [
-		{
-			name: "airflow",
-			content: [
-				{
-					type: "p",
-					value:
-						"An open spine runs from the entrance balcony through living, dining, and kitchen, with bedrooms on the perimeter for light and cross-breeze. Mesh screens and patterned openings keep rooms divided without shutting the air down — so cooling leans on ventilation first, air-conditioning second.".split(
-							" ",
-						),
-					bold: [],
-					underline: [],
-					italic: [],
-					strike: [],
-				},
-			],
-		},
-		{
-			name: "collaborative workspace",
-			content: [
-				{
-					type: "p",
-					value:
-						"A conventional dining set is replaced with a bar counter and detachable dining units — freer movement, deeper kitchen storage, and a shared table that works for meals or laptop days. Private rooms stay private; the centre of the home stays communal.".split(
-							" ",
-						),
-					bold: [],
-					underline: [],
-					italic: [],
-					strike: [],
-				},
-			],
-		},
-	],
+	details: IrokoDetails,
 	facilityAndAmenities: [
 		{ name: "washing machine" },
 		{

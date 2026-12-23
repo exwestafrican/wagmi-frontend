@@ -3,6 +3,7 @@ import {
 	residenceImages,
 	residences,
 } from "@barn/data/residence.ts"
+import { IrokoDetails } from "@barn/features/residences/details/iroko.tsx"
 import { describe, expect, it } from "vitest"
 
 describe("oaks residence", () => {
@@ -34,6 +35,7 @@ describe("oaks residence", () => {
 			irokoResidence.coverImageUrl,
 			...irokoResidence.otherImages,
 		])
+		expect(irokoResidence.details).toBe(IrokoDetails)
 		expect(residences).toEqual([irokoResidence])
 	})
 })

@@ -7,6 +7,8 @@ import { Link } from "@tanstack/react-router"
 
 // Smallest homepage destination for Iroko until a full residence page exists.
 export function BarnOaksPage() {
+	const Details = irokoResidence.details
+
 	return (
 		<BarnTheme>
 			<div className="barn-page flex min-h-screen w-full flex-col bg-barn-bg text-barn-ink">
@@ -34,6 +36,7 @@ export function BarnOaksPage() {
 						description={irokoResidence.description}
 					/>
 					<ResidenceDetails residence={irokoResidence} />
+					<Details residence={irokoResidence} />
 					<Container className="pt-6 pb-10 text-center md:text-left">
 						<Link
 							to="/barn"

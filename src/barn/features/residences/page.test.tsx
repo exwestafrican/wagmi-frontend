@@ -160,6 +160,18 @@ describe("Barn residences homepage", () => {
 		).toBeInTheDocument()
 		expect(screen.getByText("3-bedroom shared apartment")).toBeInTheDocument()
 		expect(screen.getByText("AVAILABLE")).toBeInTheDocument()
+		expect(
+			screen.getByRole("heading", {
+				name: "Designed to breathe — and work together.",
+			}),
+		).toBeInTheDocument()
+		expect(screen.getByText("₦1,620,000")).toBeInTheDocument()
+		expect(screen.getByText("₦96,712")).toBeInTheDocument()
+		expect(screen.getByText("₦600,000 / mo")).toBeInTheDocument()
+		expect(screen.getByRole("heading", { name: "Airflow" })).toBeInTheDocument()
+		expect(
+			screen.getByRole("heading", { name: "Collaborative workspace" }),
+		).toBeInTheDocument()
 		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
 			"src",
 			"/barn/oaks/common_room.png",
