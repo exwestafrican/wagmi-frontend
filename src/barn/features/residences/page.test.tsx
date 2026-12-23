@@ -170,6 +170,19 @@ describe("Barn residences homepage", () => {
 		expect(screen.getByText("Total cost / person / year")).toBeInTheDocument()
 		expect(screen.getByText("₦2,780,544")).toBeInTheDocument()
 		expect(screen.getByText("₦600,000 / mo")).toBeInTheDocument()
+		const user = userEvent.setup()
+		await user.click(
+			screen.getByRole("button", { name: "About Yearly rent / person" }),
+		)
+		expect(
+			(await screen.findAllByText("We collect this once a year.")).length,
+		).toBeGreaterThan(0)
+		await user.click(
+			screen.getByRole("button", { name: "About Utilities / person / mo" }),
+		)
+		expect(
+			(await screen.findAllByText("This is charged monthly.")).length,
+		).toBeGreaterThan(0)
 		expect(screen.getByRole("heading", { name: "Airflow" })).toBeInTheDocument()
 		expect(
 			screen.getByRole("heading", { name: "Collaborative workspace" }),
@@ -186,7 +199,6 @@ describe("Barn residences homepage", () => {
 			screen.getByRole("button", { name: "Previous photo" }),
 		).toBeDisabled()
 
-		const user = userEvent.setup()
 		await user.click(screen.getByRole("button", { name: "Enlarge floor plan" }))
 		expect(
 			screen.getByRole("heading", { name: "Floor plan" }),
@@ -238,7 +250,7 @@ describe("Barn residences homepage", () => {
 		expect(
 			(
 				await screen.findAllByText(
-					"we use this to maintain facilities provided like generator, pumping machine, fridge etc.",
+					"We use this to maintain facilities provided like generator, pumping machine, fridge etc.",
 				)
 			).length,
 		).toBeGreaterThan(0)
