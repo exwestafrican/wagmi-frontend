@@ -1,4 +1,4 @@
-import { oaksResidence } from "@barn/data/residence.ts"
+import { irokoResidence } from "@barn/data/residence.ts"
 import { Container } from "@barn/features/residences/components/container.tsx"
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
 import { Link } from "@tanstack/react-router"
@@ -27,17 +27,17 @@ export function BarnOaksPage() {
 				<main className="flex w-full flex-1 flex-col">
 					<Container className="flex flex-col gap-5 pt-4 pb-10 md:pt-10">
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.8px] text-barn-ink-faint uppercase">
-							{oaksResidence.location}
+							{irokoResidence.location}
 						</p>
 						<h1 className="font-barn-display text-[40px] leading-none font-normal capitalize md:text-[56px]">
-							{oaksResidence.name}
+							{irokoResidence.name}
 						</h1>
 						<p className="w-full font-barn-body text-base leading-[1.55] text-barn-ink-soft">
-							{oaksResidence.description}
+							{irokoResidence.description}
 						</p>
 						<img
-							src={oaksResidence.coverImageUrl}
-							alt={`${oaksResidence.name} common room`}
+							src={irokoResidence.coverImageUrl}
+							alt={`${irokoResidence.name} common room`}
 							className="h-[280px] w-full object-cover md:h-[480px]"
 						/>
 						<Link

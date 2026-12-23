@@ -1,15 +1,15 @@
-import { oaksResidence, residences } from "@barn/data/residence.ts"
+import { irokoResidence, residences } from "@barn/data/residence.ts"
 import { describe, expect, it } from "vitest"
 
 describe("oaks residence", () => {
 	it("stores the homepage fields and the Oaks card image", () => {
-		expect(oaksResidence.name).toBe("iroko")
-		expect(oaksResidence.location).toBe("ogba, lagos")
-		expect(oaksResidence.description).toBe(
+		expect(irokoResidence.name).toBe("iroko")
+		expect(irokoResidence.location).toBe("ogba, lagos")
+		expect(irokoResidence.description).toBe(
 			"Shared apartment - 3 private rooms - ogba lagos",
 		)
-		expect(oaksResidence.coverImageUrl).toBe("/barn/oaks/common_room.png")
-		expect(oaksResidence.otherImages).toEqual([
+		expect(irokoResidence.coverImageUrl).toBe("/barn/oaks/common_room.png")
+		expect(irokoResidence.otherImages).toEqual([
 			"/barn/oaks/foyer.png",
 			"/barn/oaks/common_room_and_dinning.png",
 			"/barn/oaks/dinning.png",
@@ -21,7 +21,9 @@ describe("oaks residence", () => {
 			"/barn/oaks/bedroom_3.png",
 			"/barn/oaks/bathroom.png",
 		])
-		expect(oaksResidence.otherImages).not.toContain(oaksResidence.coverImageUrl)
-		expect(residences).toEqual([oaksResidence])
+		expect(irokoResidence.otherImages).not.toContain(
+			irokoResidence.coverImageUrl,
+		)
+		expect(residences).toEqual([irokoResidence])
 	})
 })

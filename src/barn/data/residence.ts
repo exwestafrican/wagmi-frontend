@@ -47,7 +47,7 @@ export type Residence = {
 }
 
 // Demo residence from Tumisé. Homepage listing fields come from this object.
-export const oaksResidence: Residence = {
+export const irokoResidence: Residence = {
 	name: "iroko",
 	description: "Shared apartment - 3 private rooms - ogba lagos",
 	location: "ogba, lagos",
@@ -176,6 +176,6 @@ export const oaksResidence: Residence = {
 	],
 }
 
-export const residences = [oaksResidence]
+export const residences = [irokoResidence]
 
 export const BARN_CONTACT_EMAIL = "thebarnoaks@gmail.com"
