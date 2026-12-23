@@ -5,9 +5,11 @@ export function ResidenceDetails({ residence }: { residence: Residence }) {
 	return (
 		<section className="w-full border-y border-barn-border">
 			<Container className="flex flex-col items-center gap-3 py-6 text-center md:flex-row md:items-baseline md:justify-between md:gap-10 md:text-left">
-				<p className="flex max-w-[18rem] items-center justify-center gap-2.5 font-barn-caption text-[11px] font-medium tracking-[1px] text-barn-accent uppercase md:max-w-none md:justify-start md:tracking-[1.6px]">
+				<p className="flex max-w-[18rem] flex-col items-center justify-center gap-2 font-barn-caption text-[11px] font-medium tracking-[1px] text-barn-accent uppercase md:max-w-none md:flex-row md:gap-2.5 md:tracking-[1.6px]">
 					<span className="inline-block h-px w-8 shrink-0 bg-barn-accent" />
-					Shared accommodation — available to rent
+					<span className="text-center md:text-left">
+						Shared accommodation — available to rent
+					</span>
 				</p>
 				<p className="max-w-[16rem] font-barn-body text-sm leading-[1.6] text-barn-ink-soft md:max-w-none md:text-right">
 					costs below are shown per person
@@ -31,7 +33,7 @@ export function ResidenceDetails({ residence }: { residence: Residence }) {
 							{residence.location}
 						</p>
 					</div>
-					<div className="md:py-5 md:pl-6">
+					<div className="col-span-2 md:col-span-1 md:py-5 md:pl-6">
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 							Status
 						</p>
