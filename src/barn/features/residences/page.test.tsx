@@ -43,8 +43,7 @@ describe("Barn residences homepage", () => {
 			"Thoughtfully kept apartments designed for everyday ease, natural light, and a home that feels settled from day one.",
 		)
 		expect(heroBody).toBeInTheDocument()
-		expect(heroBody).toHaveClass("w-full")
-		expect(heroBody.className).not.toMatch(/max-w-/)
+		expect(heroBody).toHaveClass("max-w-[576px]")
 		expect(
 			screen.queryByText(
 				"Thoughtfully kept apartments in Ogba — designed for everyday ease, natural light, and a home that feels settled from day one.",
