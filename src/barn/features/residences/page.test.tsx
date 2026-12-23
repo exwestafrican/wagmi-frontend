@@ -167,6 +167,8 @@ describe("Barn residences homepage", () => {
 		).toBeInTheDocument()
 		expect(screen.getByText("₦1,620,000")).toBeInTheDocument()
 		expect(screen.getByText("₦96,712")).toBeInTheDocument()
+		expect(screen.getByText("Total cost / person / year")).toBeInTheDocument()
+		expect(screen.getByText("₦2,780,544")).toBeInTheDocument()
 		expect(screen.getByText("₦600,000 / mo")).toBeInTheDocument()
 		expect(screen.getByRole("heading", { name: "Airflow" })).toBeInTheDocument()
 		expect(

@@ -20,6 +20,8 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 	const utilitiesPerPerson =
 		sum(residence.monthlyUtilities.map((utility) => utility.amount)) /
 		residence.numberOfPerson
+	const yearlyCostPerPerson =
+		yearlyRentPerPerson + Math.round(utilitiesPerPerson) * 12
 
 	return (
 		<section className="w-full">
@@ -38,8 +40,8 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 					</p>
 				</div>
 
-				<div className="grid grid-cols-1 border-y border-barn-border md:grid-cols-3">
-					<div className="border-b border-barn-border py-6 md:border-r md:border-b-0 md:pr-6">
+				<div className="grid grid-cols-1 border-y border-barn-border md:grid-cols-2 xl:grid-cols-4">
+					<div className="border-b border-barn-border py-6 md:border-r md:pr-6 xl:border-b-0">
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 							Yearly rent / person
 						</p>
@@ -51,7 +53,7 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 							{formatYearlyRentTotal(residence.yearlyRent)} total annual rent
 						</p>
 					</div>
-					<div className="border-b border-barn-border py-6 md:border-r md:border-b-0 md:px-6">
+					<div className="border-b border-barn-border py-6 md:pl-6 xl:border-r xl:border-b-0 xl:px-6">
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 							Utilities / person / mo
 						</p>
@@ -60,6 +62,17 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 						</p>
 						<p className="mt-2 font-barn-body text-sm leading-[1.55] text-barn-ink-soft">
 							Facility, utility mgmt, water & internet
+						</p>
+					</div>
+					<div className="border-b border-barn-border py-6 md:border-r md:border-b-0 md:pr-6 xl:px-6">
+						<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
+							Total cost / person / year
+						</p>
+						<p className="mt-2 font-barn-display text-[28px] leading-none font-normal md:text-[32px]">
+							{formatNaira(yearlyCostPerPerson)}
+						</p>
+						<p className="mt-2 font-barn-body text-sm leading-[1.55] text-barn-ink-soft">
+							Rent plus utilities for the year
 						</p>
 					</div>
 					<div className="py-6 md:pl-6">
