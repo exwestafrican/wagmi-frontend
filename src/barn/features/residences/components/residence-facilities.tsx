@@ -84,13 +84,13 @@ export function ResidenceFacilities({ residence }: { residence: Residence }) {
 										key={facility.name}
 										className="border-b border-barn-border"
 									>
-										<td className="py-4 font-barn-body text-base text-barn-ink">
+										<td className="py-4 font-barn-body text-[14px] leading-[21px] text-barn-ink">
 											<ItemName
 												name={facility.name}
 												tooltip={facility.tooltip}
 											/>
 										</td>
-										<td className="py-4 text-right font-barn-body text-base text-barn-ink-soft">
+										<td className="py-4 text-right font-barn-body text-[14px] leading-[21px] text-barn-ink-soft">
 											Included
 										</td>
 									</tr>
@@ -126,7 +126,7 @@ export function ResidenceFacilities({ residence }: { residence: Residence }) {
 											key={utility.name}
 											className="border-b border-barn-border"
 										>
-											<td className="py-4 font-barn-body text-base text-barn-ink">
+											<td className="py-4 font-barn-body text-[14px] leading-[21px] text-barn-ink">
 												<ItemName
 													name={utility.name}
 													tooltip={utility.tooltip}
@@ -137,7 +137,7 @@ export function ResidenceFacilities({ residence }: { residence: Residence }) {
 													</p>
 												) : null}
 											</td>
-											<td className="py-4 text-right font-barn-body text-base text-barn-ink">
+											<td className="py-4 text-right font-barn-body text-[14px] leading-[21px] text-barn-ink">
 												{formatNaira(utility.amount / residence.numberOfPerson)}
 											</td>
 										</tr>

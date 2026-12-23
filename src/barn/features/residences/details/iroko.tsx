@@ -71,7 +71,7 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 					<h2 className="font-barn-display text-[32px] leading-[1.15] font-normal md:text-[40px]">
 						Designed to breathe — and work together.
 					</h2>
-					<p className="font-barn-body text-base leading-[1.55] text-barn-ink-soft">
+					<p className="font-barn-body text-[15px] leading-[1.7] text-barn-ink-soft">
 						Iroko is an apartment for rent from The Barn in Ogba. The plan is
 						built around two ideas: keep the home cool with air, and keep people
 						connected in the shared core.
@@ -88,7 +88,7 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 									tooltip="We collect this once a year."
 								/>
 							</p>
-							<p className="mt-2 font-barn-display text-[28px] leading-none font-normal md:text-[32px]">
+							<p className="mt-2 font-barn-display text-[28px] leading-none font-normal">
 								{formatNaira(yearlyRentPerPerson)}
 							</p>
 							<p className="mt-2 font-barn-body text-sm leading-[1.55] text-barn-ink-soft">
@@ -104,7 +104,7 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 									tooltip="This is charged monthly."
 								/>
 							</p>
-							<p className="mt-2 font-barn-display text-[28px] leading-none font-normal md:text-[32px]">
+							<p className="mt-2 font-barn-display text-[28px] leading-none font-normal">
 								{formatNaira(utilitiesPerPerson)}
 							</p>
 							<p className="mt-2 font-barn-body text-sm leading-[1.55] text-barn-ink-soft">
@@ -115,7 +115,7 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 							<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 								Total cost / person / year
 							</p>
-							<p className="mt-2 font-barn-display text-[28px] leading-none font-normal md:text-[32px]">
+							<p className="mt-2 font-barn-display text-[28px] leading-none font-normal">
 								{formatNaira(yearlyCostPerPerson)}
 							</p>
 							<p className="mt-2 font-barn-body text-sm leading-[1.55] text-barn-ink-soft">
@@ -126,7 +126,7 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 							<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 								Recommended income
 							</p>
-							<p className="mt-2 font-barn-display text-[28px] leading-none font-normal md:text-[32px]">
+							<p className="mt-2 font-barn-display text-[28px] leading-none font-normal">
 								{formatNaira(residence.recommendedIncomeLevel)} / mo
 							</p>
 							<p className="mt-2 font-barn-body text-sm leading-[1.55] text-barn-ink-soft">
@@ -141,7 +141,7 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 						<h3 className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 							Airflow
 						</h3>
-						<p className="font-barn-body text-base leading-[1.55] text-barn-ink-soft">
+						<p className="font-barn-body text-[14px] leading-[1.7] text-barn-ink-soft">
 							An open spine runs from the entrance balcony through living,
 							dining, and kitchen, with bedrooms on the perimeter for light and
 							cross-breeze. Mesh screens and patterned openings keep rooms
@@ -153,7 +153,7 @@ export function IrokoDetails({ residence }: { residence: Residence }) {
 						<h3 className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 							Collaborative workspace
 						</h3>
-						<p className="font-barn-body text-base leading-[1.55] text-barn-ink-soft">
+						<p className="font-barn-body text-[14px] leading-[1.7] text-barn-ink-soft">
 							A conventional dining set is replaced with a bar counter and
 							detachable dining units — freer movement, deeper kitchen storage,
 							and a shared table that works for meals or laptop days. Private
