@@ -18,15 +18,14 @@ export function ResidenceSlideshow({ images, name }: ResidenceSlideshowProps) {
 	const current = images[currentIndex]
 	const atStart = currentIndex === 0
 	const atEnd = currentIndex === total - 1
-    
-    
-    function nextIndex() {
-        return setCurrentIndex(Math.min(currentIndex + 1, total - 1));
-    }
 
-    function previousIndex() {
-        return  setCurrentIndex(Math.max(currentIndex - 1, 0));
-    }
+	function nextIndex() {
+		return setCurrentIndex(Math.min(currentIndex + 1, total - 1))
+	}
+
+	function previousIndex() {
+		return setCurrentIndex(Math.max(currentIndex - 1, 0))
+	}
 
 	return (
 		<div className="flex w-full flex-col gap-4">
