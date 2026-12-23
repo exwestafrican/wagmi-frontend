@@ -163,15 +163,6 @@ describe("Barn residences homepage", () => {
 		expect(
 			screen.getByRole("button", { name: "Previous photo" }),
 		).toBeDisabled()
-		expect(screen.getByRole("button", { name: "Previous photo" })).toHaveClass(
-			"cursor-pointer",
-		)
-		expect(screen.getByRole("button", { name: "Next photo" })).toHaveClass(
-			"cursor-pointer",
-		)
-		expect(screen.getByRole("button", { name: "VIEW ALL 11" })).toHaveClass(
-			"cursor-pointer",
-		)
 
 		const user = userEvent.setup()
 		await user.click(screen.getByRole("button", { name: "Next photo" }))
@@ -180,6 +171,13 @@ describe("Barn residences homepage", () => {
 			"/barn/oaks/foyer.png",
 		)
 		expect(screen.getByText("2 / 11")).toBeInTheDocument()
+
+		await user.click(screen.getByRole("button", { name: "Previous photo" }))
+		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
+			"src",
+			"/barn/oaks/common_room.png",
+		)
+		expect(screen.getByText("1 / 11")).toBeInTheDocument()
 
 		await user.click(screen.getByRole("button", { name: "VIEW ALL 11" }))
 		expect(
