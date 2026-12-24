@@ -1,3 +1,4 @@
+import { BarnTagManager } from "@barn/tag-manager/barn-tag-manager.tsx"
 import { type ReactNode, useLayoutEffect } from "react"
 
 // Turns Barn tokens on for as long as a Barn page is mounted.
@@ -8,5 +9,10 @@ export function BarnTheme({ children }: { children: ReactNode }) {
 		return () => root.classList.remove("barn")
 	}, [])
 
-	return <>{children}</>
+	return (
+		<>
+			<BarnTagManager />
+			{children}
+		</>
+	)
 }
