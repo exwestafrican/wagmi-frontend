@@ -34,13 +34,13 @@ describe("Barn residences homepage", () => {
 		await waitFor(() => {
 			expect(
 				screen.getByRole("heading", {
-					name: "Quiet living, close to everything.",
+					name: "Young people deserve better homes.",
 				}),
 			).toBeInTheDocument()
 		})
 
 		const heroBody = screen.getByText(
-			"Thoughtfully kept apartments designed for everyday ease, natural light, and a home that feels settled from day one.",
+			"Finding a decent, well-designed place in Lagos shouldn't be this hard. We're creating homes with natural light, thoughtful spaces, and everyday ease.",
 		)
 		expect(heroBody).toBeInTheDocument()
 		expect(heroBody).toHaveClass("max-w-[576px]")
@@ -55,7 +55,9 @@ describe("Barn residences homepage", () => {
 		).not.toBeInTheDocument()
 		expect(screen.getByText("ogba, lagos")).toBeInTheDocument()
 		expect(
-			screen.getByText("Shared apartment - 3 private rooms - ogba lagos"),
+			screen.getByText(
+				"Your own private room in a shared 3-bedroom apartment.",
+			),
 		).toBeInTheDocument()
 		expect(screen.getByAltText("iroko common room")).toHaveAttribute(
 			"src",
@@ -66,8 +68,8 @@ describe("Barn residences homepage", () => {
 		expect(listings.className).not.toMatch(/(?:^|\s)w-screen(?:\s|$)/)
 		expect(screen.getByText("VIEW RESIDENCE →")).toBeInTheDocument()
 		expect(
-			screen.getByRole("button", { name: "SIGN UP FOR UPDATES" }),
-		).toBeInTheDocument()
+			screen.getByRole("link", { name: "SIGN UP FOR UPDATES" }),
+		).toHaveAttribute("href", "https://zfrmz.com/ZpnJ0zUJEQB2Ycme49oa")
 		expect(
 			screen.getByRole("heading", { name: "More homes on the way" }),
 		).toBeInTheDocument()
@@ -114,10 +116,26 @@ describe("Barn residences homepage", () => {
 		})
 		expect(
 			screen.queryByRole("heading", {
-				name: "Quiet living, close to everything.",
+				name: "Young people deserve better homes.",
 			}),
 		).not.toBeInTheDocument()
 		expect(router.state.location.pathname).toBe("/")
+	})
+
+	it("sends Sign up to the Barn signup form", async () => {
+		await navigateToListingPage()
+
+		await waitFor(() => {
+			expect(screen.getByRole("heading", { name: "iroko" })).toBeInTheDocument()
+		})
+
+		const signup = screen.getByRole("link", { name: "SIGN UP FOR UPDATES" })
+		expect(signup).toHaveAttribute(
+			"href",
+			"https://zfrmz.com/ZpnJ0zUJEQB2Ycme49oa",
+		)
+		expect(signup).toHaveAttribute("target", "_blank")
+		expect(signup).toHaveAttribute("rel", "noopener noreferrer")
 	})
 
 	it("opens the Iroko page from the residence card", async () => {
@@ -137,7 +155,7 @@ describe("Barn residences homepage", () => {
 		expect(screen.getAllByText("ogba, lagos").length).toBeGreaterThan(0)
 		expect(
 			screen.queryByRole("heading", {
-				name: "Quiet living, close to everything.",
+				name: "Young people deserve better homes.",
 			}),
 		).not.toBeInTheDocument()
 	})

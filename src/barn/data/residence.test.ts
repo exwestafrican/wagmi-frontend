@@ -13,7 +13,7 @@ describe("oaks residence", () => {
 		expect(irokoResidence.location).toBe("ogba, lagos")
 		expect(irokoResidence.status).toBe("AVAILABLE")
 		expect(irokoResidence.description).toBe(
-			"Shared apartment - 3 private rooms - ogba lagos",
+			"Your own private room in a shared 3-bedroom apartment.",
 		)
 		expect(irokoResidence.coverImageUrl).toBe("/barn/oaks/common_room.png")
 		expect(irokoResidence.otherImages).toEqual([

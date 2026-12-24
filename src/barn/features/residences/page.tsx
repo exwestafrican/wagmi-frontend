@@ -31,14 +31,15 @@ export function BarnResidencesPage() {
 						className="flex flex-col gap-5 pt-4 pb-2 md:pt-10 md:pb-6"
 					>
 						<p className="font-barn-caption text-[11px] font-medium tracking-[2px] text-barn-ink-faint">
-							RESIDENTIAL RENTALS
+							HOMES FOR YOUNG LAGOSIANS
 						</p>
 						<h1 className="max-w-[672px] font-barn-display text-[32px] leading-[1.15] font-normal md:text-[50px]">
-							Quiet living, close to everything.
+							Young people deserve better homes.
 						</h1>
 						<p className="max-w-[576px] font-barn-body text-[15px] leading-[1.7] text-barn-ink-soft">
-							Thoughtfully kept apartments designed for everyday ease, natural
-							light, and a home that feels settled from day one.
+							Finding a decent, well-designed place in Lagos shouldn't be this
+							hard. We're creating homes with natural light, thoughtful spaces,
+							and everyday ease.
 						</p>
 					</Container>
 
