@@ -7,5 +7,17 @@
 		"cancel": "Cancel",
 		"sendInvite": "Send Invite",
 		"enterEmail": "Enter email"
+	},
+	"switchWorkspace": {
+		"title": "Switch workspace",
+		"description": "Pick a workspace to open, or create a new one.",
+		"search": "Search workspaces",
+		"you": "You",
+		"members_one": "{{count}} member",
+		"members_other": "{{count}} members",
+		"noResults": "No workspaces match \"{{query}}\".",
+		"loadError": "Couldn't load your workspaces.",
+		"create": "Create workspace",
+		"open": "Switch workspace"
 	}
 }

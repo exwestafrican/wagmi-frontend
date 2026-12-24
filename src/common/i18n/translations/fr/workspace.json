@@ -7,5 +7,17 @@
 		"cancel": "Cancel",
 		"sendInvite": "Send Invite",
 		"enterEmail": "Enter email"
+	},
+	"switchWorkspace": {
+		"title": "Changer d'espace de travail",
+		"description": "Choisissez un espace de travail à ouvrir ou créez-en un nouveau.",
+		"search": "Rechercher des espaces de travail",
+		"you": "Vous",
+		"members_one": "{{count}} membre",
+		"members_other": "{{count}} membres",
+		"noResults": "Aucun espace de travail ne correspond à « {{query}} ».",
+		"loadError": "Impossible de charger vos espaces de travail.",
+		"create": "Créer un espace de travail",
+		"open": "Changer d'espace de travail"
 	}
 }
