@@ -1,4 +1,5 @@
 import { irokoResidence, residenceImages } from "@barn/data/residence.ts"
+import { ApplyBar } from "@barn/features/residences/components/apply-bar.tsx"
 import { Container } from "@barn/features/residences/components/container.tsx"
 import { ResidenceDetails } from "@barn/features/residences/components/residence-details.tsx"
 import { ResidenceFacilities } from "@barn/features/residences/components/residence-facilities.tsx"
@@ -52,6 +53,7 @@ export function BarnOaksPage() {
 						</Link>
 					</Container>
 				</main>
+				<ApplyBar />
 			</div>
 		</BarnTheme>
 	)

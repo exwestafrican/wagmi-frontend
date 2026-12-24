@@ -122,6 +122,38 @@ describe("Barn residences homepage", () => {
 		expect(router.state.location.pathname).toBe("/")
 	})
 
+	it("does not show the interest button on the homepage", async () => {
+		const router = await navigateToListingPage()
+
+		await waitFor(() => {
+			expect(
+				screen.getByRole("heading", {
+					name: "Young people deserve better homes.",
+				}),
+			).toBeInTheDocument()
+		})
+
+		expect(
+			screen.queryByRole("button", { name: "Express Interest" }),
+		).not.toBeInTheDocument()
+		expect(router.state.location.pathname).toBe("/barn")
+	})
+
+	it("shows the interest button on the Iroko page and does not navigate when it is clicked", async () => {
+		const user = userEvent.setup()
+		const router = await renderFahariPage("/barn/iroko")
+
+		await waitFor(() => {
+			expect(
+				screen.getByRole("button", { name: "Express Interest" }),
+			).toBeInTheDocument()
+		})
+
+		await user.click(screen.getByRole("button", { name: "Express Interest" }))
+
+		expect(router.state.location.pathname).toBe("/barn/iroko")
+	})
+
 	it("sends Sign up to the Barn signup form", async () => {
 		await navigateToListingPage()
 
