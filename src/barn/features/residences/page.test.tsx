@@ -122,18 +122,20 @@ describe("Barn residences homepage", () => {
 		expect(router.state.location.pathname).toBe("/")
 	})
 
-	it("shows the interest button on the homepage and does not navigate when it is clicked", async () => {
-		const user = userEvent.setup()
+	it("does not show the interest button on the homepage", async () => {
 		const router = await navigateToListingPage()
 
 		await waitFor(() => {
 			expect(
-				screen.getByRole("button", { name: "Express Interest" }),
+				screen.getByRole("heading", {
+					name: "Young people deserve better homes.",
+				}),
 			).toBeInTheDocument()
 		})
 
-		await user.click(screen.getByRole("button", { name: "Express Interest" }))
-
+		expect(
+			screen.queryByRole("button", { name: "Express Interest" }),
+		).not.toBeInTheDocument()
 		expect(router.state.location.pathname).toBe("/barn")
 	})
 
