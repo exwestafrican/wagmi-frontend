@@ -14,12 +14,12 @@ export function ComingSoonCard() {
 				<p className="font-barn-caption text-[11px] font-medium tracking-[2px] text-barn-ink-faint">
 					THE PIPELINE
 				</p>
-				<CardTitle className="font-barn-display text-[28px] leading-none font-normal">
+				<CardTitle className="font-barn-display text-[24px] leading-none font-normal">
 					<h2 className="font-[inherit] text-[length:inherit] font-[inherit]">
 						More homes on the way
 					</h2>
 				</CardTitle>
-				<CardDescription className="max-w-[320px] font-barn-body text-sm leading-[1.5] text-barn-ink-soft md:max-w-[320px]">
+				<CardDescription className="max-w-[320px] font-barn-body text-[13px] leading-[1.6] text-barn-ink-soft md:max-w-[320px]">
 					Sign up to be the first to know about upcoming residences from The
 					Barn.
 				</CardDescription>
@@ -35,7 +35,7 @@ export function ComingSoonCard() {
 				<p className="font-barn-caption text-[11px] font-medium tracking-[1.8px] text-barn-ink-faint">
 					LAGOS
 				</p>
-				<CardTitle className="font-barn-display text-[32px] leading-none font-normal">
+				<CardTitle className="font-barn-display text-[28px] leading-none font-normal">
 					<h2 className="font-[inherit] text-[length:inherit] font-[inherit]">
 						Coming Soon
 					</h2>

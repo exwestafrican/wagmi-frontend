@@ -1,6 +1,7 @@
 import { irokoResidence, residenceImages } from "@barn/data/residence.ts"
 import { Container } from "@barn/features/residences/components/container.tsx"
 import { ResidenceDetails } from "@barn/features/residences/components/residence-details.tsx"
+import { ResidenceFacilities } from "@barn/features/residences/components/residence-facilities.tsx"
 import { ResidenceFloorPlan } from "@barn/features/residences/components/residence-floor-plan.tsx"
 import { ResidenceSlideshow } from "@barn/features/residences/components/residence-slideshow.tsx"
 import { BarnTheme } from "@barn/theme/barn-theme.tsx"
@@ -39,6 +40,7 @@ export function BarnOaksPage() {
 					<ResidenceDetails residence={irokoResidence} />
 					<Details residence={irokoResidence} />
 					<ResidenceFloorPlan residence={irokoResidence} />
+					<ResidenceFacilities residence={irokoResidence} />
 					<Container className="pt-6 pb-10 text-center md:text-left">
 						<Link
 							to="/barn"

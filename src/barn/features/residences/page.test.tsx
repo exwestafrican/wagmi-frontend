@@ -43,8 +43,7 @@ describe("Barn residences homepage", () => {
 			"Thoughtfully kept apartments designed for everyday ease, natural light, and a home that feels settled from day one.",
 		)
 		expect(heroBody).toBeInTheDocument()
-		expect(heroBody).toHaveClass("w-full")
-		expect(heroBody.className).not.toMatch(/max-w-/)
+		expect(heroBody).toHaveClass("max-w-[576px]")
 		expect(
 			screen.queryByText(
 				"Thoughtfully kept apartments in Ogba — designed for everyday ease, natural light, and a home that feels settled from day one.",
@@ -167,7 +166,22 @@ describe("Barn residences homepage", () => {
 		).toBeInTheDocument()
 		expect(screen.getByText("₦1,620,000")).toBeInTheDocument()
 		expect(screen.getByText("₦96,712")).toBeInTheDocument()
+		expect(screen.getByText("Total cost / person / year")).toBeInTheDocument()
+		expect(screen.getByText("₦2,780,544")).toBeInTheDocument()
 		expect(screen.getByText("₦600,000 / mo")).toBeInTheDocument()
+		const user = userEvent.setup()
+		await user.click(
+			screen.getByRole("button", { name: "About Yearly rent / person" }),
+		)
+		expect(
+			(await screen.findAllByText("We collect this once a year.")).length,
+		).toBeGreaterThan(0)
+		await user.click(
+			screen.getByRole("button", { name: "About Utilities / person / mo" }),
+		)
+		expect(
+			(await screen.findAllByText("This is charged monthly.")).length,
+		).toBeGreaterThan(0)
 		expect(screen.getByRole("heading", { name: "Airflow" })).toBeInTheDocument()
 		expect(
 			screen.getByRole("heading", { name: "Collaborative workspace" }),
@@ -184,7 +198,6 @@ describe("Barn residences homepage", () => {
 			screen.getByRole("button", { name: "Previous photo" }),
 		).toBeDisabled()
 
-		const user = userEvent.setup()
 		await user.click(screen.getByRole("button", { name: "Enlarge floor plan" }))
 		expect(
 			screen.getByRole("heading", { name: "Floor plan" }),
@@ -207,6 +220,39 @@ describe("Barn residences homepage", () => {
 			"/barn/oaks/common_room.png",
 		)
 		expect(screen.getByText("1 / 11")).toBeInTheDocument()
+
+		expect(screen.getByText("Facilities & amenities")).toBeInTheDocument()
+		expect(screen.getByText("Washing Machine")).toBeInTheDocument()
+		expect(screen.getByText("Generator")).toBeInTheDocument()
+		expect(screen.getByText("Microwave")).toBeInTheDocument()
+		expect(screen.getByText("Fitted Kitchen")).toBeInTheDocument()
+		expect(screen.getByText("Fridge")).toBeInTheDocument()
+		expect(screen.getAllByText("Included")).toHaveLength(5)
+		expect(screen.queryByText("washing machine")).not.toBeInTheDocument()
+		expect(
+			screen.getByRole("heading", { name: "Monthly utilities" }),
+		).toBeInTheDocument()
+		expect(
+			screen.getByText("Shared charges, billed per person each month."),
+		).toBeInTheDocument()
+		expect(screen.getByText("Facility Management")).toBeInTheDocument()
+		expect(screen.getByText("Utility Management")).toBeInTheDocument()
+		expect(screen.getByText("Water")).toBeInTheDocument()
+		expect(screen.getByText("Internet")).toBeInTheDocument()
+		expect(screen.getAllByText("₦25,000")).toHaveLength(2)
+		expect(screen.getByText("₦23,145")).toBeInTheDocument()
+		expect(screen.getByText("₦23,567")).toBeInTheDocument()
+		expect(screen.queryByText("utility management")).not.toBeInTheDocument()
+		await user.click(
+			screen.getByRole("button", { name: "About Utility Management" }),
+		)
+		expect(
+			(
+				await screen.findAllByText(
+					"We use this to maintain facilities provided like generator, pumping machine, fridge etc.",
+				)
+			).length,
+		).toBeGreaterThan(0)
 
 		await user.click(screen.getByRole("button", { name: "VIEW ALL 11" }))
 		expect(

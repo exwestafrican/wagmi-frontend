@@ -21,7 +21,7 @@ export function ResidenceDetails({ residence }: { residence: Residence }) {
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 							Type
 						</p>
-						<p className="mt-2 font-barn-body text-base text-barn-ink">
+						<p className="mt-2 font-barn-body text-[15px] leading-[1.5] text-barn-ink">
 							{residence.type}
 						</p>
 					</div>
@@ -29,7 +29,7 @@ export function ResidenceDetails({ residence }: { residence: Residence }) {
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 							Location
 						</p>
-						<p className="mt-2 font-barn-body text-base text-barn-ink capitalize">
+						<p className="mt-2 font-barn-body text-[15px] leading-[1.5] text-barn-ink capitalize">
 							{residence.location}
 						</p>
 					</div>
@@ -37,7 +37,7 @@ export function ResidenceDetails({ residence }: { residence: Residence }) {
 						<p className="font-barn-caption text-[11px] font-medium tracking-[1.6px] text-barn-ink-faint uppercase">
 							Status
 						</p>
-						<p className="mt-2 font-barn-body text-base text-barn-accent lowercase first-letter:uppercase md:text-barn-ink">
+						<p className="mt-2 font-barn-body text-[15px] leading-[1.5] text-barn-accent lowercase first-letter:uppercase md:text-barn-ink">
 							{residence.status}
 						</p>
 					</div>

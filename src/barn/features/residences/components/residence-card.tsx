@@ -35,7 +35,7 @@ export function ResidenceCard({ residence }: ResidenceCardProps) {
 					<p className="font-barn-caption text-[11px] font-medium tracking-[1.8px] text-barn-ink-faint uppercase">
 						{residence.location}
 					</p>
-					<CardTitle className="font-barn-display text-[32px] leading-none font-normal capitalize">
+					<CardTitle className="font-barn-display text-[28px] leading-none font-normal capitalize">
 						<h2 className="font-[inherit] text-[length:inherit] font-[inherit] capitalize">
 							{residence.name}
 						</h2>

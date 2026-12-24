@@ -64,33 +64,34 @@ export const irokoResidence: Residence = {
 		{ name: "washing machine" },
 		{
 			name: "generator",
-			tooltip: "we provide a generator for the home, but you'd need to fuel it",
+			tooltip:
+				"We provide a generator for the home, but you'd need to fuel it.",
 		},
 		{ name: "microwave" },
 		{ name: "fitted kitchen" },
 		{
 			name: "fridge",
-			tooltip: "a fridge is provided for residence to share",
+			tooltip: "A fridge is provided for residents to share.",
 		},
 	],
 	monthlyUtilities: [
 		{
 			name: "facility management",
 			amount: 75_000,
-			tooltip: "Compound cleaning and Bin disposal,",
+			tooltip: "Compound cleaning and bin disposal.",
 		},
 		{
 			name: "utility management",
 			amount: 75_000,
 			tooltip:
-				"we use this to maintain facilities provided like generator, pumping machine, fridge etc.",
+				"We use this to maintain facilities provided like generator, pumping machine, fridge etc.",
 		},
 		{
 			name: "water",
 			amount: 69_434.67,
 			description: "",
 			tooltip:
-				"We'll provide you 75L fuel every quarter for you to use to fuel the generator towards pumping water.",
+				"We'll provide you 75L of fuel every quarter for you to use to fuel the generator towards pumping water.",
 		},
 		{
 			name: "internet",
