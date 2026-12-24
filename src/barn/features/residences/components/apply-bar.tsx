@@ -8,11 +8,11 @@ export function ApplyBar() {
 		<>
 			<div
 				aria-hidden="true"
-				className="h-[calc(7.75rem+env(safe-area-inset-bottom,0px))] w-full shrink-0 md:h-[calc(5.5rem+env(safe-area-inset-bottom,0px))]"
+				className="h-[calc(4.75rem+env(safe-area-inset-bottom,0px))] w-full shrink-0 md:h-[calc(5.5rem+env(safe-area-inset-bottom,0px))]"
 			/>
 			<div className="fixed inset-x-0 bottom-0 z-40 border-t border-barn-border bg-barn-bg pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
 				<Container className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
-					<div className="min-w-0">
+					<div className="hidden min-w-0 md:block">
 						<p className="font-barn-body text-sm font-semibold text-barn-ink">
 							Iroko — Ogba, Lagos
 						</p>
