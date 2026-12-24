@@ -172,6 +172,9 @@ describe("Barn residences homepage", () => {
 		expect(
 			screen.getByRole("heading", { name: "Collaborative workspace" }),
 		).toBeInTheDocument()
+		expect(
+			screen.getByAltText("iroko floor plan and movement paths"),
+		).toHaveAttribute("src", "/barn/oaks/movement_path.png")
 		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
 			"src",
 			"/barn/oaks/common_room.png",
@@ -182,6 +185,15 @@ describe("Barn residences homepage", () => {
 		).toBeDisabled()
 
 		const user = userEvent.setup()
+		await user.click(screen.getByRole("button", { name: "Enlarge floor plan" }))
+		expect(
+			screen.getByRole("heading", { name: "Floor plan" }),
+		).toBeInTheDocument()
+		await user.click(screen.getByRole("button", { name: "Close" }))
+		expect(
+			screen.queryByRole("heading", { name: "Floor plan" }),
+		).not.toBeInTheDocument()
+
 		await user.click(screen.getByRole("button", { name: "Next photo" }))
 		expect(screen.getByAltText("iroko 2 of 11")).toHaveAttribute(
 			"src",

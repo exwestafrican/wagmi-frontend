@@ -35,6 +35,12 @@ describe("oaks residence", () => {
 			irokoResidence.coverImageUrl,
 			...irokoResidence.otherImages,
 		])
+		expect(irokoResidence.floorPlanImageUrl).toBe(
+			"/barn/oaks/movement_path.png",
+		)
+		expect(residenceImages(irokoResidence)).not.toContain(
+			irokoResidence.floorPlanImageUrl,
+		)
 		expect(irokoResidence.details).toBe(IrokoDetails)
 		expect(residences).toEqual([irokoResidence])
 	})
