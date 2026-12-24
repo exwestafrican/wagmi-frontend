@@ -254,6 +254,11 @@ describe("Barn residences homepage", () => {
 			).length,
 		).toBeGreaterThan(0)
 
+		expect(screen.getByRole("link", { name: "View on map" })).toHaveAttribute(
+			"href",
+			"https://maps.app.goo.gl/A82xZKyXVW3nVmsY6",
+		)
+
 		await user.click(screen.getByRole("button", { name: "VIEW ALL 11" }))
 		expect(
 			screen.getByRole("heading", { name: "All photographs" }),
