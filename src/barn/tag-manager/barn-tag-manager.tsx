@@ -1,8 +1,8 @@
 import { useLayoutEffect } from "react"
 
-export const BARN_GTM_ID = "GTM-T8HDCRMD"
-export const BARN_GTM_SCRIPT_SRC = `https://www.googletagmanager.com/gtm.js?id=${BARN_GTM_ID}`
-export const BARN_GTM_NOSCRIPT_SRC = `https://www.googletagmanager.com/ns.html?id=${BARN_GTM_ID}`
+const BARN_GTM_ID = "GTM-T8HDCRMD"
+const BARN_GTM_SCRIPT_SRC = `https://www.googletagmanager.com/gtm.js?id=${BARN_GTM_ID}`
+const BARN_GTM_NOSCRIPT_SRC = `https://www.googletagmanager.com/ns.html?id=${BARN_GTM_ID}`
 
 const GTM_MARKER = "data-barn-gtm"
 
