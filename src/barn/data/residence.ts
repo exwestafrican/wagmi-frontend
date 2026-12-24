@@ -64,7 +64,8 @@ export const irokoResidence: Residence = {
 		{ name: "washing machine" },
 		{
 			name: "generator",
-			tooltip: "We provide a generator for the home, but you'd need to fuel it.",
+			tooltip:
+				"We provide a generator for the home, but you'd need to fuel it.",
 		},
 		{ name: "microwave" },
 		{ name: "fitted kitchen" },
