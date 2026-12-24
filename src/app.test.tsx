@@ -85,14 +85,14 @@ describe("createAppRouter", () => {
 		await waitFor(() => {
 			expect(
 				screen.getByRole("heading", {
-					name: "Quiet living, close to everything.",
+					name: "Young people deserve better homes.",
 				}),
 			).toBeInTheDocument()
 		})
 		expect(router.state.location.pathname).toBe("/barn")
 		expect(
 			screen.getByText(
-				"Thoughtfully kept apartments designed for everyday ease, natural light, and a home that feels settled from day one.",
+				"Finding a decent, well-designed place in Lagos shouldn't be this hard. We're creating homes with natural light, thoughtful spaces, and everyday ease.",
 			),
 		).toBeInTheDocument()
 		expect(screen.queryByText("somewhere on earth")).not.toBeInTheDocument()

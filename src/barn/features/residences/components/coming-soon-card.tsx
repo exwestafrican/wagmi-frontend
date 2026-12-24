@@ -1,3 +1,4 @@
+import { BARN_SIGNUP_URL } from "@barn/data/residence.ts"
 import { Button } from "@common/components/ui/button.tsx"
 import {
 	Card,
@@ -20,15 +21,17 @@ export function ComingSoonCard() {
 					</h2>
 				</CardTitle>
 				<CardDescription className="max-w-[320px] font-barn-body text-[13px] leading-[1.6] text-barn-ink-soft md:max-w-[320px]">
-					Sign up to be the first to know about upcoming residences from The
-					Barn.
+					Tell us where and how you want to live. It helps us decide where to go
+					next.
 				</CardDescription>
 				<Button
-					type="button"
+					asChild
 					variant="outline"
-					className="h-auto rounded-none border-barn-ink bg-transparent px-[22px] py-3.5 font-barn-caption text-[11px] font-medium tracking-[1.4px] text-barn-ink shadow-none hover:bg-transparent hover:text-barn-ink"
+					className="h-auto cursor-pointer rounded-none border-barn-ink bg-transparent px-[22px] py-3.5 font-barn-caption text-[11px] font-medium tracking-[1.4px] text-barn-ink shadow-none hover:bg-transparent hover:text-barn-ink"
 				>
-					SIGN UP FOR UPDATES
+					<a href={BARN_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
+						SIGN UP FOR UPDATES
+					</a>
 				</Button>
 			</CardHeader>
 			<CardContent className="flex flex-col gap-[18px] px-0">
@@ -41,7 +44,7 @@ export function ComingSoonCard() {
 					</h2>
 				</CardTitle>
 				<CardDescription className="font-barn-body text-sm text-barn-ink-soft">
-					New residences launching soon — details to follow.
+					Where should we go next?
 				</CardDescription>
 			</CardContent>
 		</Card>
