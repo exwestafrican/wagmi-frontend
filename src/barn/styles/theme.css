@@ -45,4 +45,5 @@
 	background: var(--barn-bg);
 	color: var(--barn-ink);
 	font-family: var(--font-barn-body);
+	scroll-padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
 }

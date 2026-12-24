@@ -1,4 +1,5 @@
 import { BARN_CONTACT_EMAIL, residences } from "@barn/data/residence.ts"
+import { ApplyBar } from "@barn/features/residences/components/apply-bar.tsx"
 import { ComingSoonCard } from "@barn/features/residences/components/coming-soon-card.tsx"
 import { Container } from "@barn/features/residences/components/container.tsx"
 import { ResidenceCard } from "@barn/features/residences/components/residence-card.tsx"
@@ -92,6 +93,7 @@ export function BarnResidencesPage() {
 						</div>
 					</Container>
 				</footer>
+				<ApplyBar />
 			</div>
 		</BarnTheme>
 	)
