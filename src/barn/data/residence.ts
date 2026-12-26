@@ -59,3 +59,6 @@ export function residenceImages(residence: Residence): string[] {
 export const BARN_CONTACT_EMAIL = "thebarnoaks@gmail.com"
 
 export const BARN_SIGNUP_URL = "https://zfrmz.com/ZpnJ0zUJEQB2Ycme49oa"
+
+export const BARN_EXPRESS_INTEREST_URL =
+	"https://zfrmz.com/OCXUjlVHFi8toOm5sVpc"
