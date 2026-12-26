@@ -134,23 +134,27 @@ describe("Barn residences homepage", () => {
 		})
 
 		expect(
-			screen.queryByRole("button", { name: "Express Interest" }),
+			screen.queryByRole("link", { name: "Express Interest" }),
 		).not.toBeInTheDocument()
 		expect(router.state.location.pathname).toBe("/barn")
 	})
 
-	it("shows the interest button on the Iroko page and does not navigate when it is clicked", async () => {
-		const user = userEvent.setup()
+	it("sends Express Interest on the Iroko page to the Barn signup form", async () => {
 		const router = await renderFahariPage("/barn/iroko")
 
 		await waitFor(() => {
 			expect(
-				screen.getByRole("button", { name: "Express Interest" }),
+				screen.getByRole("link", { name: "Express Interest" }),
 			).toBeInTheDocument()
 		})
 
-		await user.click(screen.getByRole("button", { name: "Express Interest" }))
-
+		const interest = screen.getByRole("link", { name: "Express Interest" })
+		expect(interest).toHaveAttribute(
+			"href",
+			"https://zfrmz.com/ZpnJ0zUJEQB2Ycme49oa",
+		)
+		expect(interest).toHaveAttribute("target", "_blank")
+		expect(interest).toHaveAttribute("rel", "noopener noreferrer")
 		expect(router.state.location.pathname).toBe("/barn/iroko")
 	})
 
