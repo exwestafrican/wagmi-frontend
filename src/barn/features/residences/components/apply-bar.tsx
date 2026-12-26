@@ -1,4 +1,4 @@
-import { BARN_SIGNUP_URL } from "@barn/data/residence.ts"
+import { BARN_EXPRESS_INTEREST_URL } from "@barn/data/residence.ts"
 import { Container } from "@barn/features/residences/components/container.tsx"
 import { useShowAfterScroll } from "@barn/features/residences/hooks/use-show-after-scroll.ts"
 import { Button } from "@common/components/ui/button.tsx"
@@ -32,7 +32,11 @@ export function ApplyBar() {
 						asChild
 						className="h-auto w-full shrink-0 cursor-pointer rounded-none bg-barn-accent px-8 py-3 font-barn-caption text-xs leading-[18px] font-normal tracking-[1.2px] text-barn-inverse uppercase shadow-none hover:bg-barn-accent/90 md:w-auto"
 					>
-						<a href={BARN_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
+						<a
+							href={BARN_EXPRESS_INTEREST_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
 							Express Interest
 						</a>
 					</Button>

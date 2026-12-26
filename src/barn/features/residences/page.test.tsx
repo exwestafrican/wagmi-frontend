@@ -139,7 +139,7 @@ describe("Barn residences homepage", () => {
 		expect(router.state.location.pathname).toBe("/barn")
 	})
 
-	it("sends Express Interest on the Iroko page to the Barn signup form", async () => {
+	it("sends Express Interest on the Iroko page to the Barn interest form", async () => {
 		const router = await renderFahariPage("/barn/iroko")
 
 		await waitFor(() => {
@@ -151,7 +151,7 @@ describe("Barn residences homepage", () => {
 		const interest = screen.getByRole("link", { name: "Express Interest" })
 		expect(interest).toHaveAttribute(
 			"href",
-			"https://zfrmz.com/ZpnJ0zUJEQB2Ycme49oa",
+			"https://zfrmz.com/OCXUjlVHFi8toOm5sVpc",
 		)
 		expect(interest).toHaveAttribute("target", "_blank")
 		expect(interest).toHaveAttribute("rel", "noopener noreferrer")
