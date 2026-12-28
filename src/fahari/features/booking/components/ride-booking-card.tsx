@@ -20,6 +20,12 @@ import {
 	PopoverTrigger,
 } from "@common/components/ui/popover.tsx"
 import { Separator } from "@common/components/ui/separator.tsx"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipProvider,
+	TooltipTrigger,
+} from "@common/components/ui/tooltip"
 import { titleCase } from "@common/utils/sentence-case.ts"
 import {
 	type ChauffeurClient,
@@ -32,8 +38,58 @@ import { formatStayDate } from "@fahari/features/booking/format.ts"
 import type { RideFormValues } from "@fahari/features/booking/schema/trip.schema.ts"
 import { addDays, isAfter, isBefore, startOfDay } from "date-fns"
 import { ArrowDownLeft, ArrowUpRight, CalendarIcon } from "lucide-react"
-import { useState } from "react"
+import { type ComponentProps, useState } from "react"
 import { useFormContext } from "react-hook-form"
+
+const RIDE_TIME_ZONE_TOOLTIP = "This time is in Africa/Lagos."
+
+function RideTimeField({
+	label,
+	field,
+}: {
+	label: string
+	field: ComponentProps<typeof InputGroupInput>
+}) {
+	return (
+		<FormItem className="min-w-0 flex-1 gap-1.5">
+			<FormLabel className="text-[11px] font-semibold text-[#012420]">
+				{label}
+			</FormLabel>
+			<TooltipProvider>
+				<Tooltip>
+					<TooltipTrigger asChild>
+						<InputGroup
+							className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] transition-colors hover:bg-accent hover:text-accent-foreground has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
+							onClick={(event) => {
+								event.currentTarget.querySelector("input")?.showPicker()
+							}}
+						>
+							<FormControl>
+								<InputGroupInput
+									type="time"
+									lang="en-GB"
+									placeholder="Add time"
+									className="h-9 w-auto min-w-0 flex-none cursor-pointer px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden"
+									{...field}
+								/>
+							</FormControl>
+							<InputGroupAddon
+								align="inline-end"
+								className="cursor-pointer px-0 py-0"
+							>
+								<InputGroupText className="text-xs font-semibold text-[#62748e]">
+									WAT
+								</InputGroupText>
+							</InputGroupAddon>
+						</InputGroup>
+					</TooltipTrigger>
+					<TooltipContent>{RIDE_TIME_ZONE_TOOLTIP}</TooltipContent>
+				</Tooltip>
+			</TooltipProvider>
+			<FormMessage className="text-[11px]" />
+		</FormItem>
+	)
+}
 
 function clampReturn(
 	pickup: Date,
@@ -204,36 +260,7 @@ export function RideBookingCard({
 						control={form.control}
 						name="pickupTime"
 						render={({ field }) => (
-							<FormItem className="min-w-0 flex-1 gap-1.5">
-								<FormLabel className="text-[11px] font-semibold text-[#012420]">
-									Pickup time
-								</FormLabel>
-								<InputGroup
-									className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] transition-colors hover:bg-accent hover:text-accent-foreground has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
-									onClick={(event) => {
-										event.currentTarget.querySelector("input")?.showPicker()
-									}}
-								>
-									<FormControl>
-										<InputGroupInput
-											type="time"
-											lang="en-GB"
-											placeholder="Add time"
-											className="h-9 w-auto min-w-0 flex-none cursor-pointer px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden"
-											{...field}
-										/>
-									</FormControl>
-									<InputGroupAddon
-										align="inline-end"
-										className="cursor-pointer px-0 py-0"
-									>
-										<InputGroupText className="text-xs font-semibold text-[#62748e]">
-											WAT
-										</InputGroupText>
-									</InputGroupAddon>
-								</InputGroup>
-								<FormMessage className="text-[11px]" />
-							</FormItem>
+							<RideTimeField label="Pickup time" field={field} />
 						)}
 					/>
 				</div>
@@ -268,36 +295,7 @@ export function RideBookingCard({
 								control={form.control}
 								name="departureTime"
 								render={({ field }) => (
-									<FormItem className="min-w-0 flex-1 gap-1.5">
-										<FormLabel className="text-[11px] font-semibold text-[#012420]">
-											Departure time
-										</FormLabel>
-										<InputGroup
-											className="h-9 cursor-pointer gap-1.5 rounded-lg border-[#e5e5e5] bg-white px-3 shadow-[0_1px_2px_#0000000d] transition-colors hover:bg-accent hover:text-accent-foreground has-[[aria-invalid=true]]:border-red-400 has-[[aria-invalid=true]]:ring-0"
-											onClick={(event) => {
-												event.currentTarget.querySelector("input")?.showPicker()
-											}}
-										>
-											<FormControl>
-												<InputGroupInput
-													type="time"
-													lang="en-GB"
-													placeholder="Add time"
-													className="h-9 w-auto min-w-0 flex-none cursor-pointer px-0 text-sm font-normal text-[#012420] md:text-sm [&::-webkit-calendar-picker-indicator]:hidden"
-													{...field}
-												/>
-											</FormControl>
-											<InputGroupAddon
-												align="inline-end"
-												className="cursor-pointer px-0 py-0"
-											>
-												<InputGroupText className="text-xs font-semibold text-[#62748e]">
-													WAT
-												</InputGroupText>
-											</InputGroupAddon>
-										</InputGroup>
-										<FormMessage className="text-[11px]" />
-									</FormItem>
+									<RideTimeField label="Departure time" field={field} />
 								)}
 							/>
 						</div>
