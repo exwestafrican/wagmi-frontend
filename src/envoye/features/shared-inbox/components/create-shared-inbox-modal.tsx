@@ -66,7 +66,6 @@ export function CreateSharedInboxModal({
 	}
 
 	function onSubmit(values: CreateSharedInboxFormValues) {
-		if (isPending) return
 		mutate(values, {
 			onSuccess: (created) => {
 				close()
