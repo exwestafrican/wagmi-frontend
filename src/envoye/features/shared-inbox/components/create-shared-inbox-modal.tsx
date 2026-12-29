@@ -19,6 +19,7 @@ import {
 	FormMessage,
 } from "@common/components/ui/form"
 import { Input } from "@common/components/ui/input"
+import useSpinnerVerbs from "@common/hooks/spinner-verb.ts"
 import { logger } from "@common/lib/logger.ts"
 import { useCreateSharedInbox } from "@envoye/features/shared-inbox/api/shared-inboxes.ts"
 import {
@@ -43,6 +44,7 @@ export function CreateSharedInboxModal({
 	onOpenChange: (open: boolean) => void
 }) {
 	const navigate = useNavigate()
+	const spinnerVerb = useSpinnerVerbs()
 	const { mutate, isPending } = useCreateSharedInbox(workspaceCode)
 	const form = useForm<CreateSharedInboxFormValues>({
 		resolver: zodResolver(createSharedInboxSchema),
@@ -177,7 +179,7 @@ export function CreateSharedInboxModal({
 								className="h-11 cursor-pointer rounded-lg bg-shared-inbox-accent text-white hover:bg-shared-inbox-accent/90 disabled:bg-neutral-200 disabled:text-neutral-400 disabled:opacity-100"
 								disabled={!isFilled || isPending}
 							>
-								{isPending ? "Creating..." : "Create inbox"}
+								{isPending ? `${spinnerVerb}...` : "Create inbox"}
 							</Button>
 						</div>
 					</form>
