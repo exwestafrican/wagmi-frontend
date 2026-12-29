@@ -1,8 +1,7 @@
 import { act, screen, waitFor, within } from "@testing-library/react"
 import userEvent, { type UserEvent } from "@testing-library/user-event"
 import { HttpStatusCode } from "axios"
-import { sileo } from "sileo"
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
+import { beforeEach, describe, expect, test, vi } from "vitest"
 import { apiClient } from "@common/lib/api-client.ts"
 import { mockGetUrls, mockPostUrls } from "@common/test/helpers/mocks.ts"
 import { ApiPaths, Permissions } from "@envoye/constants.ts"
@@ -78,10 +77,6 @@ describe("Shared inbox", () => {
 
 	beforeEach(() => {
 		user = userEvent.setup({ delay: null })
-	})
-
-	afterEach(() => {
-		act(() => sileo.clear())
 	})
 
 	async function enter(input: HTMLElement, value: string) {
@@ -293,7 +288,11 @@ describe("Shared inbox", () => {
 		await user.click(modal.getByRole("button", { name: "Create inbox" }))
 
 		expect(
-			await screen.findByText("Couldn't create this inbox"),
+			(
+				await screen.findAllByText(
+					"Could not create the inbox. Please try again",
+				)
+			)[0],
 		).toBeInTheDocument()
 		expect(modal.getByLabelText("Email")).toHaveValue("billing@kobomart.com")
 		const create = await modal.findByRole("button", { name: "Create inbox" })
