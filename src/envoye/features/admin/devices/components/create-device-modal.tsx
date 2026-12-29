@@ -16,7 +16,7 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@common/components/ui/form"
-import { Input } from "@common/components/ui/input"
+import { EnvoyeInput } from "@envoye/components/envoye-input.tsx"
 import { Button } from "@common/components/ui/button"
 import { useCreateDevice } from "@envoye/features/admin/devices/api/create-device.ts"
 import {
@@ -89,11 +89,7 @@ export function CreateDeviceModal({
 								<FormItem>
 									<FormLabel>IMEI</FormLabel>
 									<FormControl>
-										<Input
-											className="signup-field-input"
-											autoComplete="off"
-											{...field}
-										/>
+										<EnvoyeInput autoComplete="off" {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>

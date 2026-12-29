@@ -16,8 +16,10 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@common/components/ui/form"
-import { Input } from "@common/components/ui/input"
-import { Textarea } from "@common/components/ui/textarea"
+import {
+	EnvoyeInput,
+	EnvoyeTextarea,
+} from "@envoye/components/envoye-input.tsx"
 import { Button } from "@common/components/ui/button"
 import { useCreateFeatureFlag } from "@envoye/features/admin/feature-flags/api/create-feature-flag.ts"
 import {
@@ -93,11 +95,7 @@ export function CreateFeatureFlagModal({
 								<FormItem>
 									<FormLabel>Name</FormLabel>
 									<FormControl>
-										<Input
-											className="signup-field-input"
-											autoComplete="off"
-											{...field}
-										/>
+										<EnvoyeInput autoComplete="off" {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -110,11 +108,7 @@ export function CreateFeatureFlagModal({
 								<FormItem>
 									<FormLabel>Key</FormLabel>
 									<FormControl>
-										<Input
-											className="signup-field-input"
-											autoComplete="off"
-											{...field}
-										/>
+										<EnvoyeInput autoComplete="off" {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -127,8 +121,8 @@ export function CreateFeatureFlagModal({
 								<FormItem>
 									<FormLabel>Description</FormLabel>
 									<FormControl>
-										<Textarea
-											className="signup-field-input min-h-[100px] resize-y"
+										<EnvoyeTextarea
+											className="min-h-[100px] resize-y"
 											rows={4}
 											{...field}
 										/>

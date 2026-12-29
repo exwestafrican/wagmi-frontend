@@ -15,7 +15,7 @@ import {
 	FormItem,
 	FormMessage,
 } from "@common/components/ui/form"
-import { Input } from "@common/components/ui/input"
+import { EnvoyeInput } from "@envoye/components/envoye-input.tsx"
 import { Button } from "@common/components/ui/button"
 import { useUserVotes } from "@envoye/features/waitlist/api/user-votes"
 import { useState } from "react"
@@ -75,7 +75,7 @@ export function EmailRequestModal({
 								<FormItem>
 									<FormControl>
 										<div className="space-y-4">
-											<Input
+											<EnvoyeInput
 												placeholder="Enter your email"
 												{...field}
 												autoFocus

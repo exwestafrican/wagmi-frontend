@@ -19,7 +19,7 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@common/components/ui/form"
-import { Input } from "@common/components/ui/input"
+import { EnvoyeInput } from "@envoye/components/envoye-input.tsx"
 import useSpinnerVerbs from "@common/hooks/spinner-verb.ts"
 import { logger } from "@common/lib/logger.ts"
 import { useCreateSharedInbox } from "@envoye/features/shared-inbox/api/shared-inboxes.ts"
@@ -31,9 +31,6 @@ import {
 } from "@envoye/features/shared-inbox/schema/create-shared-inbox-schema.ts"
 
 const defaultValues: CreateSharedInboxFormValues = { name: "", email: "" }
-
-const inputClassName =
-	"h-10 rounded-lg shadow-none focus-visible:border-shared-inbox-accent focus-visible:ring-1 focus-visible:ring-shared-inbox-accent"
 
 export function CreateSharedInboxModal({
 	workspaceCode,
@@ -121,8 +118,7 @@ export function CreateSharedInboxModal({
 								<FormItem>
 									<FormLabel className="text-[13px]">Name</FormLabel>
 									<FormControl>
-										<Input
-											className={inputClassName}
+										<EnvoyeInput
 											placeholder="e.g. Billing"
 											autoComplete="off"
 											maxLength={SHARED_INBOX_NAME_MAX_LENGTH}
@@ -141,9 +137,8 @@ export function CreateSharedInboxModal({
 								<FormItem>
 									<FormLabel className="text-[13px]">Email</FormLabel>
 									<FormControl>
-										<Input
+										<EnvoyeInput
 											type="email"
-											className={inputClassName}
 											placeholder="billing@company.com"
 											autoComplete="off"
 											maxLength={SHARED_INBOX_EMAIL_MAX_LENGTH}
@@ -172,7 +167,7 @@ export function CreateSharedInboxModal({
 							</Button>
 							<Button
 								type="submit"
-								className="h-11 cursor-pointer rounded-lg bg-shared-inbox-accent text-white hover:bg-shared-inbox-accent/90 disabled:bg-neutral-200 disabled:text-neutral-400 disabled:opacity-100"
+								className="h-11 cursor-pointer rounded-lg bg-envoye-accent text-white hover:bg-envoye-accent/90 disabled:bg-neutral-200 disabled:text-neutral-400 disabled:opacity-100"
 								disabled={isPending || !isValid}
 							>
 								{isPending ? `${spinnerVerb}...` : "Create inbox"}

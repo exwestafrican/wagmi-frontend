@@ -9,7 +9,7 @@ import {
 	FormItem,
 	FormLabel,
 } from "@common/components/ui/form.tsx"
-import { Input } from "@common/components/ui/input.tsx"
+import { EnvoyeInput } from "@envoye/components/envoye-input.tsx"
 
 const formSchema = z.object({
 	imei: z.string().trim(),
@@ -33,7 +33,7 @@ export default function DeviceDetail({ device }: { device: Device }) {
 						<FormItem>
 							<FormLabel>IMEI</FormLabel>
 							<FormControl>
-								<Input className="signup-field-input" disabled {...field} />
+								<EnvoyeInput disabled {...field} />
 							</FormControl>
 						</FormItem>
 					)}

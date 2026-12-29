@@ -8,7 +8,7 @@ import {
 	FormMessage,
 } from "@common/components/ui/form"
 import { Button } from "@common/components/ui/button"
-import { Input } from "@common/components/ui/input"
+import { EnvoyeInput } from "@envoye/components/envoye-input.tsx"
 import {
 	type LoginData,
 	loginSchema,
@@ -76,7 +76,7 @@ const LoginPage = () => {
 								<FormItem>
 									<FormLabel>Email</FormLabel>
 									<FormControl>
-										<Input placeholder="jd@xxx.com" {...field} />
+										<EnvoyeInput placeholder="jd@xxx.com" {...field} />
 									</FormControl>
 									<FormDescription className="text-xs">
 										Please enter your registered email address

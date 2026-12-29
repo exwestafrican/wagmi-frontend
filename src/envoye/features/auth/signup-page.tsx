@@ -9,9 +9,11 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@common/components/ui/form"
-import { Input } from "@common/components/ui/input"
 import {
-	InputGroup,
+	EnvoyeInput,
+	EnvoyeInputGroup,
+} from "@envoye/components/envoye-input.tsx"
+import {
 	InputGroupAddon,
 	InputGroupInput,
 } from "@common/components/ui/input-group.tsx"
@@ -120,10 +122,9 @@ const SignupPage = () => {
 										First Name
 									</FormLabel>
 									<FormControl>
-										<Input
+										<EnvoyeInput
 											data-testid="first-name"
 											placeholder="John"
-											className="signup-field-input"
 											{...field}
 										/>
 									</FormControl>
@@ -141,10 +142,9 @@ const SignupPage = () => {
 										Last Name
 									</FormLabel>
 									<FormControl>
-										<Input
+										<EnvoyeInput
 											data-testid="last-name"
 											placeholder="Doe"
-											className="signup-field-input"
 											{...field}
 										/>
 									</FormControl>
@@ -162,10 +162,9 @@ const SignupPage = () => {
 										Work Email
 									</FormLabel>
 									<FormControl>
-										<Input
+										<EnvoyeInput
 											data-testid="email"
 											placeholder="jd@xxx.com"
-											className="signup-field-input"
 											{...field}
 										/>
 									</FormControl>
@@ -186,11 +185,10 @@ const SignupPage = () => {
 										Username
 									</FormLabel>
 									<FormControl>
-										<InputGroup>
+										<EnvoyeInputGroup>
 											<InputGroupInput
 												data-testid="teammate-username"
 												placeholder="john.doe"
-												className="signup-field-input"
 												{...field}
 											/>
 											<InputGroupAddon align="inline-end">
@@ -198,7 +196,7 @@ const SignupPage = () => {
 													<UsernameStateIcon query={usernameQuery} />
 												)}
 											</InputGroupAddon>
-										</InputGroup>
+										</EnvoyeInputGroup>
 									</FormControl>
 									<FormMessage
 										className="text-xs"
@@ -227,10 +225,9 @@ const SignupPage = () => {
 										Company Name
 									</FormLabel>
 									<FormControl>
-										<Input
+										<EnvoyeInput
 											data-testid="company-name"
 											placeholder="Doe.inc"
-											className="signup-field-input"
 											{...field}
 										/>
 									</FormControl>
