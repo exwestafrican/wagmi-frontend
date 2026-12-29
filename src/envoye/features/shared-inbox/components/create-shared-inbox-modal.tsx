@@ -1,7 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useNavigate } from "@tanstack/react-router"
 import { HttpStatusCode, isAxiosError } from "axios"
-import { useForm, useWatch } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
+import { Toaster, sileo } from "sileo"
+import "sileo/styles.css"
 import { Button } from "@common/components/ui/button"
 import {
 	Dialog,
@@ -49,13 +51,10 @@ export function CreateSharedInboxModal({
 	const form = useForm<CreateSharedInboxFormValues>({
 		resolver: zodResolver(createSharedInboxSchema),
 		defaultValues,
+		mode: "onChange",
 	})
-	const [name, email] = useWatch({
-		control: form.control,
-		name: ["name", "email"],
-	})
-	const isFilled = name.trim() !== "" && email.trim() !== ""
-	const submitError = form.formState.errors.root?.message
+	const { isValid, errors } = useFormState({ control: form.control })
+	const submitError = errors.root?.message
 
 	function close() {
 		form.reset(defaultValues)
@@ -92,8 +91,9 @@ export function CreateSharedInboxModal({
 					})
 				} else {
 					logger.error(error)
-					form.setError("root", {
-						message: "Could not create the inbox. Please try again",
+					sileo.error({
+						title: "Couldn't create this inbox",
+						description: "Something went wrong. Please try again.",
 					})
 				}
 			},
@@ -101,90 +101,107 @@ export function CreateSharedInboxModal({
 	}
 
 	return (
-		<Dialog open={open} onOpenChange={handleOpenChange}>
-			<DialogContent className="gap-4 rounded-2xl sm:max-w-[440px] [&>[data-slot=dialog-close]]:top-7 [&>[data-slot=dialog-close]]:right-6">
-				<DialogHeader className="gap-4 text-left">
-					<DialogTitle className="pr-6 text-xl leading-6">
-						New shared inbox
-					</DialogTitle>
-					<DialogDescription className="text-[13px]">
-						Name the inbox and set the email address customers will write to.
-					</DialogDescription>
-				</DialogHeader>
+		<>
+			{/* The dialog is portaled after this at z-50, so lift the toast above it. */}
+			<div className="relative z-60">
+				<Toaster position="top-center" theme="light" />
+			</div>
+			<Dialog open={open} onOpenChange={handleOpenChange}>
+				<DialogContent
+					onInteractOutside={(event) => {
+						// Dismissing the toast should keep the form and its values.
+						if (
+							event.target instanceof Element &&
+							event.target.closest("[data-sileo-viewport]")
+						) {
+							event.preventDefault()
+						}
+					}}
+					className="gap-4 rounded-2xl sm:max-w-[440px] [&>[data-slot=dialog-close]]:top-7 [&>[data-slot=dialog-close]]:right-6"
+				>
+					<DialogHeader className="gap-4 text-left">
+						<DialogTitle className="pr-6 text-xl leading-6">
+							New shared inbox
+						</DialogTitle>
+						<DialogDescription className="text-[13px]">
+							Name the inbox and set the email address customers will write to.
+						</DialogDescription>
+					</DialogHeader>
 
-				<Form {...form}>
-					<form
-						noValidate
-						onSubmit={form.handleSubmit(onSubmit)}
-						className="space-y-4"
-					>
-						<FormField
-							control={form.control}
-							name="name"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className="text-[13px]">Name</FormLabel>
-									<FormControl>
-										<Input
-											className={inputClassName}
-											placeholder="e.g. Billing"
-											autoComplete="off"
-											maxLength={SHARED_INBOX_NAME_MAX_LENGTH}
-											readOnly={isPending}
-											{...field}
-										/>
-									</FormControl>
-									<FormMessage className="text-xs" />
-								</FormItem>
+					<Form {...form}>
+						<form
+							noValidate
+							onSubmit={form.handleSubmit(onSubmit)}
+							className="space-y-4"
+						>
+							<FormField
+								control={form.control}
+								name="name"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel className="text-[13px]">Name</FormLabel>
+										<FormControl>
+											<Input
+												className={inputClassName}
+												placeholder="e.g. Billing"
+												autoComplete="off"
+												maxLength={SHARED_INBOX_NAME_MAX_LENGTH}
+												readOnly={isPending}
+												{...field}
+											/>
+										</FormControl>
+										<FormMessage className="text-xs" />
+									</FormItem>
+								)}
+							/>
+							<FormField
+								control={form.control}
+								name="email"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel className="text-[13px]">Email</FormLabel>
+										<FormControl>
+											<Input
+												type="email"
+												className={inputClassName}
+												placeholder="billing@company.com"
+												autoComplete="off"
+												maxLength={SHARED_INBOX_EMAIL_MAX_LENGTH}
+												readOnly={isPending}
+												{...field}
+											/>
+										</FormControl>
+										<FormMessage className="text-xs" />
+									</FormItem>
+								)}
+							/>
+							{submitError && (
+								<p role="alert" className="text-xs text-destructive">
+									{submitError}
+								</p>
 							)}
-						/>
-						<FormField
-							control={form.control}
-							name="email"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className="text-[13px]">Email</FormLabel>
-									<FormControl>
-										<Input
-											type="email"
-											className={inputClassName}
-											placeholder="billing@company.com"
-											autoComplete="off"
-											maxLength={SHARED_INBOX_EMAIL_MAX_LENGTH}
-											readOnly={isPending}
-											{...field}
-										/>
-									</FormControl>
-									<FormMessage className="text-xs" />
-								</FormItem>
-							)}
-						/>
-						{submitError && (
-							<p role="alert" className="text-xs text-destructive">
-								{submitError}
-							</p>
-						)}
-						<div className="grid grid-cols-2 gap-2.5">
-							<Button
-								type="button"
-								variant="outline"
-								className="h-11 cursor-pointer rounded-lg shadow-none"
-								onClick={close}
-								disabled={isPending}
-							>
-								Cancel
-							</Button>
-							<Button
-								type="submit"
-								className="h-11 cursor-pointer rounded-lg bg-shared-inbox-accent text-white hover:bg-shared-inbox-accent/90 disabled:bg-neutral-200 disabled:text-neutral-400 disabled:opacity-100"
-								disabled={!isFilled || isPending}
-							>
-								{isPending ? `${spinnerVerb}...` : "Create inbox"}
-							</Button>
-						</div>
-					</form>
-				</Form>
-			</DialogContent>
-		</Dialog>
+							<div className="grid grid-cols-2 gap-2.5">
+								<Button
+									type="button"
+									variant="outline"
+									className="h-11 cursor-pointer rounded-lg shadow-none"
+									onClick={close}
+									disabled={isPending}
+								>
+									Cancel
+								</Button>
+								<Button
+									type="submit"
+									className="h-11 cursor-pointer rounded-lg bg-shared-inbox-accent text-white hover:bg-shared-inbox-accent/90 disabled:bg-neutral-200 disabled:text-neutral-400 disabled:opacity-100"
+									disabled={isPending || !isValid}
+								>
+									{isPending ? `${spinnerVerb}...` : "Create inbox"}
+								</Button>
+							</div>
+						</form>
+					</Form>
+				</DialogContent>
+			</Dialog>
+		</>
 	)
 }

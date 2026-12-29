@@ -1,7 +1,8 @@
 import { act, screen, waitFor, within } from "@testing-library/react"
 import userEvent, { type UserEvent } from "@testing-library/user-event"
 import { HttpStatusCode } from "axios"
-import { beforeEach, describe, expect, test, vi } from "vitest"
+import { sileo } from "sileo"
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 import { apiClient } from "@common/lib/api-client.ts"
 import { mockGetUrls, mockPostUrls } from "@common/test/helpers/mocks.ts"
 import { ApiPaths, Permissions } from "@envoye/constants.ts"
@@ -77,6 +78,10 @@ describe("Shared inbox", () => {
 
 	beforeEach(() => {
 		user = userEvent.setup({ delay: null })
+	})
+
+	afterEach(() => {
+		act(() => sileo.clear())
 	})
 
 	async function enter(input: HTMLElement, value: string) {
@@ -168,7 +173,7 @@ describe("Shared inbox", () => {
 		).not.toBeInTheDocument()
 	})
 
-	test("enables Create inbox only once both fields are filled", async () => {
+	test("enables Create inbox only once both fields are valid", async () => {
 		mockWorkspace()
 		await openDirectory()
 		const modal = await openCreateModal()
@@ -187,10 +192,10 @@ describe("Shared inbox", () => {
 		await enter(name, "Billing")
 		expect(create).toBeDisabled()
 		await enter(email, "billing@kobomart.com")
-		expect(create).toBeEnabled()
+		await waitFor(() => expect(create).toBeEnabled())
 		await user.clear(name)
 		await user.type(name, "   ")
-		expect(create).toBeDisabled()
+		await waitFor(() => expect(create).toBeDisabled())
 	})
 
 	test("Cancel closes the modal and clears the form", async () => {
@@ -234,16 +239,15 @@ describe("Shared inbox", () => {
 		)
 	})
 
-	test("rejects an invalid email before sending it", async () => {
+	test("keeps Create inbox disabled for an invalid email", async () => {
 		mockWorkspace()
 		await openDirectory()
 		const modal = await fillForm("Billing", "billing@")
 
-		await user.click(modal.getByRole("button", { name: "Create inbox" }))
-
 		expect(
 			await modal.findByText("Enter a valid email address"),
 		).toBeInTheDocument()
+		expect(modal.getByRole("button", { name: "Create inbox" })).toBeDisabled()
 		expect(apiClient.post).not.toHaveBeenCalled()
 	})
 
@@ -252,10 +256,6 @@ describe("Shared inbox", () => {
 		[
 			HttpStatusCode.BadRequest,
 			"Check the name and email address, then try again",
-		],
-		[
-			HttpStatusCode.InternalServerError,
-			"Could not create the inbox. Please try again",
 		],
 	])(
 		"keeps the form open when creating fails with %i",
@@ -268,12 +268,42 @@ describe("Shared inbox", () => {
 			await user.click(modal.getByRole("button", { name: "Create inbox" }))
 
 			expect(await modal.findByText(message)).toBeInTheDocument()
-			expect(modal.getByLabelText("Email")).toHaveValue("billing@kobomart.com")
-			await waitFor(() =>
-				expect(
-					modal.getByRole("button", { name: "Create inbox" }),
-				).toBeEnabled(),
-			)
+			const email = modal.getByLabelText("Email")
+			expect(email).toHaveValue("billing@kobomart.com")
+			const create = await modal.findByRole("button", {
+				name: "Create inbox",
+			})
+			expect(create).toBeDisabled()
+
+			await user.clear(email)
+			await enter(email, "accounts@kobomart.com")
+			await waitFor(() => expect(create).toBeEnabled())
 		},
 	)
+
+	test("shows a toast and allows a retry when creating fails on the server", async () => {
+		mockWorkspace()
+		mockPostUrls(apiClient)
+			.url(ApiPaths.SHARED_INBOXES)
+			.fail(HttpStatusCode.InternalServerError)
+			.apply()
+		await openDirectory()
+		const modal = await fillForm("Billing", "billing@kobomart.com")
+
+		await user.click(modal.getByRole("button", { name: "Create inbox" }))
+
+		expect(
+			await screen.findByText("Couldn't create this inbox"),
+		).toBeInTheDocument()
+		expect(modal.getByLabelText("Email")).toHaveValue("billing@kobomart.com")
+		const create = await modal.findByRole("button", { name: "Create inbox" })
+		await waitFor(() => expect(create).toBeEnabled())
+
+		vi.mocked(apiClient.post).mockImplementation(async () => {
+			mockWorkspace({ sharedInboxes: [billingInbox] })
+			return { data: billingInbox }
+		})
+		await user.click(create)
+		expect(await screen.findByText("No conversations yet")).toBeInTheDocument()
+	})
 })
