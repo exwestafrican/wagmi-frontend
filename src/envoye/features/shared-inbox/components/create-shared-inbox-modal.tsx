@@ -58,9 +58,12 @@ export function CreateSharedInboxModal({
 	}
 
 	function handleOpenChange(nextOpen: boolean) {
+		// Keep the form open until the create request finishes.
+		if (isPending) return
+
 		if (nextOpen) {
 			onOpenChange(true)
-		} else if (!isPending) {
+		} else {
 			close()
 		}
 	}
