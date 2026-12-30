@@ -5,6 +5,7 @@ export interface Teammate {
 	firstName: string
 	lastName: string
 	role: string
+	workspaceCount?: number
 }
 
 export interface Role {
