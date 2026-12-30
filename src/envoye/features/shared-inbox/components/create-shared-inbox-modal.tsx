@@ -1,8 +1,3 @@
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useNavigate } from "@tanstack/react-router"
-import { HttpStatusCode, isAxiosError } from "axios"
-import { useForm, useFormState } from "react-hook-form"
-import { toast } from "sonner"
 import { Button } from "@common/components/ui/button"
 import {
 	Dialog,
@@ -19,9 +14,9 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@common/components/ui/form"
-import { EnvoyeInput } from "@envoye/components/envoye-input.tsx"
 import useSpinnerVerbs from "@common/hooks/spinner-verb.ts"
 import { logger } from "@common/lib/logger.ts"
+import { EnvoyeInput } from "@envoye/components/envoye-input.tsx"
 import { useCreateSharedInbox } from "@envoye/features/shared-inbox/api/shared-inboxes.ts"
 import {
 	type CreateSharedInboxFormValues,
@@ -29,6 +24,11 @@ import {
 	SHARED_INBOX_NAME_MAX_LENGTH,
 	createSharedInboxSchema,
 } from "@envoye/features/shared-inbox/schema/create-shared-inbox-schema.ts"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useNavigate } from "@tanstack/react-router"
+import { HttpStatusCode, isAxiosError } from "axios"
+import { useForm, useFormState } from "react-hook-form"
+import { toast } from "sonner"
 
 const defaultValues: CreateSharedInboxFormValues = { name: "", email: "" }
 
@@ -58,7 +58,7 @@ export function CreateSharedInboxModal({
 	}
 
 	function handleOpenChange(nextOpen: boolean) {
-		// Keep the form open until the create request finishes.
+		// Keep the form open until the create and the inbox list reload finish.
 		if (isPending) return
 
 		if (nextOpen) {

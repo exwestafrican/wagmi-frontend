@@ -1,16 +1,17 @@
-import { act, screen, waitFor, within } from "@testing-library/react"
-import userEvent, { type UserEvent } from "@testing-library/user-event"
-import { HttpStatusCode } from "axios"
-import { beforeEach, describe, expect, test, vi } from "vitest"
 import { apiClient } from "@common/lib/api-client.ts"
 import { mockGetUrls, mockPostUrls } from "@common/test/helpers/mocks.ts"
 import { ApiPaths, Permissions } from "@envoye/constants.ts"
 import { FEATURE } from "@envoye/features/feature-flag/const.ts"
+import { sharedInboxesQueryKey } from "@envoye/features/shared-inbox/api/shared-inboxes.ts"
 import type { SharedInbox } from "@envoye/features/shared-inbox/interface/shared-inbox.ts"
 import { sharedInboxFactory } from "@envoye/test/factory/shared-inbox.ts"
 import { teammateFactory } from "@envoye/test/factory/teammate.ts"
 import { workspaceFactory } from "@envoye/test/factory/workspace.ts"
 import { navigateToTestPage } from "@envoye/test/helpers/navigate.tsx"
+import { act, screen, waitFor, within } from "@testing-library/react"
+import userEvent, { type UserEvent } from "@testing-library/user-event"
+import { HttpStatusCode } from "axios"
+import { beforeEach, describe, expect, test, vi } from "vitest"
 
 const koboMart = workspaceFactory.build({ name: "Kobo Mart" })
 const admin = teammateFactory.build({ username: "laura" })
@@ -238,6 +239,67 @@ describe("Shared inbox", () => {
 			email: "billing@kobomart.com",
 			name: "Billing",
 		})
+		expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+		expect(screen.getByRole("button", { name: "Billing" })).toHaveAttribute(
+			"aria-current",
+			"page",
+		)
+	})
+
+	test("keeps the create modal open until the shared inbox list reloads", async () => {
+		mockWorkspace({ sharedInboxes: [supportInbox] })
+		let finishListReload: (inboxes: SharedInbox[]) => void = () => {}
+		const listReload = new Promise<SharedInbox[]>((resolve) => {
+			finishListReload = resolve
+		})
+		vi.mocked(apiClient.post).mockImplementation(async () => {
+			const respond = vi.mocked(apiClient.get).getMockImplementation()
+			vi.mocked(apiClient.get).mockImplementation((url, config) => {
+				if (url === ApiPaths.SHARED_INBOXES) {
+					return listReload.then((data) => ({ data }))
+				}
+				if (!respond) {
+					return Promise.reject(new Error(`Unexpected GET ${url}`))
+				}
+				return respond(url, config)
+			})
+			return { data: billingInbox }
+		})
+		const { queryClient } = await openDirectory()
+		await screen.findByRole("button", { name: "Support" })
+		const listLoadsBeforeCreate = vi
+			.mocked(apiClient.get)
+			.mock.calls.filter(([url]) => url === ApiPaths.SHARED_INBOXES).length
+		const invalidateQueries = vi.spyOn(queryClient, "invalidateQueries")
+		const modal = await fillForm("Billing", "billing@kobomart.com")
+
+		await user.click(modal.getByRole("button", { name: "Create inbox" }))
+
+		await waitFor(() =>
+			expect(
+				vi
+					.mocked(apiClient.get)
+					.mock.calls.filter(([url]) => url === ApiPaths.SHARED_INBOXES).length,
+			).toBeGreaterThan(listLoadsBeforeCreate),
+		)
+		expect(
+			screen.getByRole("dialog", { name: "New shared inbox" }),
+		).toBeInTheDocument()
+		expect(screen.queryByText("No conversations yet")).not.toBeInTheDocument()
+		expect(modal.getByRole("button", { name: "Cancel" })).toBeDisabled()
+		expect(invalidateQueries).toHaveBeenCalledTimes(1)
+		expect(invalidateQueries).toHaveBeenCalledWith({
+			queryKey: sharedInboxesQueryKey(koboMart.code),
+		})
+
+		await act(async () => {
+			finishListReload([supportInbox, billingInbox])
+		})
+
+		expect(await screen.findByText("No conversations yet")).toBeInTheDocument()
+		expect(
+			screen.getByText("Messages to billing@kobomart.com will show up here."),
+		).toBeInTheDocument()
 		expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
 		expect(screen.getByRole("button", { name: "Billing" })).toHaveAttribute(
 			"aria-current",
