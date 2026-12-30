@@ -1,11 +1,11 @@
 import { useNavigate } from "@tanstack/react-router"
 import type { KeyboardEvent } from "react"
 import { ENVOYE_WORKSPACE_CODE, Permissions } from "@envoye/constants.ts"
-import { usePermission } from "@envoye/features/permission/api/permissions.ts"
+import { usePermissions } from "@envoye/features/permission/hooks/use-permissions.ts"
 
 export function AdminPage() {
 	const navigate = useNavigate()
-	const { data: permissions = [] } = usePermission(ENVOYE_WORKSPACE_CODE)
+	const permissions = usePermissions(ENVOYE_WORKSPACE_CODE)
 
 	const options = [
 		{
@@ -16,7 +16,7 @@ export function AdminPage() {
 			name: "backfill",
 			path: "/envoye/admin/backfill",
 		},
-		...(permissions.includes(Permissions.MANAGE_DEVICES)
+		...(permissions.hasPermission(Permissions.MANAGE_DEVICES)
 			? [
 					{
 						name: "devices",

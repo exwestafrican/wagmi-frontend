@@ -32,6 +32,8 @@ export const Permissions = {
 	MANAGE_CHANNELS: "manage_channels",
 } as const
 
+export type Permission = (typeof Permissions)[keyof typeof Permissions]
+
 export const AdminApiPaths = {
 	FEATURE_FLAGS: "admin/feature-flag",
 	LOGIN: "auth/admin/login",

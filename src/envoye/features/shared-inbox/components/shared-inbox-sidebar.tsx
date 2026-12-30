@@ -10,8 +10,9 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "@common/components/ui/sidebar.tsx"
+import { isEmpty } from "@common/utils/is-empty.ts"
 import { Permissions } from "@envoye/constants.ts"
-import { usePermission } from "@envoye/features/permission/api/permissions.ts"
+import { usePermissions } from "@envoye/features/permission/hooks/use-permissions.ts"
 import { useSharedInboxes } from "@envoye/features/shared-inbox/api/shared-inboxes.ts"
 
 export function SharedInboxSidebar({
@@ -23,7 +24,7 @@ export function SharedInboxSidebar({
 }) {
 	const navigate = useNavigate()
 	const { setOpenMobile } = useSidebar()
-	const { data: permissions = [] } = usePermission(workspaceCode)
+	const permissions = usePermissions(workspaceCode)
 	const { data: sharedInboxes = [] } = useSharedInboxes(workspaceCode)
 	const activeInboxId = useMatch({
 		from: "/workspace/shared-inbox",
@@ -32,8 +33,13 @@ export function SharedInboxSidebar({
 	})
 
 	// The backend rejects anyone without this permission.
-	const canCreate = permissions.includes(Permissions.MANAGE_CHANNELS)
-	if (!canCreate && sharedInboxes.length === 0) return null
+	const canCreate = permissions.hasPermission(Permissions.MANAGE_CHANNELS)
+	if (
+		permissions.doesNotHavePermission(Permissions.MANAGE_CHANNELS) &&
+		isEmpty(sharedInboxes)
+	) {
+		return null
+	}
 
 	return (
 		<>

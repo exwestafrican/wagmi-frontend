@@ -156,6 +156,17 @@ describe("Shared inbox", () => {
 		expect(await screen.findByText("Seems you're lost....")).toBeInTheDocument()
 	})
 
+	test("hides shared inboxes when the teammate cannot manage channels and the workspace has none", async () => {
+		mockWorkspace({ permissions: [], sharedInboxes: [] })
+		await openDirectory()
+
+		expect(await screen.findByText("laura")).toBeInTheDocument()
+		expect(screen.queryByText("SHARED INBOXES")).not.toBeInTheDocument()
+		expect(
+			screen.queryByRole("button", { name: "New shared inbox" }),
+		).not.toBeInTheDocument()
+	})
+
 	test("lets teammates who cannot manage channels see inboxes without creating them", async () => {
 		mockWorkspace({ permissions: [], sharedInboxes: [supportInbox] })
 		await openDirectory()
