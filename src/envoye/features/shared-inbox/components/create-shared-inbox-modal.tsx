@@ -79,17 +79,20 @@ export function CreateSharedInboxModal({
 			},
 			onError: (error) => {
 				const status = isAxiosError(error) ? error.response?.status : undefined
-				if (status === HttpStatusCode.Conflict) {
-					form.setError("email", {
-						message: "A shared inbox with this email already exists",
-					})
-				} else if (status === HttpStatusCode.BadRequest) {
-					form.setError("root", {
-						message: "Check the name and email address, then try again",
-					})
-				} else {
-					logger.error(error)
-					toast.error("Could not create the inbox. Please try again")
+				switch (status) {
+					case HttpStatusCode.Conflict:
+						form.setError("email", {
+							message: "A shared inbox with this email already exists",
+						})
+						break
+					case HttpStatusCode.BadRequest:
+						form.setError("root", {
+							message: "Check the name and email address, then try again",
+						})
+						break
+					default:
+						logger.error(error)
+						toast.error("Could not create the inbox. Please try again")
 				}
 			},
 		})
