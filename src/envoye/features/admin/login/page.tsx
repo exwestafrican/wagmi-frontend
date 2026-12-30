@@ -1,5 +1,5 @@
 import { Button } from "@common/components/ui/button.tsx"
-import { Input } from "@common/components/ui/input.tsx"
+import { EnvoyeInput } from "@envoye/components/envoye-input.tsx"
 import {
 	type LoginData,
 	loginSchema,
@@ -67,12 +67,11 @@ export function AdminLoginPage() {
 								<FormItem>
 									<FormLabel>Email</FormLabel>
 									<FormControl>
-										<Input
+										<EnvoyeInput
 											id="admin-email"
 											type="email"
 											autoComplete="email"
 											placeholder="john@useenvoye.com"
-											className="signup-field-input"
 											{...field}
 										/>
 									</FormControl>

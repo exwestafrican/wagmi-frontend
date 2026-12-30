@@ -79,10 +79,10 @@ export function EmailPillInput({
 		<label
 			htmlFor="email-pill-input"
 			className={cn(
-				"flex flex-col gap-1.5 w-full rounded-md border bg-transparent shadow-xs transition-colors cursor-text",
+				"flex flex-col gap-1.5 w-full rounded-lg border bg-transparent shadow-none transition-colors cursor-text",
 				overMax
-					? "border-destructive focus-within:border-destructive focus-within:ring-destructive/20 dark:focus-within:ring-destructive/40 focus-within:ring-[3px]"
-					: "border-input focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px]",
+					? "border-destructive focus-within:border-destructive focus-within:ring-destructive/20 dark:focus-within:ring-destructive/40 focus-within:ring-1"
+					: "border-input focus-within:border-envoye-accent focus-within:ring-envoye-accent focus-within:ring-1",
 				disabled && "pointer-events-none opacity-50",
 			)}
 		>

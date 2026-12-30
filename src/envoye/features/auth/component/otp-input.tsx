@@ -30,7 +30,7 @@ export function EnvoyeOtpInput({
 			length={length}
 			onSubmit={onSubmit}
 			isPending={isPending}
-			inputClassName="h-12 w-11 rounded-lg border border-input bg-transparent text-lg font-semibold text-neutral-900 shadow-xs transition-[color,box-shadow] sm:h-14 sm:w-12 sm:text-xl focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+			inputClassName="h-12 w-11 rounded-lg border border-input bg-transparent text-lg font-semibold text-neutral-900 shadow-none transition-[color,box-shadow] sm:h-14 sm:w-12 sm:text-xl focus-visible:border-envoye-accent focus-visible:ring-1 focus-visible:ring-envoye-accent"
 		>
 			{({ disabled, onClick }) => (
 				<Button

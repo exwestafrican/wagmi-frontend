@@ -10,7 +10,7 @@ import { Switch } from "@common/components/ui/switch.tsx"
 import { cn } from "@common/lib/utils.ts"
 import NotFound from "@envoye/features/not-found.tsx"
 import { ENVOYE_WORKSPACE_CODE, Permissions } from "@envoye/constants.ts"
-import { usePermission } from "@envoye/features/permission/api/permissions.ts"
+import { usePermissions } from "@envoye/features/permission/hooks/use-permissions.ts"
 import { Loading } from "@common/components/loading.tsx"
 import { useFakeProgress } from "@common/hooks/use-fake-progress.ts"
 import { useDevices } from "@envoye/features/admin/devices/api/list-devices.ts"
@@ -29,12 +29,8 @@ import { Plus } from "lucide-react"
 import type { Device } from "@envoye/features/admin/devices/interface/device.ts"
 
 export default function AdminDevicesPage() {
-	const {
-		data: permissions = [],
-		isPending,
-		isError,
-	} = usePermission(ENVOYE_WORKSPACE_CODE)
-	const progress = useFakeProgress(isPending)
+	const permissions = usePermissions(ENVOYE_WORKSPACE_CODE)
+	const progress = useFakeProgress(permissions.isPending)
 	const { data: devices = [] } = useDevices()
 	const { mutate: updateDeviceActive } = useUpdateDeviceActive()
 
@@ -44,11 +40,14 @@ export default function AdminDevicesPage() {
 	const selectedDevice: Device | undefined =
 		devices.find((device) => device.id === selectedId) ?? devices[0]
 
-	if (isPending) {
+	if (permissions.isPending) {
 		return <Loading text="Loading..." progress={progress} />
 	}
 
-	if (isError || !permissions.includes(Permissions.MANAGE_DEVICES)) {
+	if (
+		permissions.isError ||
+		permissions.doesNotHavePermission(Permissions.MANAGE_DEVICES)
+	) {
 		return <NotFound />
 	}
 

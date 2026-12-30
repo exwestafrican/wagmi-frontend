@@ -65,6 +65,7 @@ code {
 	--color-supabase-green: #70e1ac;
 	--color-chestnut-brown: #8b5a3c;
 	--color-sidebar-active: #9d9a8e;
+	--color-envoye-accent: #7a2e2e;
 }
 
 :root {
@@ -143,11 +144,6 @@ code {
 	body {
 		@apply bg-background text-foreground;
 	}
-}
-
-@utility signup-field-input {
-	@apply h-11 rounded-lg border-0 bg-[#F3F4F6] shadow-none placeholder:text-neutral-500;
-	@apply focus-visible:border-0 focus-visible:ring-[3px] focus-visible:ring-[#3B82F6]/35;
 }
 
 @utility fahari-field-input {

@@ -56,6 +56,8 @@ import FallbackAvatar, {
 } from "@envoye/features/directory/component/fallback-avatar.tsx"
 import { useEnabledFeature } from "@envoye/features/feature-flag/hooks/use-enabled-feature.ts"
 import { FEATURE } from "@envoye/features/feature-flag/const.ts"
+import { CreateSharedInboxModal } from "@envoye/features/shared-inbox/components/create-shared-inbox-modal.tsx"
+import { SharedInboxSidebar } from "@envoye/features/shared-inbox/components/shared-inbox-sidebar.tsx"
 
 type SideNavWithSeparatorProp = {
 	className?: string
@@ -101,6 +103,7 @@ function WorkspaceAvatar({ workspace }: { workspace: Workspace }) {
 
 export default function WorkspacePage() {
 	const [openTeammateInviteModal, setOpenTeammateInviteModal] = useState(false)
+	const [openSharedInboxModal, setOpenSharedInboxModal] = useState(false)
 
 	const { code } = useSearch({ from: "/workspace" })
 	const { data: workspaceDataResponse } = useWorkspace(code)
@@ -108,6 +111,10 @@ export default function WorkspacePage() {
 	const { isEnabled: canUseSupport } = useEnabledFeature(
 		code,
 		FEATURE.CAN_USE_SUPPORT,
+	)
+	const { isEnabled: canUseSharedInbox } = useEnabledFeature(
+		code,
+		FEATURE.CAN_USE_SHARED_INBOX,
 	)
 	const { data: privateConversations } = useTeammateConversations(
 		code,
@@ -190,6 +197,13 @@ export default function WorkspacePage() {
 				open={openTeammateInviteModal}
 				onOpenChange={setOpenTeammateInviteModal}
 			/>
+			{canUseSharedInbox && (
+				<CreateSharedInboxModal
+					workspaceCode={code}
+					open={openSharedInboxModal}
+					onOpenChange={setOpenSharedInboxModal}
+				/>
+			)}
 			<SidebarProvider>
 				<Sidebar>
 					<SidebarHeader className="p-3">
@@ -252,6 +266,12 @@ export default function WorkspacePage() {
 								))}
 							</SidebarMenu>
 						</SideNavGroupWithTopSeparator>
+						{canUseSharedInbox && (
+							<SharedInboxSidebar
+								workspaceCode={code}
+								onCreate={() => setOpenSharedInboxModal(true)}
+							/>
+						)}
 						{canUseSupport && (
 							<SideNavGroupWithTopSeparator>
 								<SidebarGroupLabel className="sidebar-group-layout">

@@ -24,11 +24,15 @@ export const ApiPaths = {
 	MARK_AS_READ: "/conversations/mark-as-read",
 	VERIFY_OTP: "/auth/verify-otp",
 	PERMISSIONS: "/permission",
+	SHARED_INBOXES: "/shared-inboxes",
 } as const
 
 export const Permissions = {
 	MANAGE_DEVICES: "manage_devices",
+	MANAGE_CHANNELS: "manage_channels",
 } as const
+
+export type Permission = (typeof Permissions)[keyof typeof Permissions]
 
 export const AdminApiPaths = {
 	FEATURE_FLAGS: "admin/feature-flag",

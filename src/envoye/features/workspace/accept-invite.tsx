@@ -14,7 +14,10 @@ import {
 	type TeammateDetails,
 	teammateDetailSchema,
 } from "@envoye/features/workspace/schema/teammate-details.ts"
-import { Input } from "@common/components/ui/input.tsx"
+import {
+	EnvoyeInput,
+	EnvoyeInputGroup,
+} from "@envoye/components/envoye-input.tsx"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import {
 	Empty,
@@ -37,7 +40,6 @@ import { useAcceptInvite } from "@envoye/features/workspace/api/accept-invite.ts
 import { useDebounce } from "@common/hooks/use-debounce.ts"
 import { useCheckUsername } from "./api/check-username.ts"
 import {
-	InputGroup,
 	InputGroupAddon,
 	InputGroupInput,
 } from "@common/components/ui/input-group"
@@ -157,12 +159,7 @@ export function AcceptInvite() {
 											Email
 										</FormLabel>
 										<FormControl>
-											<Input
-												data-testid="email"
-												className="signup-field-input"
-												disabled
-												{...field}
-											/>
+											<EnvoyeInput data-testid="email" disabled {...field} />
 										</FormControl>
 										<FormMessage data-testid="teammate-email-form-message" />
 									</FormItem>
@@ -177,10 +174,9 @@ export function AcceptInvite() {
 											First Name
 										</FormLabel>
 										<FormControl>
-											<Input
+											<EnvoyeInput
 												data-testid="teammate-first-name"
 												placeholder="John"
-												className="signup-field-input"
 												{...field}
 											/>
 										</FormControl>
@@ -198,10 +194,9 @@ export function AcceptInvite() {
 											Last Name
 										</FormLabel>
 										<FormControl>
-											<Input
+											<EnvoyeInput
 												data-testid="teammate-last-name"
 												placeholder="Doe"
-												className="signup-field-input"
 												{...field}
 											/>
 										</FormControl>
@@ -219,11 +214,10 @@ export function AcceptInvite() {
 											Username
 										</FormLabel>
 										<FormControl>
-											<InputGroup>
+											<EnvoyeInputGroup>
 												<InputGroupInput
 													data-testid="teammate-username"
 													placeholder="john.doe"
-													className="signup-field-input"
 													{...field}
 												/>
 												<InputGroupAddon align="inline-end">
@@ -231,7 +225,7 @@ export function AcceptInvite() {
 														<UsernameStateIcon query={usernameQuery} />
 													)}
 												</InputGroupAddon>
-											</InputGroup>
+											</EnvoyeInputGroup>
 										</FormControl>
 										<FormMessage
 											className="text-xs"

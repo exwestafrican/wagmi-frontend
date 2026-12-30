@@ -14,7 +14,7 @@ import {
 	FormItem,
 	FormLabel,
 } from "@common/components/ui/form.tsx"
-import { Input } from "@common/components/ui/input.tsx"
+import { EnvoyeInput } from "@envoye/components/envoye-input.tsx"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -81,7 +81,7 @@ export default function FeatureFlagDetail({
 						<FormItem>
 							<FormLabel>Name</FormLabel>
 							<FormControl>
-								<Input className="signup-field-input" disabled {...field} />
+								<EnvoyeInput disabled {...field} />
 							</FormControl>
 						</FormItem>
 					)}
@@ -93,7 +93,7 @@ export default function FeatureFlagDetail({
 						<FormItem>
 							<FormLabel>Key</FormLabel>
 							<FormControl>
-								<Input className="signup-field-input" disabled {...field} />
+								<EnvoyeInput disabled {...field} />
 							</FormControl>
 						</FormItem>
 					)}
@@ -105,7 +105,7 @@ export default function FeatureFlagDetail({
 						<FormItem>
 							<FormLabel>Description</FormLabel>
 							<FormControl>
-								<Input className="signup-field-input" disabled {...field} />
+								<EnvoyeInput disabled {...field} />
 							</FormControl>
 						</FormItem>
 					)}
