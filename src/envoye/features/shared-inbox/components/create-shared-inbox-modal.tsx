@@ -172,10 +172,12 @@ export function CreateSharedInboxModal({
 							</Button>
 							<Button
 								type="submit"
-								className="h-11 cursor-pointer rounded-lg bg-envoye-accent text-white hover:bg-envoye-accent/90 disabled:bg-neutral-200 disabled:text-neutral-400 disabled:opacity-100"
+								className="h-11 min-w-0 cursor-pointer overflow-hidden rounded-lg bg-envoye-accent text-white hover:bg-envoye-accent/90 disabled:bg-neutral-200 disabled:text-neutral-400 disabled:opacity-100"
 								disabled={isPending || !isValid}
 							>
-								{isPending ? `${spinnerVerb}...` : "Create inbox"}
+								<span className="min-w-0 truncate">
+									{isPending ? `${spinnerVerb}...` : "Create inbox"}
+								</span>
 							</Button>
 						</div>
 					</form>
