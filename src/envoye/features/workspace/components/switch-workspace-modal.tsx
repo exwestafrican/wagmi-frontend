@@ -6,31 +6,13 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@common/components/ui/dialog"
-import { Input } from "@common/components/ui/input"
 import { Skeleton } from "@common/components/ui/skeleton"
 import { cn } from "@common/lib/utils"
+import { useCurrentTeammate } from "@envoye/features/workspace/api/current-teammate.ts"
 import { useMyWorkspaces } from "@envoye/features/workspace/api/my-workspaces.ts"
-import type { MyWorkspace } from "@envoye/features/workspace/interface/workspace.interface.ts"
-import { useNavigate } from "@tanstack/react-router"
-import { Check, Search } from "lucide-react"
-import { useState } from "react"
-import { useTranslation } from "react-i18next"
-
-// Same workspace always gets the same colour.
-const TILE_COLOURS = [
-	"bg-[#7a2e33]",
-	"bg-[#2f4fd8]",
-	"bg-[#2f6b3a]",
-	"bg-[#9a3b24]",
-	"bg-[#5b3f8c]",
-	"bg-[#1f6f78]",
-]
-
-function tileColour(code: string) {
-	let hash = 0
-	for (const char of code) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
-	return TILE_COLOURS[hash % TILE_COLOURS.length]
-}
+import type { Workspace } from "@envoye/features/workspace/interface/workspace.interface.ts"
+import { useNavigate, useSearch } from "@tanstack/react-router"
+import { Check } from "lucide-react"
 
 function WorkspaceTile({
 	workspace,
@@ -38,15 +20,16 @@ function WorkspaceTile({
 	username,
 	onSelect,
 }: {
-	workspace: MyWorkspace
+	workspace: Workspace
 	isCurrent: boolean
 	username?: string
 	onSelect: () => void
 }) {
-	const { t } = useTranslation("workspace")
 	const subtitle = isCurrent
-		? [username, t("switchWorkspace.you")].filter(Boolean).join(" · ")
-		: t("switchWorkspace.members", { count: workspace.memberCount })
+		? [username, "You"].filter(Boolean).join(" · ")
+		: workspace.memberCount === undefined
+			? ""
+			: `${workspace.memberCount} ${workspace.memberCount === 1 ? "member" : "members"}`
 
 	return (
 		<button
@@ -63,7 +46,7 @@ function WorkspaceTile({
 			<span
 				className={cn(
 					"flex size-9 items-center justify-center rounded-md text-sm font-semibold text-white",
-					tileColour(workspace.code),
+					"bg-[#7a2e33]",
 				)}
 			>
 				{workspace.name[0]?.toUpperCase()}
@@ -89,30 +72,20 @@ function WorkspaceTile({
 export function SwitchWorkspaceModal({
 	open,
 	onOpenChange,
-	currentCode,
-	username,
 }: {
 	open: boolean
 	onOpenChange: (open: boolean) => void
-	currentCode: string
-	username?: string
 }) {
-	const { t } = useTranslation("workspace")
 	const navigate = useNavigate()
-	const [query, setQuery] = useState("")
+	const { code: currentCode } = useSearch({ from: "/workspace" })
+	const { data: teammate } = useCurrentTeammate()
 	const { data: workspaces, isPending, isError } = useMyWorkspaces(open)
 
-	const trimmed = query.trim().toLowerCase()
-	const visible = (workspaces ?? []).filter((workspace) =>
-		workspace.name.toLowerCase().includes(trimmed),
-	)
-
 	function handleOpenChange(next: boolean) {
-		if (!next) setQuery("")
 		onOpenChange(next)
 	}
 
-	function handleSelect(workspace: MyWorkspace) {
+	function handleSelect(workspace: Workspace) {
 		handleOpenChange(false)
 		if (workspace.code === currentCode) return
 		navigate({ to: "/workspace/directory", search: { code: workspace.code } })
@@ -128,30 +101,17 @@ export function SwitchWorkspaceModal({
 			<DialogContent className="sm:max-w-3xl gap-5">
 				<DialogHeader>
 					<DialogTitle className="self-start text-xl">
-						{t("switchWorkspace.title")}
+						Switch workspace
 					</DialogTitle>
 					<DialogDescription className="sr-only">
-						{t("switchWorkspace.description")}
+						Pick a workspace to open, or create a new one.
 					</DialogDescription>
 				</DialogHeader>
 
-				<div className="relative">
-					<Search
-						aria-hidden
-						className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-					/>
-					<Input
-						value={query}
-						onChange={(event) => setQuery(event.target.value)}
-						placeholder={t("switchWorkspace.search")}
-						aria-label={t("switchWorkspace.search")}
-						className="h-11 pl-9 bg-muted/50 border-transparent"
-					/>
-				</div>
-
 				{isPending && (
 					<div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-						{[0, 1, 2, 3].map((key) => (
+						{Array.from({ length: teammate?.workspaceCount ?? 1 }, (_, key) => (
+							// biome-ignore lint/suspicious/noArrayIndexKey: Static placeholders have no identity or state.
 							<Skeleton key={key} className="h-32 rounded-xl" />
 						))}
 					</div>
@@ -159,24 +119,24 @@ export function SwitchWorkspaceModal({
 
 				{isError && (
 					<p className="text-sm text-destructive">
-						{t("switchWorkspace.loadError")}
+						Couldn't load your workspaces.
 					</p>
 				)}
 
-				{!isPending && !isError && visible.length === 0 && (
+				{!isPending && !isError && workspaces?.length === 0 && (
 					<p className="text-sm text-muted-foreground">
-						{t("switchWorkspace.noResults", { query: query.trim() })}
+						No workspaces available.
 					</p>
 				)}
 
-				{visible.length > 0 && (
+				{!isPending && !isError && workspaces && workspaces.length > 0 && (
 					<div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-80 overflow-y-auto">
-						{visible.map((workspace) => (
+						{workspaces.map((workspace) => (
 							<WorkspaceTile
 								key={workspace.code}
 								workspace={workspace}
 								isCurrent={workspace.code === currentCode}
-								username={username}
+								username={teammate?.username}
 								onSelect={() => handleSelect(workspace)}
 							/>
 						))}
@@ -188,7 +148,7 @@ export function SwitchWorkspaceModal({
 					onClick={handleCreate}
 					className="h-11 w-full bg-[#7a2e33] hover:bg-[#692529] text-white cursor-pointer"
 				>
-					{t("switchWorkspace.create")}
+					Create workspace
 				</Button>
 			</DialogContent>
 		</Dialog>

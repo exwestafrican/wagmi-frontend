@@ -1,7 +1,7 @@
 import { apiClient } from "@common/lib/api-client.ts"
 import { ApiPaths } from "@envoye/constants.ts"
 import {
-	type MyWorkspace,
+	type Workspace,
 	WorkspaceStatus,
 } from "@envoye/features/workspace/interface/workspace.interface.ts"
 import { teammateFactory } from "@envoye/test/factory/teammate.ts"
@@ -11,7 +11,7 @@ import {
 } from "@envoye/test/helpers/workspace.ts"
 import { screen, waitFor, within } from "@testing-library/react"
 import userEvent, { type UserEvent } from "@testing-library/user-event"
-import { beforeEach, describe, expect, test } from "vitest"
+import { beforeEach, describe, expect, test, vi } from "vitest"
 
 const currentWorkspace = {
 	code: "wst001",
@@ -19,7 +19,7 @@ const currentWorkspace = {
 	status: WorkspaceStatus.ACTIVE,
 }
 
-const myWorkspaces: MyWorkspace[] = [
+const myWorkspaces: Workspace[] = [
 	{ ...currentWorkspace, memberCount: 5 },
 	{
 		code: "nwl002",
@@ -84,23 +84,41 @@ describe("Switch workspace modal", () => {
 		expect(within(current).getByText("tumise · You")).toBeInTheDocument()
 	})
 
-	test("search filters workspaces by name", async () => {
+	test("does not offer search in v1", async () => {
 		const { dialog } = await openSwitcher()
 		await within(dialog).findByText("Northwind Labs")
-
-		await user.type(within(dialog).getByRole("textbox"), "studio")
-
-		expect(within(dialog).getByText("Studio Collective")).toBeInTheDocument()
-		expect(within(dialog).queryByText("Northwind Labs")).not.toBeInTheDocument()
+		expect(within(dialog).queryByRole("textbox")).not.toBeInTheDocument()
 	})
 
-	test("shows a message when no workspace matches the search", async () => {
-		const { dialog } = await openSwitcher()
-		await within(dialog).findByText("Northwind Labs")
+	test("shows loading placeholders until workspaces have loaded", async () => {
+		await navigateToWorkspacePage(currentWorkspace, teammate)
+		const originalGet = vi.mocked(apiClient.get).getMockImplementation()
+		if (!originalGet) throw new Error("Expected the API mock to be configured")
+		vi.mocked(apiClient.get).mockImplementation((...args) =>
+			args[0] === ApiPaths.MY_WORKSPACES
+				? new Promise(() => {})
+				: originalGet(...args),
+		)
+		await user.click(
+			await screen.findByRole("button", { name: /switch workspace/i }),
+		)
+		const dialog = await screen.findByRole("dialog")
+		expect(within(dialog).queryByText("Westp")).not.toBeInTheDocument()
+		expect(
+			within(dialog).queryByRole("button", { current: true }),
+		).not.toBeInTheDocument()
+	})
 
-		await user.type(within(dialog).getByRole("textbox"), "zzz")
-
-		expect(within(dialog).getByText(/no workspaces match/i)).toBeInTheDocument()
+	test("shows an empty state when there are no workspaces", async () => {
+		await navigateToWorkspacePage(currentWorkspace, teammate)
+		mockWorkspaceAndCurrentTeammate(currentWorkspace, teammate, [], [])
+		await user.click(
+			await screen.findByRole("button", { name: /switch workspace/i }),
+		)
+		const dialog = await screen.findByRole("dialog")
+		expect(
+			await within(dialog).findByText("No workspaces available."),
+		).toBeInTheDocument()
 	})
 
 	test("selecting another workspace opens it and closes the modal", async () => {

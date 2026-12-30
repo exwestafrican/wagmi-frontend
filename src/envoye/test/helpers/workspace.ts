@@ -9,10 +9,7 @@ import {
 	toConversationSummary,
 } from "@envoye/features/conversation/api/list-conversation.ts"
 import type { Teammate } from "@envoye/features/workspace/interface/teammate.interface.ts"
-import type {
-	MyWorkspace,
-	Workspace,
-} from "@envoye/features/workspace/interface/workspace.interface.ts"
+import type { Workspace } from "@envoye/features/workspace/interface/workspace.interface.ts"
 import { teammateFactory } from "@envoye/test/factory/teammate.ts"
 import { navigateToTestPage } from "@envoye/test/helpers/navigate.tsx"
 import type { QueryClient } from "@tanstack/react-query"
@@ -109,7 +106,7 @@ export function mockWorkspaceAndCurrentTeammate(
 	workspace: Workspace,
 	teammate: Teammate = teammateFactory.build(),
 	otherTeammates: Teammate[] = [],
-	myWorkspaces: MyWorkspace[] = [
+	myWorkspaces: Workspace[] = [
 		{ ...workspace, memberCount: otherTeammates.length + 1 },
 	],
 ) {

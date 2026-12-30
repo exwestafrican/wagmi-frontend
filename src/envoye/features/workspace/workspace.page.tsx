@@ -1,4 +1,11 @@
-import { Skeleton } from "@common/components/ui/skeleton"
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@common/components/ui/dropdown-menu"
+import { Separator } from "@common/components/ui/separator"
+import { Sidebar } from "@common/components/ui/sidebar"
 import {
 	SidebarContent,
 	SidebarGroup,
@@ -12,51 +19,44 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 } from "@common/components/ui/sidebar.tsx"
-import { Sidebar } from "@common/components/ui/sidebar"
+import { Skeleton } from "@common/components/ui/skeleton"
+import useActivePath from "@common/hooks/use-active-path.ts"
+import { useIsMobile } from "@common/hooks/use-mobile.ts"
+import { cn } from "@common/lib/utils.ts"
+import { modifyCasing } from "@common/utils/sentence-case.ts"
+import useTeammateConversations, {
+	type ConversationSummary,
+	ConversationType,
+} from "@envoye/features/conversation/api/list-conversation.ts"
 import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "@common/components/ui/dropdown-menu"
+	counterpartyTeammates,
+	displayCounterParty,
+} from "@envoye/features/conversation/utils/participants.ts"
+import FallbackAvatar, {
+	FakeAvatar,
+} from "@envoye/features/directory/component/fallback-avatar.tsx"
+import useTeammateInfoRegistry from "@envoye/features/directory/hooks/use-teammate-Info-registry.ts"
+import { FEATURE } from "@envoye/features/feature-flag/const.ts"
+import { useEnabledFeature } from "@envoye/features/feature-flag/hooks/use-enabled-feature.ts"
+import { useCurrentWorkspaceTeammate } from "@envoye/features/workspace/api/current-teammate.ts"
+import { useWorkspace } from "@envoye/features/workspace/api/workspace.ts"
+import MainMenuItem from "@envoye/features/workspace/components/main-menu-item.tsx"
+import { SwitchWorkspaceModal } from "@envoye/features/workspace/components/switch-workspace-modal.tsx"
+import type { Workspace } from "@envoye/features/workspace/interface/workspace.interface.ts"
+import { TeammateInviteModal } from "@envoye/features/workspace/invite-teammate.tsx"
+import { Outlet, useNavigate, useSearch } from "@tanstack/react-router"
 import {
 	AtSign,
 	Bell,
 	BellDot,
 	MessageSquare,
+	MessagesSquare,
 	MoreVertical,
+	PlusIcon,
 	UserCheck,
 	Users,
-	MessagesSquare,
-	PlusIcon,
 } from "lucide-react"
-import { Outlet, useNavigate, useSearch } from "@tanstack/react-router"
-import { useCurrentWorkspaceTeammate } from "@envoye/features/workspace/api/current-teammate.ts"
-import { useWorkspace } from "@envoye/features/workspace/api/workspace.ts"
-import type { Workspace } from "@envoye/features/workspace/interface/workspace.interface.ts"
-import { useIsMobile } from "@common/hooks/use-mobile.ts"
-import { TeammateInviteModal } from "@envoye/features/workspace/invite-teammate.tsx"
-import { SwitchWorkspaceModal } from "@envoye/features/workspace/components/switch-workspace-modal.tsx"
 import { type ReactNode, useState } from "react"
-import { modifyCasing } from "@common/utils/sentence-case.ts"
-import { Separator } from "@common/components/ui/separator"
-import { cn } from "@common/lib/utils.ts"
-import useActivePath from "@common/hooks/use-active-path.ts"
-import MainMenuItem from "@envoye/features/workspace/components/main-menu-item.tsx"
-import useTeammateInfoRegistry from "@envoye/features/directory/hooks/use-teammate-Info-registry.ts"
-import {
-	counterpartyTeammates,
-	displayCounterParty,
-} from "@envoye/features/conversation/utils/participants.ts"
-import useTeammateConversations, {
-	type ConversationSummary,
-	ConversationType,
-} from "@envoye/features/conversation/api/list-conversation.ts"
-import FallbackAvatar, {
-	FakeAvatar,
-} from "@envoye/features/directory/component/fallback-avatar.tsx"
-import { useEnabledFeature } from "@envoye/features/feature-flag/hooks/use-enabled-feature.ts"
-import { FEATURE } from "@envoye/features/feature-flag/const.ts"
 
 type SideNavWithSeparatorProp = {
 	className?: string
@@ -207,8 +207,6 @@ export default function WorkspacePage() {
 			<SwitchWorkspaceModal
 				open={openSwitchWorkspaceModal}
 				onOpenChange={setOpenSwitchWorkspaceModal}
-				currentCode={code}
-				username={teammate?.username}
 			/>
 			<SidebarProvider>
 				<Sidebar>

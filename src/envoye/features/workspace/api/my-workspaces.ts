@@ -1,6 +1,6 @@
 import { apiClient } from "@common/lib/api-client.ts"
 import { ApiPaths } from "@envoye/constants.ts"
-import type { MyWorkspace } from "@envoye/features/workspace/interface/workspace.interface.ts"
+import type { Workspace } from "@envoye/features/workspace/interface/workspace.interface.ts"
 import { queryOptions, useQuery } from "@tanstack/react-query"
 
 export const MY_WORKSPACES_QUERY_KEY = "my-workspaces"
@@ -9,7 +9,7 @@ export function myWorkspacesQueryOptions(enabled = true) {
 	return queryOptions({
 		queryKey: [MY_WORKSPACES_QUERY_KEY],
 		queryFn: async () => {
-			const res = await apiClient.get<MyWorkspace[]>(ApiPaths.MY_WORKSPACES)
+			const res = await apiClient.get<Workspace[]>(ApiPaths.MY_WORKSPACES)
 			return res.data
 		},
 		enabled,

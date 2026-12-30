@@ -7,8 +7,5 @@ export interface Workspace {
 	code: string
 	status: WorkspaceStatus
 	name: string
-}
-
-export interface MyWorkspace extends Workspace {
-	memberCount: number
+	memberCount?: number
 }
