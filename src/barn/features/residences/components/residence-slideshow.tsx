@@ -30,12 +30,11 @@ export function ResidenceSlideshow({
 	const atEnd = currentIndex === total - 1
 
 	useEffect(() => {
-		const next = images[currentIndex + 1]
-		if (!next) {
+		if (atEnd) {
 			return
 		}
-		preloadImage(next)
-	}, [currentIndex, images])
+		preloadImage(images[currentIndex + 1])
+	}, [atEnd, currentIndex, images])
 
 	function nextIndex() {
 		setCurrentIndex((index) => Math.min(index + 1, total - 1))
@@ -136,7 +135,6 @@ export function ResidenceSlideshow({
 								<img
 									src={src}
 									alt={`${name} ${photoIndex + 1} of ${total}`}
-									loading="lazy"
 									className="h-[180px] w-full object-cover"
 								/>
 							</button>

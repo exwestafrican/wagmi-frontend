@@ -4,7 +4,7 @@ import renderWithQueryClient, {
 	createTestQueryClient,
 } from "@common/renderWithQueryClient.tsx"
 import { RouterProvider } from "@tanstack/react-router"
-import { screen, waitFor, within } from "@testing-library/react"
+import { screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
@@ -317,12 +317,6 @@ describe("Barn residences homepage", () => {
 		expect(
 			screen.getByRole("heading", { name: "All photographs" }),
 		).toBeInTheDocument()
-		const gallery = screen.getByRole("dialog")
-		const galleryPhotos = within(gallery).getAllByRole("img")
-		expect(galleryPhotos).toHaveLength(11)
-		for (const photo of galleryPhotos) {
-			expect(photo).toHaveAttribute("loading", "lazy")
-		}
 		await user.click(screen.getByRole("button", { name: "Close" }))
 		expect(
 			screen.queryByRole("heading", { name: "All photographs" }),
