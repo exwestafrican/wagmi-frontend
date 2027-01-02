@@ -4,7 +4,12 @@ import {
 	DialogTitle,
 } from "@common/components/ui/dialog.tsx"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+
+function preloadImage(imageSrc: string) {
+	const image = new Image()
+	image.src = imageSrc
+}
 
 export function ResidenceSlideshow({
 	images,
@@ -24,12 +29,19 @@ export function ResidenceSlideshow({
 	const atStart = currentIndex === 0
 	const atEnd = currentIndex === total - 1
 
+	useEffect(() => {
+		if (atEnd) {
+			return
+		}
+		preloadImage(images[currentIndex + 1])
+	}, [atEnd, currentIndex, images])
+
 	function nextIndex() {
-		return setCurrentIndex(Math.min(currentIndex + 1, total - 1))
+		setCurrentIndex((index) => Math.min(index + 1, total - 1))
 	}
 
 	function previousIndex() {
-		return setCurrentIndex(Math.max(currentIndex - 1, 0))
+		setCurrentIndex((index) => Math.max(index - 1, 0))
 	}
 
 	return (
