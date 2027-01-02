@@ -4,7 +4,7 @@ import renderWithQueryClient, {
 	createTestQueryClient,
 } from "@common/renderWithQueryClient.tsx"
 import { RouterProvider } from "@tanstack/react-router"
-import { screen, waitFor } from "@testing-library/react"
+import { screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
@@ -61,7 +61,7 @@ describe("Barn residences homepage", () => {
 		).toBeInTheDocument()
 		expect(screen.getByAltText("iroko common room")).toHaveAttribute(
 			"src",
-			"/barn/oaks/common_room.png",
+			"/barn/oaks/common_room.jpg",
 		)
 		const listings = screen.getByTestId("barn-listings")
 		expect(listings).toHaveClass("mx-auto", "max-w-[1200px]", "px-5")
@@ -245,7 +245,7 @@ describe("Barn residences homepage", () => {
 		).toHaveAttribute("src", "/barn/oaks/movement_path.png")
 		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
 			"src",
-			"/barn/oaks/common_room.png",
+			"/barn/oaks/common_room.jpg",
 		)
 		expect(screen.getByText("1 / 11")).toBeInTheDocument()
 		expect(
@@ -264,14 +264,14 @@ describe("Barn residences homepage", () => {
 		await user.click(screen.getByRole("button", { name: "Next photo" }))
 		expect(screen.getByAltText("iroko 2 of 11")).toHaveAttribute(
 			"src",
-			"/barn/oaks/foyer.png",
+			"/barn/oaks/foyer.jpg",
 		)
 		expect(screen.getByText("2 / 11")).toBeInTheDocument()
 
 		await user.click(screen.getByRole("button", { name: "Previous photo" }))
 		expect(screen.getByAltText("iroko 1 of 11")).toHaveAttribute(
 			"src",
-			"/barn/oaks/common_room.png",
+			"/barn/oaks/common_room.jpg",
 		)
 		expect(screen.getByText("1 / 11")).toBeInTheDocument()
 
@@ -317,6 +317,12 @@ describe("Barn residences homepage", () => {
 		expect(
 			screen.getByRole("heading", { name: "All photographs" }),
 		).toBeInTheDocument()
+		const gallery = screen.getByRole("dialog")
+		const galleryPhotos = within(gallery).getAllByRole("img")
+		expect(galleryPhotos).toHaveLength(11)
+		for (const photo of galleryPhotos) {
+			expect(photo).toHaveAttribute("loading", "lazy")
+		}
 		await user.click(screen.getByRole("button", { name: "Close" }))
 		expect(
 			screen.queryByRole("heading", { name: "All photographs" }),

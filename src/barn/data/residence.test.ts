@@ -15,18 +15,18 @@ describe("oaks residence", () => {
 		expect(irokoResidence.description).toBe(
 			"Your own private room in a shared 3-bedroom apartment.",
 		)
-		expect(irokoResidence.coverImageUrl).toBe("/barn/oaks/common_room.png")
+		expect(irokoResidence.coverImageUrl).toBe("/barn/oaks/common_room.jpg")
 		expect(irokoResidence.otherImages).toEqual([
-			"/barn/oaks/foyer.png",
-			"/barn/oaks/common_room_and_dinning.png",
-			"/barn/oaks/dinning.png",
-			"/barn/oaks/dinning_wide.png",
-			"/barn/oaks/kitchen_from_entrance.png",
-			"/barn/oaks/kitchen_wide.png",
-			"/barn/oaks/bedroom_1.png",
-			"/barn/oaks/bedroom_2.png",
-			"/barn/oaks/bedroom_3.png",
-			"/barn/oaks/bathroom.png",
+			"/barn/oaks/foyer.jpg",
+			"/barn/oaks/common_room_and_dinning.jpg",
+			"/barn/oaks/dinning.jpg",
+			"/barn/oaks/dinning_wide.jpg",
+			"/barn/oaks/kitchen_from_entrance.jpg",
+			"/barn/oaks/kitchen_wide.jpg",
+			"/barn/oaks/bedroom_1.jpg",
+			"/barn/oaks/bedroom_2.jpg",
+			"/barn/oaks/bedroom_3.jpg",
+			"/barn/oaks/bathroom.jpg",
 		])
 		expect(irokoResidence.otherImages).not.toContain(
 			irokoResidence.coverImageUrl,

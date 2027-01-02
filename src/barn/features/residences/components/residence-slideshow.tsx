@@ -4,7 +4,7 @@ import {
 	DialogTitle,
 } from "@common/components/ui/dialog.tsx"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export function ResidenceSlideshow({
 	images,
@@ -19,27 +19,69 @@ export function ResidenceSlideshow({
 }) {
 	const [currentIndex, setCurrentIndex] = useState(0)
 	const [viewAllOpen, setViewAllOpen] = useState(false)
+	const [readySrc, setReadySrc] = useState<string | null>(null)
+	const imageRef = useRef<HTMLImageElement>(null)
 	const total = images.length
 	const current = images[currentIndex]
 	const atStart = currentIndex === 0
 	const atEnd = currentIndex === total - 1
+	const imageReady = readySrc === current
+
+	useEffect(() => {
+		for (const src of [
+			images[currentIndex - 1],
+			images[currentIndex],
+			images[currentIndex + 1],
+		]) {
+			if (!src) {
+				continue
+			}
+			const image = new Image()
+			image.src = src
+		}
+	}, [currentIndex, images])
+
+	useEffect(() => {
+		const image = imageRef.current
+		if (image?.complete && image.naturalWidth > 0) {
+			setReadySrc(current)
+		}
+	}, [current])
 
 	function nextIndex() {
-		return setCurrentIndex(Math.min(currentIndex + 1, total - 1))
+		setCurrentIndex((index) => Math.min(index + 1, total - 1))
 	}
 
 	function previousIndex() {
-		return setCurrentIndex(Math.max(currentIndex - 1, 0))
+		setCurrentIndex((index) => Math.max(index - 1, 0))
 	}
 
 	return (
 		<div className="flex w-full flex-col">
 			<div className="relative h-[calc(100dvh-72px-5.5rem)] w-full overflow-hidden bg-barn-ink">
 				<img
+					key={current}
+					ref={imageRef}
 					src={current}
 					alt={`${name} ${currentIndex + 1} of ${total}`}
-					className="h-full w-full object-cover"
+					decoding="async"
+					onLoad={() => setReadySrc(current)}
+					className={
+						imageReady
+							? "h-full w-full object-cover"
+							: "h-full w-full object-cover opacity-0"
+					}
 				/>
+				{imageReady ? null : (
+					<div
+						className="absolute inset-0 flex items-center justify-center bg-barn-ink"
+						aria-live="polite"
+					>
+						<p className="font-barn-caption text-xs font-medium tracking-[1.2px] text-barn-inverse/80">
+							Loading photograph
+						</p>
+					</div>
+				)}
 				<div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 px-4 py-3 text-barn-inverse">
 					<div className="flex items-center gap-3 bg-barn-ink/70 px-2 py-1">
 						<p className="font-barn-caption text-xs font-medium tracking-[1.2px]">
@@ -123,6 +165,7 @@ export function ResidenceSlideshow({
 								<img
 									src={src}
 									alt={`${name} ${photoIndex + 1} of ${total}`}
+									loading="lazy"
 									className="h-[180px] w-full object-cover"
 								/>
 							</button>
